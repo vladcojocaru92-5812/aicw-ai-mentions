@@ -20,14 +20,14 @@ We make GEOX, so this comparison is written by one of the two sides. Everything 
 <table>
 <thead><tr><th>&nbsp;</th><th>OtterlyAI</th><th>GEOX</th></tr></thead>
 <tbody>
-<tr><td>How you pay</td><td>Monthly subscription, or an annual subscription at 15% less per month</td><td>Free score, then $9 or $19 once per report. No subscription</td></tr>
+<tr><td>How you pay</td><td>Monthly subscription, or an annual option the page labels −15%</td><td>Free score, then $9 or $19 once per report. No subscription</td></tr>
 <tr><td>Cheapest paid option</td><td>Lite, €29 a month (€25 a month on the annual option), excluding tax</td><td>Repair report, $9 once</td></tr>
 <tr><td>How often answers are checked</td><td>Daily. Premium and Enterprise can choose weekly</td><td>Once, when you request a check</td></tr>
 <tr><td>Questions</td><td>20 prompts on Lite, 160 on Standard, 535 on Premium, from 1,000 on Enterprise</td><td>A set of buyer questions for your category, chosen by us</td></tr>
-<tr><td>AI assistants</td><td>Seven to choose from: ChatGPT, Google AI Overviews, Perplexity, Microsoft Copilot, Google AI Mode, Google Gemini, Claude. Plans list "3 of 7 AI engines", and each engine uses credits</td><td>Two models through their APIs: GPT-5.4 Nano and Gemini 3 Flash</td></tr>
+<tr><td>AI assistants</td><td>Seven to choose from: ChatGPT, Google AI Overviews, Perplexity, Microsoft Copilot, Google AI Mode, Google Gemini, Claude. Plans are sized for "3 of 7 AI engines"; every plan can track every engine, and each engine uses credits (a Claude answer uses 3)</td><td>Two models through their APIs: GPT-5.4 Nano and Gemini 3 Flash</td></tr>
 <tr><td>History</td><td>Not stated on the pricing page</td><td>None. Each report is a snapshot of one scan</td></tr>
 <tr><td>Competitors</td><td>Unlimited competitors on every plan</td><td>Up to three competitors the models named, in the $19 report</td></tr>
-<tr><td>What you get</td><td>Ongoing tracking, brand reports, and recommendations (3 a week on Lite, unlimited from Standard)</td><td>A 0–100 score free. For $9, the answers and cited pages behind it, findings in order, one brief for your editor or developer, and paste-ready files</td></tr>
+<tr><td>What you get</td><td>Ongoing tracking with citation source tracking and sentiment analysis, brand reports, and recommendations (3 a week on Lite, unlimited from Standard)</td><td>A 0–100 score free. For $9, the answers and cited pages behind it, findings in order, one brief for your editor or developer, and paste-ready files</td></tr>
 <tr><td>Try it free</td><td>Free trial after creating an account. Length not stated on the pricing page</td><td>Free score by email within a few hours. No account or card</td></tr>
 </tbody>
 </table>
@@ -37,7 +37,7 @@ We make GEOX, so this comparison is written by one of the two sides. Everything 
 
 ## OtterlyAI's plans on November 30, 2026
 
-The page showed us prices in euros, excluding tax. Its FAQ says prices are in USD or EUR, so a visitor elsewhere may see dollars; we didn't check.
+Visiting from Romania, we were shown prices in euros, excluding tax. Its FAQ says prices are in USD or EUR, so a visitor elsewhere may see dollars; we didn't check.
 
 <figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="OtterlyAI plans">
@@ -68,7 +68,7 @@ A tracking subscription can answer the first question too. Whether it also gives
 
 You publish content every month and want to see whether it moves the answers, across more prompts, more assistants and more brands.
 
-OtterlyAI fits this job, and GEOX doesn't try to. GEOX has no dashboard and no history. To see change, you would request another check later and compare the reports yourself. OtterlyAI checks your prompts daily, covers assistants GEOX doesn't (Copilot, Google AI Overviews, AI Mode, Perplexity and Claude), and allows unlimited competitors, brands and team members on every plan.
+OtterlyAI fits this job, and GEOX doesn't try to. GEOX has no dashboard and no history. To see change, you would request another check later and compare the reports yourself. OtterlyAI checks your prompts daily, covers assistants GEOX doesn't (Copilot, Google AI Overviews, AI Mode, Perplexity and Claude), with plans sized for three of the seven and more engines using more credits, and allows unlimited competitors, brands and team members on every plan. It also tracks which sources get cited and measures sentiment, which GEOX doesn't.
 
 ## What we couldn't check
 
