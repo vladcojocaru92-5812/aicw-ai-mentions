@@ -1,6 +1,6 @@
 ---
 title: How to Read Your ChatGPT Business Hub Insights
-description: What mentions, website clicks and discovery topics in ChatGPT's Business Hub count over their 28 days, what they leave out, and how to turn one topic into three buyer questions you can check yourself.
+description: What mentions, website clicks and discovery topics in ChatGPT's Business Hub show over the past 28 days, and how to turn a topic into buyer questions.
 published: 2026-11-30
 ---
 
@@ -40,13 +40,13 @@ That is why the next step is to ask the questions yourself.
 
 ## Turn one topic into three buyer questions
 
-Pick the topic closest to what you most want to sell. Then write three questions a buyer would ask about it, using the situations from [our list of 15 prompts](/blog/chatgpt-prompts-to-test-local-business-visibility/): one about the service and place, one with a specific requirement, and one with a deadline or a budget.
+Pick the topic closest to what you most want to sell. Then write three questions a buyer would ask about it, using the situations from [our list of 15 prompts](/blog/chatgpt-prompts-to-test-local-business-visibility/): one about the service and place, one with a specific requirement, and one with an urgent need or a budget.
 
 Suppose a bakery's Insights listed a topic about birthday cakes. Its three questions could be:
 
 1. "Which bakeries in [town] make custom birthday cakes?"
 2. "Where can I order a nut-free birthday cake in [town]?"
-3. "I need a birthday cake for 20 people by Saturday. Which bakery in [town] can do it?"
+3. "I need a birthday cake for 20 people today. Which bakery in [town] can do it?"
 
 The topic in this example is invented. Use the exact topics your own Insights show.
 
@@ -54,7 +54,7 @@ The topic in this example is invented. Use the exact topics your own Insights sh
 
 Ask each question in a Temporary Chat set to Unpersonalized, twice, and record two things from every answer.
 
-**The businesses, in order.** Note whether you are named and where. If you appear for the first question but not the second, the gap is in what your pages say about the requirement.
+**The businesses, in order.** Note whether you are named and where. If you appear for the first question but not the second, the gap is likely in what your pages, or the pages that cite you, say about the requirement.
 
 **The sources.** When ChatGPT searches the web, it links the pages it used. Sort them into your own pages, competitors' pages, directories and articles. Each kind needs a different fix, and [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/) goes through them one by one.
 
@@ -75,7 +75,7 @@ In this example, the bakery shows up for the general question and drops out once
 
 ## What claiming changes, and what it doesn't
 
-Once your claim is approved, OpenAI lets you edit your website, business description, category, logo and some policies, and it reviews changes before publishing them. Keep the description accurate and specific. The help page is also clear about what claiming does not do:
+Once your claim and the Persona check are approved, OpenAI lets you edit your website, business description, category, logo and some policies, and it reviews changes before publishing them. Keep the description accurate and specific. The help page is also clear about what claiming does not do:
 
 - Claiming doesn't change your visibility in ChatGPT and doesn't give you control over its recommendations.
 - "Advertising doesn't influence ChatGPT's independent answers."
@@ -85,6 +85,6 @@ So a claimed profile gives you accurate details and a view of the answers you ar
 
 ## Check the questions you don't appear in
 
-The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, whether or not your business comes up in the answers, and turns them into a score from 0 to 100, with one score per model. We email you the link within a few hours.
+The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, whether or not your business comes up in the answers, and turns them into a score from 0 to 100, with one score per model. We email you the link within a few hours. The answers and cited pages behind the score come in the $9 repair report. The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

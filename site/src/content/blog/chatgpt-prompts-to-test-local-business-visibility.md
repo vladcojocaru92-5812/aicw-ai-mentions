@@ -1,10 +1,10 @@
 ---
 title: 15 ChatGPT Prompts to Test Your Local Business Visibility
-description: Fifteen buyer questions to copy into ChatGPT, grouped by five buying situations, with three examples each for different kinds of local business. Plus a sheet to record the answers.
+description: Fifteen buyer questions to copy into ChatGPT across five buying situations, written for different local businesses, plus a sheet to record the answers.
 published: 2026-11-30
 ---
 
-A buyer rarely types your business name. They describe a need: a service in their town, something urgent, a budget, a special requirement, or two options they are weighing. The fifteen questions below cover those five situations, three examples each, written for different kinds of local business.
+A buyer who doesn't know you yet can't type your business name. They describe a need: a service in their town, something urgent, a budget, a special requirement, or two options they are weighing. The fifteen questions below cover those five situations, three examples each, written for different kinds of local business.
 
 Change the brackets to fit your business and town, then ask each question the way [the first guide](/blog/how-to-check-if-chatgpt-recommends-your-business/) describes: a Temporary Chat set to Unpersonalized, each question twice, and every answer written down.
 
@@ -50,7 +50,7 @@ The buyer already has names and wants help choosing. These questions name you, s
 
 ## Write the answers down
 
-Copy this sheet into a spreadsheet. Put the question you actually asked in the second column, since your version will differ from the example. Write down every business named, in the order given, then your own position, or "not named".
+Copy this sheet into a spreadsheet. Put the question you actually asked in the second column, since your version will differ from the example. Write down every business named, in the order given, then your own position, or "not named". Add a row for each second run.
 
 <figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Results sheet">
@@ -80,7 +80,7 @@ Copy this sheet into a spreadsheet. Put the question you actually asked in the s
 
 ## Reading the sheet
 
-- **Group the rows by situation.** If you come up for service and place but never for special requirements, the gap is in what your pages say about those requirements.
+- **Group the rows by situation.** If you come up for service and place but never for special requirements, the gap is likely in what your pages, or the pages that cite you, say about those requirements.
 - **Look at who keeps appearing.** A competitor named in most rows is the one to study first.
 - **Open the links.** They show which pages ChatGPT relied on: a competitor's site, a directory, an article. [Which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/) explains what to check on each.
 
@@ -88,6 +88,6 @@ Fifteen questions on one day are a sample. Answers vary between runs, between as
 
 ## Let us ask the questions
 
-The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, and turns the answers into a score from 0 to 100, with one score per model. We email you the link within a few hours.
+The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, and turns the answers into a score from 0 to 100, with one score per model. We email you the link within a few hours. The answers and cited pages behind the score come in the $9 repair report. The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>
