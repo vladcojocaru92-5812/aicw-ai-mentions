@@ -33,6 +33,7 @@
   --ink-2: #44536b;
   --paper-rule: #d5dde6;
   --rule-strong: #9fb0c0;
+  --paper-tint: #eef2f8;
   --field-rule: #6b7d92;
   --gold: #f2c230;
   --tape: rgba(242, 194, 48, 0.62);
@@ -229,6 +230,8 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .edit-text { margin-block: 14px 20px; font-size: 16px; }
 .edit-text p + p { margin-top: 8px; }
 .edit-after { border-top: 2px solid var(--navy); padding-top: 12px; }
+/* Code is the one place for a monospace face: a file the reader pastes as is. */
+.prose pre { margin-top: 10px; padding: 14px 16px; white-space: pre-wrap; background: var(--paper-tint); border-radius: 2px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .prose .btn { margin-top: 0.4em; }
 
 .table-scroll { overflow-x: auto; }
