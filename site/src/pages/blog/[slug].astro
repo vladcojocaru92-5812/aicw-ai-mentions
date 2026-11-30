@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { isoDate, printDate } from '../../lib/dates.ts';
+
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, published, updated } = post.data;
+const { Content } = await render(post);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: isoDate(published),
+  dateModified: isoDate(updated ?? published),
+  author: { '@type': 'Organization', name: 'GEOX' },
+  publisher: { '@type': 'Organization', name: 'GEOX' },
+  ...(Astro.site && { mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }),
+};
+---
+
+<Base title={`${title} | GEOX`} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main class="wrap reading">
+    <header class="post-head">
+      <h1 class="vinyl-h2">{title}</h1>
+      <p class="lead">{description}</p>
+      <p class="fine">
+        Published <time datetime={isoDate(published)}>{printDate(published)}</time>
+        {updated && <>· Updated <time datetime={isoDate(updated)}>{printDate(updated)}</time></>}
+      </p>
+    </header>
+
+    <article class="paper sheet prose">
+      <span class="tape post-t" aria-hidden="true"></span>
+      <Content />
+    </article>
+  </main>
+
+  <script is:inline slot="end">
+    // "Copy" buttons in articles put the named table on the clipboard as tab-separated rows, which paste into a spreadsheet.
+    for (const button of document.querySelectorAll('button[data-copy]')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).innerText);
+        button.textContent = 'Copied';
+      });
+    }
+  </script>
+</Base>

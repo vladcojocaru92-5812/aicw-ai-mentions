@@ -32,6 +32,7 @@
   --navy: #0d2b6b;
   --ink-2: #44536b;
   --paper-rule: #d5dde6;
+  --rule-strong: #9fb0c0;
   --field-rule: #6b7d92;
   --gold: #f2c230;
   --tape: rgba(242, 194, 48, 0.62);
@@ -131,14 +132,18 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .section { padding-block: 112px; border-top: 1px solid var(--vinyl-rule); }
 .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; align-items: start; }
 
-.printout { padding: 26px 26px 0; max-width: 520px; transform: rotate(-0.8deg); }
-.printout-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding-bottom: 12px; border-bottom: 1px dashed var(--paper-rule); }
-.printout q { display: block; margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.35; quotes: "“" "”"; }
-.printout ol { margin-top: 16px; padding: 0; list-style: none; }
-.printout li { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--paper-rule); font-size: 17px; }
-.printout li b { font-weight: 800; font-stretch: 62%; font-size: 26px; line-height: 1; }
-.printout li span:last-child { font-size: 13px; }
-.missing { margin: 14px -26px 0; padding: 14px 26px; background: var(--navy); color: var(--paper); font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+.printout { --pad: 26px; padding: 26px var(--pad) 0; max-width: 520px; transform: rotate(-0.8deg); }
+/* The same answer slip printed flat inside an article sheet: a ruled box, no second shadow. */
+.answer { --pad: 22px; padding: 20px var(--pad) 0; border: 1px solid var(--paper-rule); line-height: 1.5; }
+:is(.printout, .answer) .printout-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding-bottom: 12px; border-bottom: 1px dashed var(--paper-rule); }
+:is(.printout, .answer) q { display: block; margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.35; quotes: "“" "”"; }
+:is(.printout, .answer) ol { margin-top: 16px; padding: 0; list-style: none; }
+:is(.printout, .answer) li { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--paper-rule); font-size: 17px; }
+:is(.printout, .answer) li b { font-weight: 800; font-stretch: 62%; font-size: 26px; line-height: 1; }
+:is(.printout, .answer) li span:last-child { font-size: 13px; }
+.answer-text { margin-top: 14px; font-size: 16px; }
+.answer-text sup { font-weight: 700; font-size: 11px; padding-inline: 1px; }
+.missing { margin: 14px calc(-1 * var(--pad)) 0; padding: 14px var(--pad); background: var(--navy); color: var(--paper); font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
 .missing span:last-child { font-weight: 400; color: #c9d6ee; }
 .printout + .fine { margin-top: 18px; max-width: 520px; }
 
@@ -184,8 +189,60 @@ a { color: inherit; text-underline-offset: 0.22em; }
 /* Door-hours decal: the small print, lettered on the glass. */
 .decal { display: flex; justify-content: center; text-align: center; flex-wrap: wrap; gap: 6px 28px; padding-block: 22px 30px; border-top: 1px solid var(--vinyl-rule); font-weight: 600; font-stretch: 125%; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vinyl); }
 
+.mast nav a[aria-current="page"] { text-decoration: underline; }
+.decal nav { display: contents; }
+.decal a { text-decoration-thickness: 1px; }
+.decal a:hover { text-decoration-thickness: 2px; }
+
+/* Reading pages: the headline is lettered on the glass, the text is printed on one long sheet taped below it. */
+.reading { width: min(820px, 100% - 96px); padding-block: 72px 112px; }
+.post-head { padding-bottom: 48px; }
+.post-head .vinyl-h2 { max-width: 22ch; }
+.post-head .lead { margin-top: 18px; }
+.post-head .fine { margin-top: 18px; }
+.sheet { padding: 56px 64px 64px; }
+.tape.post-t { width: 92px; left: 40px; top: -12px; transform: rotate(-4deg); }
+.tape.index-t { width: 84px; right: 30px; top: -11px; transform: rotate(6deg); }
+
+.prose { font-size: 18px; line-height: 1.65; }
+.prose > * + * { margin-top: 1.1em; }
+.prose > .tape + * { margin-top: 0; }
+.prose h2 { margin-top: 2.2em; font-size: 28px; line-height: 1.15; font-weight: 800; font-stretch: 104%; letter-spacing: -0.02em; text-wrap: balance; }
+.prose h3 { margin-top: 1.8em; font-size: 20px; line-height: 1.25; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
+.prose :is(h2, h3) + * { margin-top: 0.6em; }
+.prose a { font-weight: 600; text-decoration-thickness: 1.5px; }
+.prose a:hover { text-decoration-thickness: 2.5px; }
+.prose strong { font-weight: 700; }
+.prose > :is(ul, ol) { padding-left: 1.4em; }
+.prose > :is(ul, ol) > li + li { margin-top: 0.5em; }
+.prose > ol > li::marker { font-weight: 800; }
+/* A question to ask, printed between two perforations; no bar down the side. */
+.prose blockquote { margin: 1.4em 0 0; padding: 16px 0; border-block: 1px dashed var(--rule-strong); font-size: 20px; font-weight: 600; line-height: 1.4; }
+.prose hr { margin-block: 2.4em; border: 0; border-top: 2px solid var(--navy); }
+.prose figure { margin-block: 1.8em; }
+.prose figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.prose .btn { margin-top: 0.4em; }
+
+.table-scroll { overflow-x: auto; }
+.prose table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.prose th { padding: 0 14px 10px 0; border-bottom: 2px solid var(--navy); text-align: left; vertical-align: bottom; font-size: 12px; font-weight: 800; font-stretch: 125%; letter-spacing: 0.05em; text-transform: uppercase; }
+.prose td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--paper-rule); vertical-align: top; }
+.prose td:first-child { white-space: nowrap; }
+.prose td:empty::after { content: "\00a0"; }
+
+/* Blog index: a printed list of articles, flush rows like the price list. */
+.index-sheet { padding: 28px 0 8px; }
+.index-sheet .printed-head { padding: 0 32px 10px; }
+.post-list { margin: 0; padding: 0; list-style: none; }
+.post-list li { display: grid; gap: 8px; padding: 24px 32px; border-top: 1px solid var(--paper-rule); }
+.post-list h2 { font-size: 22px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.post-list h2 a { text-decoration: none; }
+.post-list h2 a:hover { text-decoration: underline; }
+.post-list p { font-size: 16px; color: var(--ink-2); max-width: 62ch; }
+.post-list time { font-size: 14px; }
+
 /* Thanks page */
-.received { max-width: 560px; margin: 96px auto 0; padding: 32px; }
+.received { max-width: 560px; margin: 96px auto; padding: 32px; }
 .received h1 { font-size: 34px; font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.1; }
 .received p { margin-top: 12px; font-size: 18px; }
 .received .btn { margin-top: 24px; }
@@ -199,6 +256,8 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .ticket-stub { border-left: 0; border-top: 2px dashed #9fb0c0; flex-direction: row; align-items: baseline; gap: 12px; }
   .ticket-stub .amount { font-size: 56px; }
   .section { padding-block: 80px; }
+  .reading { padding-block: 56px 88px; }
+  .sheet { padding: 44px 40px 48px; }
 }
 @media (max-width: 560px) {
   .window { margin: 6px; }
@@ -239,6 +298,17 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .price { grid-template-columns: 1fr; padding: 22px 20px; }
   .prices .printed-head, .prices-note { padding-inline: 20px; margin-inline: 0; }
   .price-line .amount { font-size: 40px; }
+  .reading { padding-block: 36px 72px; }
+  .post-head { padding-bottom: 36px; }
+  .sheet { padding: 32px 20px 36px; }
+  .tape.post-t { width: 70px; left: 20px; top: -10px; transform: rotate(-4deg); }
+  .tape.index-t { width: 64px; right: 20px; top: -10px; transform: rotate(5deg); }
+  .prose { font-size: 17px; }
+  .prose h2 { font-size: 24px; }
+  .prose blockquote { font-size: 18px; }
+  .answer { --pad: 16px; padding-top: 16px; }
+  .index-sheet .printed-head { padding-inline: 20px; }
+  .post-list li { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .window::before { display: none; }

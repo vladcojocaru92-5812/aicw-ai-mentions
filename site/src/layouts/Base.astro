@@ -1,0 +1,52 @@
+---
+import '../styles/geox.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+// No canonical until `site` is set in astro.config.mjs: a wrong domain here would be worse than none.
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const inBlog = Astro.url.pathname.startsWith('/blog');
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08151f" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <slot name="head" />
+</head>
+<body>
+  <div class="window">
+    <header class="wrap mast">
+      <a class="wordmark" href="/">GEOX</a>
+      <nav aria-label="Main navigation">
+        <a href="/blog/" aria-current={inBlog ? 'page' : undefined}>Blog</a>
+        <a href="/#pricing">Pricing</a>
+        <a class="pill" href="/#check" data-plan="free">Free check</a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="wrap decal">
+      <nav aria-label="Footer"><a href="/#check">Free check</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a></nav>
+      <span>GEOX · AI visibility reports</span>
+      <span>One brand per report</span>
+      <span>No subscription</span>
+      <span>Scored with GPT-5.4 Nano and Gemini 3 Flash</span>
+    </footer>
+  </div>
+  <slot name="end" />
+</body>
+</html>
