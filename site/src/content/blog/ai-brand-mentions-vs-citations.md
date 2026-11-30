@@ -111,7 +111,7 @@ The repair report sorts the scan’s answers into findings and matches paste-rea
 }</code></pre>
 </div>
 </div>
-<figcaption>Excerpt from a repair report generated for a made-up bakery from an invented scan. The file has one entry per question.</figcaption>
+<figcaption>Excerpt from a repair report generated for a made-up bakery from an invented scan. The file has one entry for each of the first five scanned questions.</figcaption>
 </figure>
 
 The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, the findings in order, and one brief to paste into an AI editor or hand to a developer. See [what each report costs](/#pricing).

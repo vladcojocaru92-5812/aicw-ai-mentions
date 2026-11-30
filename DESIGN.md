@@ -237,7 +237,7 @@ Night glass and white paper, with navy ink and gold tape as the only two hues th
 
 **Display Font:** Archivo (with system-ui, sans-serif)
 **Body Font:** Archivo (with system-ui, sans-serif)
-**Label/Mono Font:** Archivo at 125% width; no second family
+**Label/Mono Font:** Archivo at 125% width; no second family. Paste-ready code is the one exception: ui-monospace at 13px on Thumbed Paper.
 
 **Character:** One grotesque, self-hosted as a variable font (weight 400–800, width 62–125%), stretched and squeezed instead of paired. Wide 800 capitals read like a printed form header, condensed 800 numerals read like a grade card, and 100% width carries the reading text. In code, width is set with `font-stretch`.
 
