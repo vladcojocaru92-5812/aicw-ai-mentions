@@ -10,7 +10,8 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 // No canonical until `site` is set in astro.config.mjs: a wrong domain here would be worse than none.
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const inBlog = Astro.url.pathname.startsWith('/blog');
+const path = Astro.url.pathname;
+const blogCurrent = path === '/blog/' ? 'page' : path.startsWith('/blog/') ? 'true' : undefined;
 ---
 
 <html lang="en">
@@ -31,7 +32,7 @@ const inBlog = Astro.url.pathname.startsWith('/blog');
     <header class="wrap mast">
       <a class="wordmark" href="/">GEOX</a>
       <nav aria-label="Main navigation">
-        <a href="/blog/" aria-current={inBlog ? 'page' : undefined}>Blog</a>
+        <a href="/blog/" aria-current={blogCurrent}>Blog</a>
         <a href="/#pricing">Pricing</a>
         <a class="pill" href="/#check" data-plan="free">Free check</a>
       </nav>

@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// ponytail: copied from buildBattlecard() in src/utils/report-battlecards.ts, run on a made-up scan
+// (Maple & Main vs Sugar Street, 2 engines, 6 bakery questions). Regenerate if that file's wording changes.
+const rival = 'Sugar Street Bakery';
+const metrics = [
+  ['Share of voice', '8.0%', '31.0%'],
+  ['Mentions', '3', '9'],
+  ['Average position', '3.7', '1.4'],
+  ['Cited URLs', '0', '5'],
+  ['Cited domains', '0', '3'],
+  ['Engines covering', '2', '2'],
+];
+const strengths = [
+  'Present in all 2 tested engines.',
+  'Higher share of voice: 31.0% versus your 8.0%.',
+  'Named earlier: average position 1.4 versus your 3.7.',
+  'More mentions: 9 versus your 3.',
+  'Its own site is cited: 2 pages on sugarstreet.example.',
+];
+const plan = [
+  ['Get listed on rivertonfoodie.example, citymenus.example.', 'These pages cite Sugar Street Bakery and never cite you.'],
+  ['Publish a quotable answer page for: "Where can I order a nut-free birthday cake in Riverton?"; "Where can I get a last-minute cake in Riverton?"; "Who makes gluten-free cupcakes in Riverton?".', 'Sugar Street Bakery appears in these answers and you do not.'],
+  ['Publish primary pages equivalent to: https://sugarstreet.example/custom-cakes , https://sugarstreet.example/allergens.', 'Their own domain is cited 2 times; yours is not cited at all.'],
+];
+const sources = [
+  ['rivertonfoodie.example', ['https://rivertonfoodie.example/best-birthday-cakes', 'https://rivertonfoodie.example/nut-free-treats']],
+  ['citymenus.example', ['https://citymenus.example/riverton/bakeries']],
+] as const;
+---
+
+<Base title="Sample: Beat Them Competitor Report ($19) | GEOX" description="One competitor card from the $19 Beat Them report, filled in for a made-up bakery: the side-by-side numbers, why they win, the battle plan and the sources to win.">
+  <main class="wrap reading">
+    <header class="post-head">
+      <h1 class="vinyl-h2">A sample page from the Beat Them report</h1>
+      <p class="lead">The $19 report has a card like this for each of up to three competitors the models named in your scan. Here it is for a made-up bakery.</p>
+      <p class="fine">Maple &amp; Main, Sugar Street, the sites and the numbers are invented. The wording is what the report prints for these numbers.</p>
+    </header>
+
+    <article class="paper sheet prose">
+      <span class="tape post-t" aria-hidden="true"></span>
+      <p class="printed-head">Beat them · Example</p>
+      <h2>Maple &amp; Main Bakery vs {rival}</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>You</th><th>{rival}</th></tr></thead>
+        <tbody>{metrics.map(([label, you, them]) => <tr><td>{label}</td><td>{you}</td><td>{them}</td></tr>)}</tbody>
+      </table>
+
+      <h3>Why they win</h3>
+      <ul>{strengths.map((s) => <li>{s}</li>)}</ul>
+
+      <h3>Where they are exposed</h3>
+      <p>No measured weakness in this scan.</p>
+
+      <h3>Battle plan</h3>
+      <ol>{plan.map(([action, why]) => <li><strong>{action}</strong> <span class="muted">{why}</span></li>)}</ol>
+
+      <h3>Sources to win</h3>
+      <ul>{sources.map(([domain, urls]) => <li><strong>{domain}</strong>: {urls.join(', ')}</li>)}</ul>
+
+      <p class="note">A starting point, not a guarantee that you will outrank them. Answers were collected through provider APIs, which can differ from the signed-in consumer product.</p>
+
+      <hr />
+      <p>The report builds each card from the answers in your scan: the questions asked, the brands named and the pages cited. For now we send your free score first, and you order Beat Them by replying to that email.</p>
+      <p class="actions">
+        <a class="btn" href="/?plan=beat#check">Get Beat Them for $19</a>
+        <a class="btn ghost" href="/#check">Start with the free check</a>
+      </p>
+    </article>
+  </main>
+</Base>

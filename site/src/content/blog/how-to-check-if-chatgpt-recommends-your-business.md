@@ -36,7 +36,7 @@ The second kind of question is closer to how new customers find a business, so m
 
 ## Make the test fair
 
-- **Use a temporary chat.** ChatGPT can remember your earlier conversations and shape its answers around them. A Temporary Chat doesn't use that memory, so you see something closer to what a stranger would see.
+- **Use a temporary chat, unpersonalized.** ChatGPT can remember your earlier conversations and shape its answers around them. Open a Temporary Chat and, if ChatGPT asks, choose Unpersonalized before your first message. That turns off memory and custom instructions for the chat, so you see something closer to what a stranger would see.
 - **Don't introduce yourself.** If you start with "I own Maple & Main", the model knows which answer you're hoping for.
 - **Name the town or neighborhood.** Say it the way a buyer would type it.
 - **Ask each question twice, in separate chats.** Answers change from one run to the next. One answer is a sample, not a verdict.
@@ -56,10 +56,10 @@ Questions 1 and 5 name you, so they show what ChatGPT says once someone has your
 
 ## Log every answer
 
-Copy this table into a spreadsheet and fill in one row per answer. Write the businesses down in the order ChatGPT named them, because third on the list is not the same as first. Paste the links exactly as they appear so you can open them later. In the Model column, write what you used, for example "ChatGPT, free plan, temporary chat", so next month's check compares like with like.
+Copy this table into a spreadsheet and fill in one row per answer. Write the businesses down in the order ChatGPT named them, because third on the list is not the same as first. Paste the links exactly as they appear so you can open them later. In the Model column, write what you used, for example "ChatGPT, temporary chat, unpersonalized", so next month's check compares like with like.
 
 <figure>
-<div class="table-scroll">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Answer log">
 <table id="answer-log">
 <thead><tr><th>Date</th><th>Model</th><th>Question</th><th>Businesses named, in order</th><th>Links cited</th></tr></thead>
 <tbody>
@@ -77,18 +77,18 @@ Copy this table into a spreadsheet and fill in one row per answer. Write the bus
 Here is the bakery's row for the nut-free cake question.
 
 <figure>
-<div class="table-scroll">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Example row">
 <table>
 <thead><tr><th>Date</th><th>Model</th><th>Question</th><th>Businesses named, in order</th><th>Links cited</th></tr></thead>
 <tbody>
-<tr><td>2026-11-30</td><td>ChatGPT, free plan, temporary chat</td><td>Where can I order a nut-free birthday cake in Riverton?</td><td>1. Sugar Street Bakery<br />2. The Flour Room<br />3. Crumb &amp; Co.</td><td>sugarstreet.example/custom-cakes<br />citymenus.example/riverton/bakeries</td></tr>
+<tr><td>2026-11-30</td><td>ChatGPT, temporary chat, unpersonalized</td><td>Where can I order a nut-free birthday cake in Riverton?</td><td>1. Sugar Street Bakery<br />2. The Flour Room<br />3. Crumb &amp; Co.</td><td>sugarstreet.example/custom-cakes<br />citymenus.example/riverton/bakeries</td></tr>
 </tbody>
 </table>
 </div>
 <figcaption>Example row. The bakeries and links are made up.</figcaption>
 </figure>
 
-Read it like this: Maple & Main isn't named, and neither link is on its website. One is a competitor's cake page and the other is a local directory. Those two pages are where to look next.
+Read it like this: Maple & Main isn't named, and neither link is on its website. One is a competitor's cake page and the other is a local directory. Those two pages are where to look next, and [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/) walks through what to check on each.
 
 ## What this check can't tell you
 

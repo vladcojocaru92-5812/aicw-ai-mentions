@@ -9,6 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pages: Array<[string, Date?]> = [
     ['/'],
     ['/blog/'],
+    ['/sample/beat-them/'],
     ...posts.map((p): [string, Date] => [`/blog/${p.id}/`, p.data.updated ?? p.data.published]),
   ];
   const urls = pages.map(([path, date]) => `<url><loc>${new URL(path, site).href}</loc>${date ? `<lastmod>${isoDate(date)}</lastmod>` : ''}</url>`);

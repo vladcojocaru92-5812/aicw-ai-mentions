@@ -132,7 +132,7 @@ const answer = [
           </div>
           <div class="price">
             <div class="price-line"><h3>Beat Them report</h3><span class="dots" aria-hidden="true"></span><span class="amount">$19</span></div>
-            <p>Everything in the repair report, plus a side-by-side with up to three competitors the models named, the sites that send buyers their way, and a plan for closing the gap.</p>
+            <p>Everything in the repair report, plus a side-by-side with up to three competitors the models named, the sites that send buyers their way, and a plan for closing the gap. <a href="/sample/beat-them/">See a sample page</a></p>
             <a class="btn ghost" href="#check" data-plan="beat">Get Beat Them for $19</a>
           </div>
           <p class="prices-note">We send your free score first. To get a paid report, reply to that email.</p>
@@ -163,12 +163,14 @@ const answer = [
   <script is:inline slot="end">
     // Price buttons label the request with the offer they came from; without JS the form still sends a free check.
     const titles = { free: 'Free check request', repair: 'Repair report request · $9', beat: 'Beat Them request · $19' };
+    // Other pages link here as /?plan=beat#check.
     const form = document.getElementById('check');
-    for (const link of document.querySelectorAll('a[data-plan]')) {
-      link.addEventListener('click', () => {
-        form.elements.plan.value = link.dataset.plan;
-        document.getElementById('slip-title').textContent = titles[link.dataset.plan];
-      });
-    }
+    const choose = (plan) => {
+      if (!Object.hasOwn(titles, plan ?? '')) return;
+      form.elements.plan.value = plan;
+      document.getElementById('slip-title').textContent = titles[plan];
+    };
+    choose(new URLSearchParams(location.search).get('plan'));
+    for (const link of document.querySelectorAll('a[data-plan]')) link.addEventListener('click', () => choose(link.dataset.plan));
   </script>
 </Base>

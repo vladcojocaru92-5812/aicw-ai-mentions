@@ -44,11 +44,13 @@ const schema = {
 
   <script is:inline slot="end">
     // "Copy" buttons in articles put the named table on the clipboard as tab-separated rows, which paste into a spreadsheet.
+    // textContent, not innerText: innerText would copy the headers in the uppercase the CSS shows.
     for (const button of document.querySelectorAll('button[data-copy]')) {
       button.hidden = false;
-      button.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).innerText);
-        button.textContent = 'Copied';
+      button.addEventListener('click', () => {
+        const rows = [...document.getElementById(button.dataset.copy).rows];
+        const tsv = rows.map((r) => [...r.cells].map((c) => c.textContent.trim()).join('\t')).join('\n');
+        navigator.clipboard.writeText(tsv).then(() => { button.textContent = 'Copied'; }, () => { button.textContent = 'Copy failed. Select the table instead.'; });
       });
     }
   </script>

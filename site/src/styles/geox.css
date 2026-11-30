@@ -43,6 +43,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { background: var(--frame); scrollbar-color: var(--glass-hi) var(--frame); }
 body { margin: 0; font-family: Archivo, system-ui, sans-serif; font-stretch: 100%; color: var(--vinyl); line-height: 1.5; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
@@ -195,7 +196,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .decal a:hover { text-decoration-thickness: 2px; }
 
 /* Reading pages: the headline is lettered on the glass, the text is printed on one long sheet taped below it. */
-.reading { width: min(820px, 100% - 96px); padding-block: 72px 112px; }
+.reading { max-width: 820px; padding-block: 72px 112px; }
 .post-head { padding-bottom: 48px; }
 .post-head .vinyl-h2 { max-width: 22ch; }
 .post-head .lead { margin-top: 18px; }
@@ -204,7 +205,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .tape.post-t { width: 92px; left: 40px; top: -12px; transform: rotate(-4deg); }
 .tape.index-t { width: 84px; right: 30px; top: -11px; transform: rotate(6deg); }
 
-.prose { font-size: 18px; line-height: 1.65; }
+.prose { font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; }
 .prose > * + * { margin-top: 1.1em; }
 .prose > .tape + * { margin-top: 0; }
 .prose h2 { margin-top: 2.2em; font-size: 28px; line-height: 1.15; font-weight: 800; font-stretch: 104%; letter-spacing: -0.02em; text-wrap: balance; }
@@ -221,12 +222,21 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .prose hr { margin-block: 2.4em; border: 0; border-top: 2px solid var(--navy); }
 .prose figure { margin-block: 1.8em; }
 .prose figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.prose .note { font-size: 14px; color: var(--ink-2); }
+.prose .printed-head + h2 { margin-top: 0.5em; }
+.prose .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* A before/after edit printed in the same ruled box as an answer. */
+.edit-text { margin-block: 14px 20px; font-size: 16px; }
+.edit-text p + p { margin-top: 8px; }
+.edit-after { border-top: 2px solid var(--navy); padding-top: 12px; }
 .prose .btn { margin-top: 0.4em; }
 
 .table-scroll { overflow-x: auto; }
-.prose table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.table-scroll table { min-width: 600px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
 .prose th { padding: 0 14px 10px 0; border-bottom: 2px solid var(--navy); text-align: left; vertical-align: bottom; font-size: 12px; font-weight: 800; font-stretch: 125%; letter-spacing: 0.05em; text-transform: uppercase; }
-.prose td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--paper-rule); vertical-align: top; }
+.prose h2 + table { margin-top: 1.2em; }
+.prose td { font-variant-numeric: tabular-nums; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--paper-rule); vertical-align: top; }
 .prose td:first-child { white-space: nowrap; }
 .prose td:empty::after { content: "\00a0"; }
 
@@ -307,6 +317,8 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .prose h2 { font-size: 24px; }
   .prose blockquote { font-size: 18px; }
   .answer { --pad: 16px; padding-top: 16px; }
+  .answer li { grid-template-columns: 34px 1fr; row-gap: 2px; }
+  .answer li span:last-child { grid-column: 2; }
   .index-sheet .printed-head { padding-inline: 20px; }
   .post-list li { padding: 20px; }
 }
