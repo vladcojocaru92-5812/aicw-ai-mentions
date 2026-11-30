@@ -22,8 +22,8 @@ const answer = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#08151f" />
-  <title>GEOX: does AI recommend your business?</title>
-  <meta name="description" content="Check your brand’s AI visibility for free. Get a score based on what the models actually said, and a $9 repair report if you want to know what to change." />
+  <title>Free AI Visibility Checker for Small Businesses | GEOX</title>
+  <meta name="description" content="Free AI visibility checker for small businesses. We ask GPT and Gemini the questions your buyers ask and email you a 0–100 score within a few hours." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -54,25 +54,30 @@ const answer = [
             </label>
             <input type="hidden" name="plan" value="free" />
             <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
-            <button class="btn" type="submit">Check my visibility for free</button>
+            <div class="slip-send">
+              <button class="btn" type="submit">Check my visibility for free</button>
+              <p class="muted">We’ll email you a link to your score within a few hours. No account or credit card needed.</p>
+            </div>
           </form>
-          <p class="fine">No account or credit card needed. We’ll email you a link to your score within a few hours.</p>
         </div>
 
-        <figure class="paper placard" aria-label="Example score card for an illustrative bakery">
-          <span class="tape placard-a" aria-hidden="true"></span>
-          <span class="tape placard-b" aria-hidden="true"></span>
-          <div class="placard-band"><span>AI visibility</span><span>Maple &amp; Main</span></div>
-          <div class="placard-body">
-            <p class="grade">41<small>/100</small></p>
-            <p class="verdict">Weak</p>
-            <dl class="engines">
-              <dt>GPT-5.4 Nano</dt><dd>34</dd>
-              <dt>Gemini 3 Flash</dt><dd>48</dd>
-            </dl>
-            <p class="stamp muted">Example · illustrative bakery and numbers</p>
-          </div>
-        </figure>
+        <div class="placard-wrap">
+          <figure class="paper placard" aria-label="Example score card for an illustrative bakery">
+            <span class="tape placard-a" aria-hidden="true"></span>
+            <span class="tape placard-b" aria-hidden="true"></span>
+            <div class="placard-band"><span>AI visibility</span><span>Maple &amp; Main</span></div>
+            <div class="placard-body">
+              <p class="grade">41<small>/100</small></p>
+              <p class="verdict">Weak</p>
+              <dl class="engines">
+                <dt>GPT-5.4 Nano</dt><dd>34</dd>
+                <dt>Gemini 3 Flash</dt><dd>48</dd>
+              </dl>
+              <p class="stamp muted">Example · illustrative bakery and numbers</p>
+            </div>
+          </figure>
+          <p class="fine placard-note">Your free check gives you the overall score from 0 to 100, one score per model and the parts that make it up, with their weights.</p>
+        </div>
       </section>
 
       <section class="section" aria-labelledby="free">

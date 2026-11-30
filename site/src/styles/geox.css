@@ -109,8 +109,11 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .slip input::placeholder { color: #5b6a7f; }
 .slip input:focus-visible { border-color: var(--navy); outline: 2px solid var(--navy); outline-offset: 1px; }
 .slip input:user-invalid { border-color: #b42318; }
-.slip .btn { grid-column: 1 / -1; }
-.hero .fine { margin-top: 14px; }
+/* The button and its promise share the last row; the promise drops below when the slip gets narrow. */
+.slip-send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.slip-send .btn { flex: none; }
+.slip-send p { flex: 1 1 220px; font-size: 14px; line-height: 1.4; }
+.placard-note { margin-top: 28px; max-width: 44ch; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .placard { margin-top: 8px; transform: rotate(1.4deg); animation: press 0.8s var(--ease) 0.25s both; }
@@ -210,7 +213,8 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .hero .placard { order: 2; margin: 20px 0 4px; max-width: none; }
   .hero .lead { order: 3; margin-top: 16px; }
   .hero .slip { order: 4; }
-  .hero .fine { order: 5; }
+  .placard-wrap { display: contents; }
+  .placard-note { order: 5; margin-top: 16px; }
   .placard-band { padding: 8px 14px; font-size: 12px; }
   .placard-body { padding: 8px 14px 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .grade { font-size: 64px; }
@@ -229,6 +233,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .slip { margin-top: 18px; padding: 28px 18px 18px; gap: 12px; grid-template-columns: 1fr; }
   .slip-title { display: none; }
   .slip input { height: 48px; }
+  .slip-send .btn { flex: 1 1 100%; }
   .ticket-main { padding: 22px 20px 6px; }
   .ticket-item { grid-template-columns: 1fr; gap: 8px; }
   .price { grid-template-columns: 1fr; padding: 22px 20px; }
