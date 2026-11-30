@@ -86,6 +86,6 @@ Keep the limits in mind:
 
 ## See this for every competitor at once
 
-The $19 Beat Them report works through this for up to three competitors the models named in your scan. For each one it compares share of voice, mentions, position and the pages and domains cited, lists the sites that cite them and never cite you, and turns those gaps into a plan.
+The $19 Beat Them report finds these pages for you, for up to three competitors the models named in your scan. For each one it compares share of voice, mentions, position and the pages and domains cited, lists the sites that cite them and never cite you, and turns those gaps into a plan. Opening each page and making the edit is still up to you.
 
 <p class="actions"><a class="btn" href="/sample/beat-them/">See a sample page from the report</a><a class="btn ghost" href="/#check">Start with the free check</a></p>

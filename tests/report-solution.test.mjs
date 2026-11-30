@@ -207,6 +207,8 @@ test('battlecard strengths, weaknesses and plan are derived from the metrics', (
   assert.equal(card.you.name, 'Acme CRM');
   assert.ok(card.strengths.some(s => /Higher share of voice/.test(s)));
   assert.ok(card.strengths.some(s => /Its own site is cited/.test(s)));
+  assert.ok(card.strengths.includes('Present in all 3 tested engines.'));
+  assert.ok(buildBattlecard({ ...ctx, bots: BOTS.slice(0, 2) }, ctx.brands[1]).strengths.includes('Present in both tested engines.'));
   assert.ok(card.weaknesses.some(w => /No citations on its own domain/.test(w)) === false);
   assert.deepEqual(card.outreach.map(o => o.domain), ['g2.com']);
   assert.ok(!card.outreach.some(o => o.domain === 'acmecrm.com'));

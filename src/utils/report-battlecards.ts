@@ -86,7 +86,10 @@ export function buildBattlecard(ctx: SolutionContext, competitorBrand: any): Bat
   const strengths: string[] = [];
   const weaknesses: string[] = [];
 
-  if (engineTotal > 0 && them.engines.length === engineTotal) strengths.push(`Present in all ${engineTotal} tested engines.`);
+  if (engineTotal > 0 && them.engines.length === engineTotal) {
+    const all = engineTotal === 1 ? 'the one tested engine' : engineTotal === 2 ? 'both tested engines' : `all ${engineTotal} tested engines`;
+    strengths.push(`Present in ${all}.`);
+  }
   if (them.influence > you.influence) strengths.push(`Higher share of voice: ${pct(them.influence)} versus your ${pct(you.influence)}.`);
   if (them.position !== null && (you.position === null || them.position < you.position)) {
     strengths.push(`Named earlier: average position ${them.position.toFixed(1)}${you.position !== null ? ` versus your ${you.position.toFixed(1)}` : ''}.`);
@@ -148,7 +151,7 @@ export function buildBattlecard(ctx: SolutionContext, competitorBrand: any): Bat
   }
   if (theirOwnedUrls.length > 0 && you.citations === 0) {
     plan.push({
-      action: `Publish primary pages equivalent to: ${theirOwnedUrls.slice(0, 2).join(' , ')}.`,
+      action: `Publish primary pages equivalent to: ${theirOwnedUrls.slice(0, 2).join(', ')}.`,
       why: `Their own domain is cited ${theirOwnedUrls.length} time${theirOwnedUrls.length === 1 ? '' : 's'}; yours is not cited at all.`
     });
   }

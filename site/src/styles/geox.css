@@ -233,7 +233,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 
 .table-scroll { overflow-x: auto; }
 .table-scroll table { min-width: 600px; }
-.prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.prose table { width: 100%; border-collapse: collapse; overflow-wrap: normal; font-size: 15px; line-height: 1.4; }
 .prose th { padding: 0 14px 10px 0; border-bottom: 2px solid var(--navy); text-align: left; vertical-align: bottom; font-size: 12px; font-weight: 800; font-stretch: 125%; letter-spacing: 0.05em; text-transform: uppercase; }
 .prose h2 + table { margin-top: 1.2em; }
 .prose td { font-variant-numeric: tabular-nums; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--paper-rule); vertical-align: top; }
