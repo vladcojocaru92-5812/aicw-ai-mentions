@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+
+const comparisons = await getCollection('compare');
+---
+
+<Base title="AI Visibility Checkers Compared for Small Businesses | GEOX" description="Free AI visibility checkers tested on the same business: what each one asks for, which models it uses, what you get free and what the next step costs.">
+  <main class="wrap reading">
+    <header class="post-head">
+      <h1 class="vinyl-h2">AI visibility tools, tested side by side</h1>
+      <p class="lead">Each comparison runs the same business through both tools in the same week and shows what came back, including where the other tool is enough.</p>
+    </header>
+
+    <div class="paper sheet index-sheet">
+      <span class="tape index-t" aria-hidden="true"></span>
+      <EntryList heading="Comparisons" base="/compare/" entries={comparisons} />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,84 @@
+---
+title: "OtterlyAI vs. GEOX: Do You Need Daily AI Tracking or a One-Time Audit?"
+description: OtterlyAI tracks AI answers daily on a monthly plan. GEOX is a one-time check with a $9 fix list. Prices as of November 30, 2026, and who each one suits.
+published: 2026-11-30
+---
+
+OtterlyAI and GEOX both look at what AI assistants say about a business, but they do different jobs. OtterlyAI checks the same prompts every day or week, for as long as you subscribe. GEOX runs one scan and tells you what to change, for a one-time price.
+
+We make GEOX, so this comparison is written by one of the two sides. Everything about OtterlyAI comes from [its pricing page](https://otterly.ai/pricing), read on November 30, 2026. We did not run OtterlyAI on a business, because its free trial starts with creating an account.
+
+## The short answer
+
+- **You want to watch how answers change over time**, across many prompts, several assistants, or more than one brand or country: OtterlyAI is built for that, and GEOX isn't.
+- **You run a small business and want a list of changes to make this week**, without a subscription: that is what GEOX is for.
+
+## Side by side
+
+<figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="OtterlyAI and GEOX side by side">
+<table>
+<thead><tr><th>&nbsp;</th><th>OtterlyAI</th><th>GEOX</th></tr></thead>
+<tbody>
+<tr><td>How you pay</td><td>Monthly subscription, or an annual subscription at 15% less per month</td><td>Free score, then $9 or $19 once per report. No subscription</td></tr>
+<tr><td>Cheapest paid option</td><td>Lite, €29 a month (€25 a month on the annual option), excluding tax</td><td>Repair report, $9 once</td></tr>
+<tr><td>How often answers are checked</td><td>Daily. Premium and Enterprise can choose weekly</td><td>Once, when you request a check</td></tr>
+<tr><td>Questions</td><td>20 prompts on Lite, 160 on Standard, 535 on Premium, from 1,000 on Enterprise</td><td>A set of buyer questions for your category, chosen by us</td></tr>
+<tr><td>AI assistants</td><td>Seven to choose from: ChatGPT, Google AI Overviews, Perplexity, Microsoft Copilot, Google AI Mode, Google Gemini, Claude. Plans list "3 of 7 AI engines", and each engine uses credits</td><td>Two models through their APIs: GPT-5.4 Nano and Gemini 3 Flash</td></tr>
+<tr><td>History</td><td>Not stated on the pricing page</td><td>None. Each report is a snapshot of one scan</td></tr>
+<tr><td>Competitors</td><td>Unlimited competitors on every plan</td><td>Up to three competitors the models named, in the $19 report</td></tr>
+<tr><td>What you get</td><td>Ongoing tracking, brand reports, and recommendations (3 a week on Lite, unlimited from Standard)</td><td>A 0–100 score free. For $9, the answers and cited pages behind it, findings in order, one brief for your editor or developer, and paste-ready files</td></tr>
+<tr><td>Try it free</td><td>Free trial after creating an account. Length not stated on the pricing page</td><td>Free score by email within a few hours. No account or card</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>OtterlyAI details from its pricing page on November 30, 2026; GEOX details from this site.</figcaption>
+</figure>
+
+## OtterlyAI's plans on November 30, 2026
+
+The page showed us prices in euros, excluding tax. Its FAQ says prices are in USD or EUR, so a visitor elsewhere may see dollars; we didn't check.
+
+<figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="OtterlyAI plans">
+<table>
+<thead><tr><th>Plan</th><th>Monthly billing</th><th>Annual option</th><th>Prompts</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><td>Lite</td><td>€29 a month</td><td>€25 a month</td><td>20</td><td>Daily</td></tr>
+<tr><td>Standard</td><td>€189 a month</td><td>€160 a month</td><td>160</td><td>Daily</td></tr>
+<tr><td>Premium</td><td>€489 a month</td><td>€422 a month</td><td>535</td><td>Daily or weekly</td></tr>
+<tr><td>Enterprise</td><td>Custom</td><td>Custom</td><td>From 1,000</td><td>Daily or weekly</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>With the annual option selected, the page still shows a price per month and doesn't show the yearly total.</figcaption>
+</figure>
+
+Two details from the page help with sizing. One credit is one prompt checked once on one assistant, so a prompt tracked daily on one assistant uses 31 credits a month. And OtterlyAI advises planning for 50 to 100 prompts per topic or market, which is more than Lite's 20.
+
+## For the owner who wants changes this week
+
+You have one website, a few services and a town. You want to know whether AI assistants name you when buyers ask, and what to edit if they don't.
+
+GEOX fits this job. The free check gives you a score from 0 to 100 and one score per model. The $9 repair report adds the questions, answers and cited pages behind the score, the findings in order, one brief to paste into an AI editor or hand to a developer, and files matched to the findings, such as llms.txt, robots.txt rules for AI crawlers, FAQ markup and meta descriptions. You pay once. For now, you order a paid report by replying to the email that brings your free score.
+
+A tracking subscription can answer the first question too. Whether it also gives you edits depends on its recommendations, and on Lite those are limited to three a week.
+
+## For the marketer who tracks change over time
+
+You publish content every month and want to see whether it moves the answers, across more prompts, more assistants and more brands.
+
+OtterlyAI fits this job, and GEOX doesn't try to. GEOX has no dashboard and no history. To see change, you would request another check later and compare the reports yourself. OtterlyAI checks your prompts daily, covers assistants GEOX doesn't (Copilot, Google AI Overviews, AI Mode, Perplexity and Claude), and allows unlimited competitors, brands and team members on every plan.
+
+## What we couldn't check
+
+- How much history OtterlyAI keeps. The pricing page and FAQ don't say.
+- How long its free trial lasts, and whether it asks for a card after sign-up.
+- Its prices in dollars.
+- How it would score our test business. We didn't create an account.
+
+## Try the one-time check first
+
+If you're not sure which job you have, the free GEOX check costs nothing. It asks GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask and emails you a score within a few hours. The scan runs through the models' APIs, so its answers can differ from what a buyer sees in the ChatGPT app.
+
+<a class="btn" href="/#check">Check my visibility for free</a>

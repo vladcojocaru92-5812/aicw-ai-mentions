@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('compare')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+---
+
+<Article entry={Astro.props.entry} />

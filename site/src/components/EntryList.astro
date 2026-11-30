@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { isoDate, printDate } from '../lib/dates.ts';
+
+interface Props {
+  heading: string;
+  id?: string;
+  base: '/blog/' | '/compare/';
+  entries: Array<CollectionEntry<'blog'> | CollectionEntry<'compare'>>;
+}
+
+const { heading, id, base, entries } = Astro.props;
+const sorted = [...entries].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.id.localeCompare(b.id));
+---
+
+<p class="printed-head" id={id}>{heading}</p>
+<ul class="post-list">
+  {sorted.map((entry) => (
+    <li>
+      <h2><a href={`${base}${entry.id}/`}>{entry.data.title}</a></h2>
+      <p>{entry.data.description}</p>
+      <time class="muted" datetime={isoDate(entry.data.published)}>{printDate(entry.data.published)}</time>
+    </li>
+  ))}
+</ul>

@@ -243,6 +243,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 /* Blog index: a printed list of articles, flush rows like the price list. */
 .index-sheet { padding: 28px 0 8px; }
 .index-sheet .printed-head { padding: 0 32px 10px; }
+.index-sheet .post-list + .printed-head { margin-top: 4px; padding-top: 24px; border-top: 2px solid var(--navy); }
 .post-list { margin: 0; padding: 0; list-style: none; }
 .post-list li { display: grid; gap: 8px; padding: 24px 32px; border-top: 1px solid var(--paper-rule); }
 .post-list h2 { font-size: 22px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
