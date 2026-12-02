@@ -1,6 +1,6 @@
 ---
 title: "HubSpot AI Search Grader vs. GEOX: Brand Perception vs. Buyer Questions"
-seoTitle: "HubSpot AI Search Grader vs. GEOX: Free Check"
+seoTitle: "HubSpot AI Search Grader Alternative (Free)"
 description: "HubSpot grades how AI describes a named brand across three models. GEOX starts with what a buyer asks before they know your name and turns gaps into a $9 fix list."
 seoDescription: "Compare HubSpot AI Search Grader and GEOX. See how brand sentiment grading differs from unbranded buyer questions, cited pages and a $9 repair report."
 published: 2026-12-02
@@ -42,7 +42,7 @@ We make GEOX, so this comparison is written by one side. Everything about HubSpo
 <tr><td>How you pay</td><td>Free one-time grader. Ongoing monitoring sits in separate paid HubSpot products</td><td>Free 0 to 100 score, then $9 or $19 once per report. No subscription</td></tr>
 <tr><td>What it asks at the start</td><td>Company name, location, products or services, and industry</td><td>Your website address only for the free score</td></tr>
 <tr><td>Question focus</td><td>Brand perception, recognition, sentiment and market position</td><td>Buyer questions in your category asked without naming your business</td></tr>
-<tr><td>AI assistants</td><td>Three: ChatGPT, Perplexity and Gemini</td><td>Two through their APIs: GPT-5.4 Nano and Gemini 3 Flash</td></tr>
+<tr><td>AI assistants</td><td>Three: ChatGPT, Perplexity and Gemini</td><td>A fixed set, asked through their APIs with web search</td></tr>
 <tr><td>Scoring method</td><td>0 to 100 grade across five dimensions, with sentiment worth 40 of the 100 points</td><td>Deterministic 0 to 100 score: mentions (35%), position (25%), engine coverage (20%), cited sources (20%)</td></tr>
 <tr><td>Sentiment analysis</td><td>Yes, central part of the score</td><td>No sentiment measurement</td></tr>
 <tr><td>Competitors</td><td>Benchmarks market position and share of voice against peers</td><td>Your three most named competitors side by side, with the sources that name them and not you, in the $19 report</td></tr>
@@ -58,7 +58,7 @@ We make GEOX, so this comparison is written by one side. Everything about HubSpo
 
 HubSpot AI Search Grader is built to answer a brand-health question. You enter your company name, location, products or services and industry, and HubSpot returns a free, one-time snapshot across ChatGPT, Perplexity and Gemini.
 
-Its 0 to 100 score breaks brand visibility into five dimensions: sentiment and brand perception (which carries 40 of the 100 points), share of voice, presence quality, brand recognition and market position. It also covers Perplexity alongside ChatGPT and Gemini, which GEOX does not currently query.
+Its 0 to 100 score breaks brand visibility into five dimensions: sentiment and brand perception (which carries 40 of the 100 points), share of voice, presence quality, brand recognition and market position. It covers ChatGPT, Perplexity and Gemini.
 
 If you are preparing a brand review, checking whether AI repeats outdated descriptions of your company, or checking whether models speak about you positively, HubSpot's free grade is a sensible stopping point. You do not need to pay for another tool if that answers your question.
 
@@ -66,7 +66,7 @@ If you are preparing a brand review, checking whether AI repeats outdated descri
 
 Knowing that ChatGPT describes your business warmly when someone types your name does not tell you whether it brings you up to a stranger. For most small businesses, the harder problem is discovery: buyers describe a service, a town or a requirement, and the model names three competitors instead.
 
-GEOX starts from those buyer questions. The free check asks GPT-5.4 Nano and Gemini 3 Flash category questions for your business, counts how often your brand appears, how early it is listed and which sources get cited, and displays a deterministic 0 to 100 score on the results page. No AI grades the AI, and you do not hand over an email address to see the score.
+GEOX starts from those buyer questions. The free check asks AI assistants category questions for your business, counts how often your brand appears, how early it is listed and which sources get cited, and displays a deterministic 0 to 100 score on the results page. No AI grades the AI, and you do not hand over an email address to see the score.
 
 If the score is low, the $9 repair report lets you read every question and answer behind it, open the exact pages the models cited, and follow a prioritized list of changes. For a made-up bakery like Maple & Main, the useful output is not a sentiment score: it is seeing that buyers asking for nut-free birthday cakes in Riverton never hear about Maple & Main, inspecting the competitor cake page ChatGPT cited, and handing an editor the actions and a matching FAQ template to publish on its own cakes page. You supply the real business facts and can re-run the same questions after publishing.
 
@@ -80,6 +80,6 @@ If you also want to see why specific rivals outrank you, the $19 Beat Them repor
 
 ## Try the free check first
 
-You do not have to guess which gap you have. Run HubSpot if you want to check tone and recognition across Perplexity, ChatGPT and Gemini, and run GEOX's free check to see how often GPT-5.4 Nano and Gemini 3 Flash name you on buyer questions. GEOX runs through model APIs, so answers can differ from a buyer's signed-in chat.
+You do not have to guess which gap you have. Run HubSpot if you want to check tone and recognition across Perplexity, ChatGPT and Gemini, and run GEOX's free check to see how often AI assistants name you on buyer questions. GEOX runs through the assistants’ APIs, so answers can differ from a buyer's signed-in chat.
 
 <a class="btn" href="/#check">Get my free score</a>

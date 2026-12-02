@@ -120,6 +120,6 @@ So a claimed profile gives you accurate details and a view of the answers you ar
 
 ## Check the questions you don't appear in
 
-The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, whether or not your business comes up in the answers, and turns them into a deterministic score from 0 to 100, with one score per model (see [how GEOX calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can see how GEOX stacks up against other tools in [AI visibility tools compared](/compare/). The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free GEOX check asks AI assistants the questions a buyer in your category would ask, whether or not your business comes up in the answers, and turns them into a deterministic score from 0 to 100, with one score per assistant (see [how GEOX calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can see how GEOX stacks up against other tools in [AI visibility tools compared](/compare/). The check runs through the assistants' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

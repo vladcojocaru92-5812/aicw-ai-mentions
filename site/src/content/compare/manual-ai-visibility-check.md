@@ -1,17 +1,17 @@
 ---
 title: "Manual ChatGPT and Gemini Check vs. GEOX: DIY Test or $9 Report?"
-seoTitle: "Manual ChatGPT & Gemini Check vs. $9 GEOX Report"
+seoTitle: "DIY ChatGPT Visibility Check vs. $9 Audit Tool"
 description: "You can test a buyer question yourself in a few minutes for free. Compare a manual ChatGPT and Gemini check against paying $9 for a structured GEOX repair report."
 seoDescription: "Test ChatGPT and Gemini yourself in minutes, or use GEOX's $9 report to organize buyer answers, cited pages and prioritized edits for one site."
 published: 2026-12-02
 verified: 2026-12-02
 faq:
   - q: "Why can ChatGPT give a different answer in a manual check than in GEOX?"
-    a: "A signed-in chat uses the consumer product, which can vary with your location, memory, personalization and exact wording. GEOX runs through model APIs (GPT-5.4 Nano and Gemini 3 Flash) with web search, so the answers can differ from what a buyer sees in the app."
+    a: "A signed-in chat uses the consumer product, which can vary with your location, memory, personalization and exact wording. GEOX runs through the assistants’ APIs with web search, so the answers can differ from what a buyer sees in the app."
   - q: "How many questions should I test manually?"
     a: "Five buyer questions asked twice each in separate unpersonalized chats is enough to spot an obvious gap. If you want broader coverage across buying situations, our 15-prompt worksheet gives you a structured template."
   - q: "Is the free GEOX score enough without buying the $9 report?"
-    a: "If you only want a quick baseline number across two models without logging answers yourself, yes. You only pay $9 if you want the underlying answers, cited pages, the actions to take and paste-ready files."
+    a: "If you only want a quick baseline number without logging answers yourself, yes. You only pay $9 if you want the underlying answers, cited pages, the actions to take and paste-ready files."
   - q: "How often should a small business re-check AI visibility?"
     a: "Re-check after you publish page edits or fix major directory listings and give search engines a few weeks to pick up the changes. Most small businesses do not need daily monitoring."
 related:
@@ -38,9 +38,9 @@ We make GEOX, so this comparison is written by one side. Details on where Gemini
 <tbody>
 <tr><td>Cost</td><td>$0 in cash, plus 30 to 60+ minutes of manual prompting, logging and analysis</td><td>Free 0 to 100 score; $9 once for the repair report; $19 once for Beat Them</td></tr>
 <tr><td>Time required</td><td>30 to 60+ minutes to test 10 to 15 prompts twice per assistant and open every cited link</td><td>Enter your website; score appears on the results page in about a minute</td></tr>
-<tr><td>How answers are collected</td><td>Signed-in consumer apps (ChatGPT, Gemini or any assistant you open)</td><td>Model APIs with web search: GPT-5.4 Nano and Gemini 3 Flash</td></tr>
+<tr><td>How answers are collected</td><td>Signed-in consumer apps (ChatGPT, Gemini or any assistant you open)</td><td>The assistants’ APIs with web search</td></tr>
 <tr><td>Personalization risk</td><td>High if you forget Unpersonalized Temporary Chat, stay signed in, or reuse a thread</td><td>Clean API calls with no personal chat history or memory</td></tr>
-<tr><td>Number of assistants</td><td>As many as you are willing to open and log by hand</td><td>Two models in the current scan</td></tr>
+<tr><td>Number of assistants</td><td>As many as you are willing to open and log by hand</td><td>A fixed set in each scan</td></tr>
 <tr><td>Scoring</td><td>None unless you build and maintain your own spreadsheet formula</td><td>Deterministic 0 to 100 score: mentions (35%), position (25%), coverage (20%), cited sources (20%)</td></tr>
 <tr><td>Competitor breakdown</td><td>Manual tally across raw chat transcripts</td><td>Up to three competitors compared side by side in the $19 Beat Them report</td></tr>
 <tr><td>Actions and templates</td><td>None: you inspect every cited page and work out the actions and markup yourself</td><td>$9 report includes the actions to take, each with its evidence, and paste-ready files where needed</td></tr>
@@ -77,7 +77,7 @@ Even with those limits, a manual spot check has two advantages no API tool can c
 - **Exact consumer experience.** You see the real ChatGPT or Gemini interface a buyer sees, including local map cards, shopping panels and follow-up suggestions.
 - **Total prompt freedom.** You can test hyper-specific wording, slang, neighborhood names or multi-turn follow-up questions ("Which of those is open on Sunday?") on any assistant you care about, including Perplexity or Copilot.
 
-Because GEOX runs through provider APIs (GPT-5.4 Nano and Gemini 3 Flash), its answers can differ from a signed-in consumer chat. Even if you buy a report, running two or three manual spot checks in the consumer app is good practice.
+Because GEOX runs through the assistants’ APIs, its answers can differ from a signed-in consumer chat. Even if you buy a report, running two or three manual spot checks in the consumer app is good practice.
 
 ## What the $9 GEOX report takes off your plate
 
