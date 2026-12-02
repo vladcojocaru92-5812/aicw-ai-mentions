@@ -227,7 +227,7 @@ export function generateRepairHtml(repair: RepairData): string {
       ]);
     }).join('');
     const wins = (name: string) => b.board.filter(row => row.winners.length === 1 && row.winners[0] === name).length;
-    const pageList = (list: Array<{ url: string; where: Array<{ questionId: string; engineId: string }> }>) => `<ul class="mt-1 space-y-1">${list.map(x => `<li><span class="text-xs">${link(x.url, shortUrl(x.url))}</span> <span class="text-xs text-gray-500">cited in ${x.where.map(w => answerLink(w.questionId, w.engineId)).join(', ')}</span></li>`).join('')}</ul>`;
+    const pageList = (list: Array<{ url: string; where: Array<{ questionId: string; engineId: string }>; page?: string }>) => `<ul class="mt-1 space-y-1">${list.map(x => `<li><span class="text-xs">${link(x.url, shortUrl(x.url))}</span>${x.page === 'unreadable' ? ' <span class="text-xs text-gray-500">(could not read)</span>' : ''} <span class="text-xs text-gray-500">cited in ${x.where.map(w => answerLink(w.questionId, w.engineId)).join(', ')}</span></li>`).join('')}</ul>`;
     const cards = b.rivals.map(r => `
             <article class="mt-4 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
                 <h4 class="font-semibold text-gray-900 dark:text-white">${esc(r.name)}</h4>
@@ -235,7 +235,7 @@ export function generateRepairHtml(repair: RepairData): string {
                 <div class="mt-3 text-xs uppercase tracking-wide text-gray-500">Their pages the answers cited</div>
                 ${r.ownPages.length ? pageList(r.ownPages) : muted(r.site ? `No page of ${esc(r.site)} was cited.` : 'No page of their own site was cited: the answers took them from other sites.')}
                 <div class="mt-3 text-xs uppercase tracking-wide text-gray-500">Sources where they appear and you do not</div>
-                ${r.withoutYou.length ? pageList(r.withoutYou) + muted('Pages of other sites the answers cited and named them from, that do not name you or that we could not read.') : muted('Every page the answers named them from names you too.')}
+                ${r.withoutYou.length ? pageList(r.withoutYou) + muted('Pages of other sites the answers cited and named them from, that do not name you.') : muted('Every page the answers named them from names you too.')}
             </article>`).join('');
     beat = section('repair-beat', 'fa-chess-knight', 'Beat them: your 3 most named competitors', `
             ${muted(`The businesses the answers to the buyer questions named most often, face to face with you. ${comparison.length ? `We also asked ${plural(comparison.length, 'comparison question')} with the first of them (questions ${comparison.map(q => qIndex(q.id) + 1).join(' and ')}). ` : ''}Each cell: how many assistants named that business; green marks who most assistants named on that question.`)}

@@ -139,21 +139,25 @@ const partsOf = (name: string) => name.split(/\s*[·|–—]\s*|\s+-\s+|:\s+|,\s
  * The business's names (geox.md 2.0.3, probe 3): the names it is found by in answers, and the one the report shows.
  * Found by its JSON-LD business name and people, each name also split at title separators; only when the JSON-LD
  * names none, by the question writer's brand and the extra names. Also by its domain's label. A name whose words
- * all begin like words of the questions is a category and a city ("Psiholog Cluj-Napoca"), not a name: left out.
+ * are all words of the questions is a category and a city ("Psiholog Cluj-Napoca"), not a name: left out, as a part
+ * without a capital ("psihoterapeut").
  * People the JSON-LD names always count. display: the short business name, then a person, then the brand.
  */
 export function businessNames(site: Pick<SiteFacts, 'domain' | 'businessNames' | 'people'>, brand: string, questions: string[], extra: string[] = []): { display: string; aliases: string[] } {
-  // ponytail: 5-letter word starts, as the service check; a brand made only of category words ("Psihomed Cluj") is
-  // then found only by its domain and its people.
-  const stem = (w: string) => w.slice(0, 5);
-  const generic = new Set(questions.flatMap(q => words(q).trim().split(' ').map(stem)));
-  const proper = (n: string) => n.trim().length >= 3 && words(n).trim().split(' ').some(w => w.length >= 3 && !generic.has(stem(w)));
+  // A question's word, or one that continues it by at most 3 letters (psiholog, psihologi, psihologul; cabinet,
+  // cabinete; cluj, clujul); not one that only begins like it: Dentavis is not "dentar", Psihomed not "psiholog".
+  const asked = [...new Set(questions.flatMap(q => words(q).trim().split(' ')))].filter(Boolean);
+  const generic = (w: string) => asked.some(g => g === w || (Math.min(g.length, w.length) >= 4 && (w.startsWith(g) || g.startsWith(w)) && Math.abs(w.length - g.length) <= 3));
+  // A name has a capitalized word that is not a category word: "Bianca Iuga", "Dentavis"; not "psihoterapeut".
+  const proper = (n: string) => n.split(/[^\p{L}\p{N}]+/u).some(w => w.length >= 3 && /^[\p{Lu}\p{N}]/u.test(w) && !generic(words(w).trim()));
   const withParts = (list: string[]) => list.flatMap(n => [...partsOf(n), n]).filter(proper);
   const people = site.people.filter(n => n.trim().length >= 3);
   const own = [...withParts(site.businessNames), ...people];
   const label = site.domain.split('.').sort((a, b) => b.length - a.length)[0] ?? '';
   const display = [...site.businessNames.flatMap(partsOf).filter(proper), ...people, ...partsOf(brand).filter(proper)][0] ?? (brand.trim() || site.domain);
-  return { display, aliases: [...new Set([...(own.length ? own : withParts([brand, ...extra])), ...[label].filter(proper)])] };
+  // The domain's label counts unless it is category words ("psiholog" for psiholog.ro).
+  const labelCounts = label.length >= 3 && !words(label).trim().split(' ').every(generic);
+  return { display, aliases: [...new Set([...(own.length ? own : withParts([brand, ...extra])), ...(labelCounts ? [label] : [])])] };
 }
 
 function jsonLdNodes(html: string): any[] {

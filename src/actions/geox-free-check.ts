@@ -82,9 +82,11 @@ Example for a dental clinic in Iasi, written in the website's language: {"questi
     const { data } = await askJson(apiKey, QUESTION_MODEL, prompt, 2000);
     brand ||= oneLine(data?.brand);
     const list: any[] = Array.isArray(data?.questions) ? data.questions : [];
-    // Its JSON-LD names, people and brand; a category and a city ("Psiholog Cluj-Napoca") may be in a question.
-    const names = [...businessNames(site, brand, list.flatMap(q => [oneLine(q?.question), oneLine(q?.service)])).aliases, domain].map(words);
+    // Its JSON-LD names, people and brand; a category and a city ("Psiholog Cluj-Napoca") may be in a question. The
+    // category words come from the other questions: a question that names the business does not make its name one.
+    const namesFor = (q: any) => [...businessNames(site, brand, list.filter(x => x !== q).flatMap(x => [oneLine(x?.question), oneLine(x?.service)])).aliases, domain].map(words);
     for (const q of list) {
+      const names = namesFor(q);
       const question = oneLine(q?.question);
       const service = oneLine(q?.service);
       // A page of the site other than the homepage ("" would read as "/").
