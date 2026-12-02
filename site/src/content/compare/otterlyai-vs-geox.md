@@ -45,7 +45,7 @@ We make GEOX, so this comparison is written by one of the two sides. Everything 
 <tr><td>AI assistants</td><td>Seven to choose from: ChatGPT, Google AI Overviews, Perplexity, Microsoft Copilot, Google AI Mode, Google Gemini, Claude. Plans are sized for "3 of 7 AI engines"; every plan can track every engine, and each engine uses credits (a Claude answer uses 3)</td><td>Two models through their APIs: GPT-5.4 Nano and Gemini 3 Flash</td></tr>
 <tr><td>History</td><td>Not stated on the pricing page</td><td>None. Each report is a snapshot of one scan</td></tr>
 <tr><td>Competitors</td><td>Unlimited competitors on every plan</td><td>Up to three competitors the models named, in the $19 report</td></tr>
-<tr><td>What you get</td><td>Ongoing tracking with citation source tracking and sentiment analysis, brand reports, and recommendations (3 a week on Lite, unlimited from Standard)</td><td>A 0–100 score free. For $9, the answers and cited pages behind it, findings in order, one brief for your editor or developer, and paste-ready files</td></tr>
+<tr><td>What you get</td><td>Ongoing tracking with citation source tracking and sentiment analysis, brand reports, and recommendations (3 a week on Lite, unlimited from Standard)</td><td>A 0–100 score free. For $9, the answers and cited pages behind it, the actions to take with their evidence, and paste-ready files where needed</td></tr>
 <tr><td>Try it free</td><td>Free trial after creating an account. Length not stated on the pricing page</td><td>Free score on the results page. No account, email or card required</td></tr>
 </tbody>
 </table>
@@ -78,7 +78,7 @@ Two details from the page help with sizing. One credit is one prompt checked onc
 
 You have one website, a few services and a town. You want to know whether AI assistants name you when buyers ask, and what to edit if they don't.
 
-GEOX fits this job. The free check gives you a score from 0 to 100 and one score per model. The $9 repair report adds the questions, answers and cited pages behind the score, the findings in order, one brief to paste into an AI editor or hand to a developer, and files matched to the findings, such as llms.txt, robots.txt rules for AI crawlers, FAQ markup and meta descriptions. You pay once. You can choose either paid report on your results page.
+GEOX fits this job. The free check gives you a score from 0 to 100 and one score per model. The $9 repair report adds the questions, answers and cited pages behind the score, the actions to take, each with its evidence, and paste-ready files where your site needs them, such as robots.txt rules for AI crawlers, structured data and FAQ markup with your questions. You pay once. You can choose either paid report on your results page.
 
 A tracking subscription can answer the first question too. Whether it also gives you edits depends on its recommendations, and on Lite those are limited to three a week.
 

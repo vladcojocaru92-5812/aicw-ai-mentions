@@ -135,7 +135,7 @@ The repair report sorts the scan’s answers into findings and matches paste-rea
 <figcaption>Excerpt from a repair report generated for a made-up bakery from an invented scan. The file has one entry for each of the first five scanned questions.</figcaption>
 </figure>
 
-The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, the findings in order, and one brief to paste into an AI editor or hand to a developer. See [what each report costs](/#pricing), or compare GEOX with Semrush's toolkit in [Semrush AI Visibility Toolkit vs. GEOX](/compare/semrush-ai-visibility/).
+The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, and the actions to take, each with its evidence. See [what each report costs](/#pricing), or compare GEOX with Semrush's toolkit in [Semrush AI Visibility Toolkit vs. GEOX](/compare/semrush-ai-visibility/).
 
 ## Start with the free score
 

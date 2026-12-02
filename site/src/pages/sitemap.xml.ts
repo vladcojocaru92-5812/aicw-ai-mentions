@@ -17,7 +17,6 @@ export const GET: APIRoute = async ({ site }) => {
     ['/', latestAll],
     ['/blog/', latestDate(postDates)],
     ['/methodology/', latestAll],
-    ['/sample/beat-them/', latestAll],
     ...posts.map((p): [string, Date] => [`/blog/${p.id}/`, p.data.updated ?? p.data.published]),
     ...(comparisons.length ? [['/compare/', latestDate(compareDates)] as [string, Date?]] : []),
     ...comparisons.map((p): [string, Date] => [`/compare/${p.id}/`, p.data.updated ?? p.data.published]),

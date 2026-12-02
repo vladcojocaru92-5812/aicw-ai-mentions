@@ -6,7 +6,7 @@ import { buildFaqSchema, buildSoftwareSchema } from '../lib/seo.ts';
 const faqs = [
   ['Can I just check my score?', 'Yes. The visibility check is free. You decide whether to buy the repair report after you see your score.'],
   ['What if AI already recommends my brand?', 'Check where you appear and who gets the citation. A recommendation that links to a directory and one that links to your own product page give buyers different places to go. The report lets you see that difference.'],
-  ['Will you make the changes for me?', 'You or your developer apply the edits. If you use an AI editor, the report includes a prompt with your brand’s findings and instructions for showing exactly what it changed.'],
+  ['Will you make the changes for me?', 'You or your developer apply the edits. The report lists each action with the answers and pages behind it, and the robots.txt lines and structured data to paste in where your site needs them.'],
   ['Will these edits get me recommended?', 'AI answers vary by question, model and date. The report gives you changes grounded in the answers we collected and a way to check what happens next. The scan uses model APIs, so a buyer’s chat may show a different answer.'],
 ];
 
@@ -40,7 +40,7 @@ const score = scoreRows.join('').replaceAll('.', '').length;
 
 // The models the scan asks, with their marks (Lobe Icons, MIT: src/assets/ai/LICENSE).
 const logos = import.meta.glob<{ default: any }>('../assets/ai/*.svg', { eager: true });
-const models = [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude'], ['perplexity', 'Perplexity'], ['grok', 'Grok'], ['deepseek', 'DeepSeek'], ['meta', 'Meta Llama'], ['mistral', 'Mistral'], ['qwen', 'Qwen'], ['cohere', 'Cohere'], ['gemma', 'Gemma'], ['hunyuan', 'Hunyuan']]
+const models = [['openai', 'OpenAI’s GPT-5.4 Nano (the model family behind ChatGPT)'], ['perplexity', 'Perplexity Sonar'], ['gemini', 'Gemini 3 Flash']]
   .map(([file, name]) => ({ name, Logo: logos[`../assets/ai/${file}.svg`].default }));
 
 // A year of payments, one square per month.
@@ -56,7 +56,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
         <h1 id="headline" class="display">Does your brand show up <span class="hero-line">in <span class="h-2">AI recommendations?</span></span></h1>
-        <p class="lead">See how often ChatGPT and Gemini mention your business and which brands they recommend alongside yours.</p>
+        <p class="lead">See how often AI assistants like ChatGPT and Perplexity mention your business and which brands they recommend alongside yours.</p>
 
         <form id="check" class="paper slip" method="post" action="/api/check/">
           <p class="slip-title label" id="slip-title" hidden></p>
@@ -122,6 +122,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
     <section class="section" aria-labelledby="models">
       <div class="wrap">
         <h2 id="models" class="headline">The AI models <span class="h-2">we ask</span></h2>
+        <p class="lead">All three with web search, through their APIs. The free check asks the first two; the reports ask all three.</p>
         <ul class="models">
           {models.map(({ name, Logo }) => <li><span class="model-mark"><Logo width={26} height={26} aria-hidden="true" /></span>{name}</li>)}
         </ul>
@@ -139,15 +140,15 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
               <p class="printed-head">Repair report</p>
               <div class="ticket-item">
                 <h3>See the answer behind each finding</h3>
-                <p>Read the buyer’s question, see which brands the model named first and follow the links it cited. You can trace each finding back to the answer it came from.</p>
+                <p>Read the buyer’s question, see which brands the model named instead of you and follow the links it cited. You can trace each finding back to the answer it came from.</p>
               </div>
               <div class="ticket-item">
                 <h3>Find the first change worth making</h3>
-                <p>Your report puts the edits in order. Depending on what the scan finds, that might mean answering a buyer’s question at the top of a product page, publishing a comparison with a competitor the models mention, or making your pricing easier to find and cite.</p>
+                <p>Your report turns what the scan found into actions. Depending on the answers, that might mean a page for a question you lost, a listing on a directory the answers cite, a correction to the phone or email they give for you, or a robots.txt line that lets AI crawlers in.</p>
               </div>
               <div class="ticket-item">
                 <h3>Hand the work to whoever edits your site</h3>
-                <p>Copy one brief into your AI editor or send it to your developer. It includes the findings, the changes to make and templates that fit your report, such as FAQ markup or page titles. It also includes the original questions so you can check the results after publishing.</p>
+                <p>Each action shows the answers and pages behind it, and the report includes paste-ready files where your site needs them, such as FAQ markup with your questions or structured data. It also includes the original questions so you can check the results after publishing.</p>
               </div>
             </div>
             <p class="ticket-stub"><span class="amount">$9</span><span>once</span></p>
@@ -182,12 +183,12 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
           </div>
           <div class="price featured">
             <div class="price-line"><h3>Your AI visibility repair report</h3><span class="amount">$9</span></div>
-            <p><strong>$9 once. One brand. No subscription.</strong> Get the answers and sources behind your score, a prioritized plan for your website and a ready-to-use editing brief.</p>
+            <p><strong>$9 once. One brand. No subscription.</strong> Six buyer questions asked to three AI models with web search: where you are named, who is named instead, the pages they cite and whether those name you, the actions to take with the evidence for each, and every answer in full.</p>
             <a class="btn" href="#check" data-plan="repair">Get my repair report for $9</a>
           </div>
           <div class="price">
             <div class="price-line"><h3>Beat Them report</h3><span class="amount">$19</span></div>
-            <p>Everything in the repair report, plus a side-by-side with up to three competitors the models named, the sites that send buyers their way, and a plan for closing the gap. <a href="/sample/beat-them/">See a sample page</a></p>
+            <p>Everything in the repair report, plus two head-to-head questions and your three most named competitors side by side: who is named most on each question, the sources that name them and not you, and their pages the answers cite.</p>
             <a class="btn ghost" href="#check" data-plan="beat">Get Beat Them for $19</a>
           </div>
           <p class="prices-note">See your free score, then choose a report on the same page.</p>

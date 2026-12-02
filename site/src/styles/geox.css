@@ -222,7 +222,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .printout + .fine { margin-top: 18px; max-width: 520px; }
 
 /* The models we ask: one cell each, ruled like the price list. */
-.models { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--lift); }
+.models { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--lift); }
 .models li { display: grid; justify-items: center; gap: 14px; padding: 28px 12px 24px; background: #fff; font-size: 15px; font-weight: 500; text-align: center; }
 .model-mark { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 10px; }
 
@@ -391,7 +391,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .ticket-stub { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 12px; }
   .ticket-stub .amount { font-size: 56px; }
   .prices { grid-template-columns: 1fr; }
-  .models { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .price + .price { border-left: 0; border-top: 1px solid var(--line); }
   .reading { padding-block: 56px 88px; }
 }

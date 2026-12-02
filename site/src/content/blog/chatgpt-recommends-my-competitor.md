@@ -17,7 +17,6 @@ faq:
 related:
   - /blog/ai-brand-mentions-vs-citations/
   - /blog/how-to-check-if-chatgpt-recommends-your-business/
-  - /sample/beat-them/
 ---
 
 When ChatGPT recommends a competitor instead of your business, open every source link it cites and sort each URL into one of three buckets: the competitor's own page, a local directory, or an independent article. Fix your own service page first, update the directory listing second, and contact roundup authors last.
@@ -124,6 +123,6 @@ Keep the limits in mind:
 
 ## See this for every competitor at once
 
-The $19 Beat Them report finds these pages for you, for up to three competitors the models named in your scan. For each one it compares share of voice, mentions, position and the pages and domains cited, lists the sites that cite them and never cite you, and turns those gaps into a plan. Opening each page and making the edit is still up to you. You can also see [how GEOX calculates your score](/methodology/) or [compare GEOX with other AI visibility tools](/compare/).
+The $19 Beat Them report finds these pages for you, for up to three competitors the models named in your scan. For each one it shows who is named most on each question, lists the sources that name them and not you, and their own pages the answers cited. Opening each page and making the edit is still up to you. You can also see [how GEOX calculates your score](/methodology/) or [compare GEOX with other AI visibility tools](/compare/).
 
-<p class="actions"><a class="btn" href="/sample/beat-them/">See a sample page from the report</a><a class="btn ghost" href="/#check">Start with the free check</a></p>
+<p class="actions"><a class="btn" href="/#check">Start with the free check</a></p>

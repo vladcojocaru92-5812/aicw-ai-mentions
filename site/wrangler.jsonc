@@ -4,7 +4,11 @@
 	"name": "geox-site",
 	"compatibility_date": "2026-11-23",
 	"compatibility_flags": ["global_fetch_strictly_public"],
-	"main": "@astrojs/cloudflare/entrypoints/server",
+	// Astro's server plus the daily cleanup of data older than 12 months (src/lib/retention.ts).
+	"main": "./src/worker.ts",
+	"triggers": {
+		"crons": ["17 3 * * *"]
+	},
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS"

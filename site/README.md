@@ -21,6 +21,9 @@ npx wrangler secret put IP_HASH_KEY              # any long random string: opens
 PUBLIC_TURNSTILE_SITE_KEY=<site key> npm run build && npx wrangler deploy
 ```
 
+**Retention:** every day at 03:17 UTC (`triggers.crons` in `wrangler.jsonc`, `src/worker.ts`) the Worker deletes checks and
+requests older than 12 months, as the privacy page says. `npx wrangler deploy` sets the schedule; nothing else to do.
+
 ## The engine service on Railway (geox.md 2.0.4, point 2)
 
 The free check runs the engine (`src/service/geox-service.ts` in the repo root) on Railway. The Worker sends it a check

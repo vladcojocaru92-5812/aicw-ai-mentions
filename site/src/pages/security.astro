@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+} from '../lib/seo.ts';
+
+const title = 'Security | GEOX';
+const description = 'How GEOX limits stored data, processes payments through Stripe, keeps report links private and handles security reports.';
+const updated = '2026-12-02';
+
+const toc = [
+  { slug: 'minimal-data', text: 'Minimal data stored' },
+  { slug: 'private-links', text: 'Private report links' },
+  { slug: 'hosting-and-providers', text: 'Hosting and service providers' },
+  { slug: 'report-an-issue', text: 'Report a security issue' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Security', path: '/security/' },
+];
+
+const pageUrl = absoluteUrl('/security/', Astro.site);
+
+const schemas = [
+  {
+    '@type': 'WebPage',
+    name: 'Security',
+    description,
+    inLanguage: 'en',
+    dateModified: updated,
+    ...(pageUrl && { url: pageUrl }),
+  },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  schemas={schemas}
+>
+  <main class="wrap reading">
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">Security <span class="h-2">at GEOX</span></h1>
+        <p class="lead">GEOX holds as little data as possible. This page describes what is actually in place today.</p>
+        <p class="fine">Updated <time datetime={updated}>December 2, 2026</time></p>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+          {toc.map((heading) => (
+            <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p>GEOX is a one-time AI visibility checker and report tool run by an individual in Romania. We reduce risk by avoiding accounts, passwords, card storage and ad trackers.</p>
+
+        <h2 id="minimal-data">Minimal data stored</h2>
+        <ul>
+          <li><strong>No accounts or passwords:</strong> GEOX has no user accounts and stores no passwords.</li>
+          <li><strong>IP stored only as a keyed hash:</strong> To limit free checks, we store only a keyed hash of the IP address, not the IP address itself.</li>
+          <li><strong>Payments by Stripe:</strong> One-time report payments are processed by Stripe. GEOX never sees or stores card details.</li>
+          <li><strong>No tracking cookies:</strong> We do not use advertising or tracking cookies.</li>
+          <li><strong>Limited retention:</strong> Stored scan records, keyed IP hashes and order emails are kept for 12 months.</li>
+        </ul>
+
+        <h2 id="private-links">Private report links</h2>
+        <p>Free score pages and paid reports use random, unguessable links. Report pages are not indexed by search engines.</p>
+
+        <h2 id="hosting-and-providers">Hosting and service providers</h2>
+        <ul>
+          <li><strong>HTTPS via Cloudflare:</strong> The site is served over HTTPS via Cloudflare, which also provides hosting, database and file storage.</li>
+          <li><strong>Bot protection:</strong> Cloudflare Turnstile is used to stop automated bots.</li>
+          <li><strong>AI model calls:</strong> Questions are sent through OpenRouter using only the buyer questions and the checked domain’s public info. We never send a buyer’s email address to OpenRouter.</li>
+          <li><strong>Email delivery:</strong> Paid report links are sent through an email delivery provider.</li>
+        </ul>
+
+        <h2 id="report-an-issue">Report a security issue</h2>
+        <p>If you find a security issue on GEOX, email [CONTACT EMAIL] with details and steps to reproduce it.</p>
+        <p>For details on personal data and your rights, see our <a href="/privacy/">Privacy Policy</a>, <a href="/terms/">Terms of Use</a> and <a href="/imprint/">Imprint</a> pages.</p>
+      </div>
+    </article>
+  </main>
+</Base>

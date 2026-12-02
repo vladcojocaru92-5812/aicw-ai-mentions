@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+} from '../lib/seo.ts';
+
+const title = 'Imprint | GEOX';
+const description = 'Operator details and contact information for GEOX.';
+const updated = '2026-12-02';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Imprint', path: '/imprint/' },
+];
+
+const pageUrl = absoluteUrl('/imprint/', Astro.site);
+
+const schemas = [
+  {
+    '@type': 'WebPage',
+    name: 'Imprint',
+    description,
+    inLanguage: 'en',
+    dateModified: updated,
+    ...(pageUrl && { url: pageUrl }),
+  },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  schemas={schemas}
+>
+  <main class="wrap reading">
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">Imprint</h1>
+        <p class="lead">Operator details and contact information for GEOX.</p>
+        <p class="fine">Updated <time datetime={updated}>December 2, 2026</time></p>
+      </header>
+
+      <div class="prose">
+        <p>GEOX is operated by an individual based in Romania (EU).</p>
+
+        <h2 id="operator">Operator details</h2>
+        <ul>
+          <li><strong>Operator:</strong> [OPERATOR NAME]</li>
+          <li><strong>Address:</strong> [ADDRESS]</li>
+          <li><strong>Country:</strong> Romania</li>
+          <li><strong>Email:</strong> [CONTACT EMAIL]</li>
+        </ul>
+
+        <h2 id="about">About this website</h2>
+        <p>GEOX checks how AI assistants answer buyer questions for a website domain and offers one-time AI visibility reports.</p>
+        <p>See also our <a href="/privacy/">Privacy Policy</a>, <a href="/terms/">Terms of Use</a> and <a href="/security/">Security</a> pages.</p>
+      </div>
+    </article>
+  </main>
+</Base>

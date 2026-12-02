@@ -11,7 +11,7 @@ faq:
   - q: "How many questions should I test manually?"
     a: "Five buyer questions asked twice each in separate unpersonalized chats is enough to spot an obvious gap. If you want broader coverage across buying situations, our 15-prompt worksheet gives you a structured template."
   - q: "Is the free GEOX score enough without buying the $9 report?"
-    a: "If you only want a quick baseline number across two models without logging answers yourself, yes. You only pay $9 if you want the underlying answers, cited pages, prioritized findings and ready-to-use editing brief."
+    a: "If you only want a quick baseline number across two models without logging answers yourself, yes. You only pay $9 if you want the underlying answers, cited pages, the actions to take and paste-ready files."
   - q: "How often should a small business re-check AI visibility?"
     a: "Re-check after you publish page edits or fix major directory listings and give search engines a few weeks to pick up the changes. Most small businesses do not need daily monitoring."
 related:
@@ -27,7 +27,7 @@ We make GEOX, so this comparison is written by one side. Details on where Gemini
 ## The short answer
 
 - **Do a manual check** when you only need a quick spot check on 2 or 3 exact phrasings inside the consumer ChatGPT and Gemini apps, or want to verify a single directory link right now.
-- **Use GEOX** when you want an unbiased, repeatable 0 to 100 baseline score free in about a minute, or want the $9 repair report to skip an hour of spreadsheet logging and turn missed buyer answers into a prioritized brief and paste-ready files.
+- **Use GEOX** when you want an unbiased, repeatable 0 to 100 baseline score free in about a minute, or want the $9 repair report to skip an hour of spreadsheet logging and turn missed buyer answers into a list of actions and paste-ready files.
 
 ## Side by side
 
@@ -43,7 +43,7 @@ We make GEOX, so this comparison is written by one side. Details on where Gemini
 <tr><td>Number of assistants</td><td>As many as you are willing to open and log by hand</td><td>Two models in the current scan</td></tr>
 <tr><td>Scoring</td><td>None unless you build and maintain your own spreadsheet formula</td><td>Deterministic 0 to 100 score: mentions (35%), position (25%), coverage (20%), cited sources (20%)</td></tr>
 <tr><td>Competitor breakdown</td><td>Manual tally across raw chat transcripts</td><td>Up to three competitors compared side by side in the $19 Beat Them report</td></tr>
-<tr><td>Editing brief and templates</td><td>None: you inspect every cited page and write the brief and markup yourself</td><td>$9 report includes prioritized findings, one brief for an AI editor or developer, and paste-ready files</td></tr>
+<tr><td>Actions and templates</td><td>None: you inspect every cited page and work out the actions and markup yourself</td><td>$9 report includes the actions to take, each with its evidence, and paste-ready files where needed</td></tr>
 <tr><td>Follow-up re-testing</td><td>Re-run rows manually from your own spreadsheet</td><td>Includes the exact scanned questions so you can check again after editing</td></tr>
 </tbody>
 </table>
@@ -68,7 +68,7 @@ Doing it by hand sounds free until you try to get a reliable answer across more 
 - **Personalization quietly skews the result.** Forget to toggle Unpersonalized Temporary Chat once, ask two prompts in the same thread, or test from an account that already discussed your business, and the assistant can favor your name even though strangers never see you.
 - **One run is noise, not a pattern.** Testing 10 to 15 buyer questions twice across ChatGPT and Gemini means opening, copying and logging 40 to 60 separate chats by hand. Most owners give up after three prompts.
 - **No score or competitor tally.** Raw chat logs do not calculate share of voice, average appearance rank or which third-party directories keep citing your rivals across every question.
-- **Answers are only half the work.** Even after you collect the links, turning dozens of chat transcripts into a prioritized list of website edits, an editing brief and valid FAQ, llms.txt or robots.txt files takes another hour or more.
+- **Answers are only half the work.** Even after you collect the links, turning dozens of chat transcripts into a list of website edits and valid FAQ markup or robots.txt lines takes another hour or more.
 
 ## Where manual checks still help
 
@@ -83,9 +83,9 @@ Because GEOX runs through provider APIs (GPT-5.4 Nano and Gemini 3 Flash), its a
 
 Manual testing gets repetitive once you test ten or fifteen buyer questions across two assistants, sort which competitors keep showing up, and figure out which single website edit deserves your afternoon.
 
-GEOX automates that sorting. The free check asks category buyer questions for your website and gives you a deterministic 0 to 100 score on the results page with no account or email. Paying $9 once unlocks the full repair report: every question, answer and cited page behind the score, findings ranked in priority order, one editing brief you can paste into an AI editor or hand to a developer, and paste-ready files matched to the findings that fired (such as FAQ markup, llms.txt, robots.txt rules for AI crawlers and meta titles or descriptions). You supply the real business facts and decide what to publish.
+GEOX automates that sorting. The free check asks category buyer questions for your website and gives you a deterministic 0 to 100 score on the results page with no account or email. Paying $9 once unlocks the full repair report: every question, answer and cited page behind the score, the actions to take, each with its evidence, and paste-ready files where your site needs them (FAQ markup with your questions, structured data, robots.txt rules for AI crawlers). You supply the real business facts and decide what to publish.
 
-If one rival dominates your answers and you want to see every third-party site citing them instead of you, the $19 Beat Them report builds side-by-side battlecards for up to three competitors. See [a sample Beat Them card](/sample/beat-them/) to decide if you need that depth.
+If one rival dominates your answers and you want to see every third-party site citing them instead of you, the $19 Beat Them report puts your three most named competitors side by side, with the sources that name them and not you.
 
 ## What we couldn't check
 

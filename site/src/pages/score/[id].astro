@@ -31,8 +31,8 @@ const techRows: [string, string][] = tech ? [
 // The offer the visitor clicked on the landing leads; the repair report otherwise.
 const lead = Astro.url.searchParams.get('plan') === 'beat' ? 'beat' : 'repair';
 const offers = [
-  { plan: 'repair', name: 'Your AI visibility repair report', amount: '$9', button: 'Get my repair report for $9', text: 'The answers and sources behind your score, a prioritized plan for your website and a ready-to-use editing brief.' },
-  { plan: 'beat', name: 'Beat Them report', amount: '$19', button: 'Get Beat Them for $19', text: 'Everything in the repair report, plus a side-by-side with up to three competitors the models named, the sites that send buyers their way, and a plan for closing the gap.' },
+  { plan: 'repair', name: 'Your AI visibility repair report', amount: '$9', button: 'Get my repair report for $9', text: 'Six buyer questions asked to GPT-5.4 Nano, Perplexity Sonar and Gemini 3 Flash with web search: where you are named, who is named instead, the pages they cite and whether those name you, your contact details as the answers give them, the actions to take with the evidence for each, and every answer in full.' },
+  { plan: 'beat', name: 'Beat Them report', amount: '$19', button: 'Get Beat Them for $19', text: 'Everything in the repair report, plus two head-to-head questions and your three most named competitors side by side: who is named most on each question, the sources that name them and not you, and their pages the answers cite.' },
 ];
 ---
 
@@ -127,7 +127,7 @@ const offers = [
             {offers.map((offer) => (
               <div class:list={['price', { featured: offer.plan === lead }]}>
                 <div class="price-line"><h3>{offer.name}</h3><span class="amount">{offer.amount}</span></div>
-                <p>{offer.text} {offer.plan === 'beat' && <a href="/sample/beat-them/">See a sample page</a>}</p>
+                <p>{offer.text}</p>
                 <button class:list={['btn', { ghost: offer.plan !== lead }]} type="submit" name="plan" value={offer.plan}>{offer.button}</button>
               </div>
             ))}

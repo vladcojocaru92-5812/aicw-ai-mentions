@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+} from '../lib/seo.ts';
+
+const title = 'Privacy Policy | GEOX';
+const description = 'What data GEOX holds when you check a website domain or buy a one-time report, which providers process it, and how to use your privacy rights.';
+const updated = '2026-12-02';
+
+const processors = [
+  ['Cloudflare', 'Hosting, database, file storage and Turnstile bot protection', 'Checked domains, scan results, order emails, keyed IP hashes and Turnstile checks'],
+  ['OpenRouter', 'AI answers from OpenAI, Perplexity and Google models', 'Buyer questions and the checked domain’s public info (never the buyer’s email)'],
+  ['Stripe', 'One-time payment processing', 'Checkout and payment details (we never see card details)'],
+  ['Email delivery provider', 'Delivering paid report links by email', 'Buyer email address and private report link'],
+];
+
+const toc = [
+  { slug: 'who-runs-geox', text: 'Who runs GEOX' },
+  { slug: 'data-we-hold', text: 'What data we hold' },
+  { slug: 'legal-bases', text: 'Legal bases under GDPR' },
+  { slug: 'service-providers', text: 'Service providers' },
+  { slug: 'cookies-and-bots', text: 'Cookies and bot protection' },
+  { slug: 'retention', text: 'How long we keep data' },
+  { slug: 'your-rights', text: 'Your privacy rights' },
+  { slug: 'contact', text: 'Contact' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Privacy Policy', path: '/privacy/' },
+];
+
+const pageUrl = absoluteUrl('/privacy/', Astro.site);
+
+const schemas = [
+  {
+    '@type': 'WebPage',
+    name: 'Privacy Policy',
+    description,
+    inLanguage: 'en',
+    dateModified: updated,
+    ...(pageUrl && { url: pageUrl }),
+  },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  schemas={schemas}
+>
+  <main class="wrap reading">
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">Privacy <span class="h-2">Policy</span></h1>
+        <p class="lead">What data GEOX holds when you check a domain or buy a one-time report, who processes it, and how to ask for access or deletion.</p>
+        <p class="fine">Updated <time datetime={updated}>December 2, 2026</time></p>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+          {toc.map((heading) => (
+            <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p>When you enter a website domain on GEOX, we read public pages of that site, ask AI assistants buyer questions through the OpenRouter API (models from OpenAI, Perplexity and Google), and show an AI visibility score on a page with an unguessable link. Paid reports ($9 repair report and $19 Beat Them report) are one-time purchases with no subscription and no account, delivered by email as a private link.</p>
+
+        <h2 id="who-runs-geox">Who runs GEOX</h2>
+        <p>GEOX is run by an individual based in Romania (EU): [OPERATOR NAME], [ADDRESS], Romania.</p>
+        <p>You can reach us about privacy at [CONTACT EMAIL].</p>
+
+        <h2 id="data-we-hold">What data we hold</h2>
+        <p>We store only what we need to run domain checks, prevent abuse and deliver paid reports:</p>
+        <ul>
+          <li><strong>Domain checked:</strong> the website domain you enter.</li>
+          <li><strong>Scan results:</strong> the AI visibility score, the buyer questions asked and the AI answers collected.</li>
+          <li><strong>Email address:</strong> collected only when you order a paid report, so we can email your private report link.</li>
+          <li><strong>Keyed IP hash:</strong> a keyed hash of your IP address to limit free checks. We do not store the IP address itself.</li>
+        </ul>
+        <p>We do not create user accounts and we do not store passwords.</p>
+
+        <h2 id="legal-bases">Legal bases under GDPR</h2>
+        <p>Under the EU General Data Protection Regulation (GDPR), we process personal data on two legal bases:</p>
+        <ul>
+          <li><strong>Contract:</strong> to fulfill your paid report order and send the report link by email.</li>
+          <li><strong>Legitimate interest:</strong> to prevent abuse of free checks and keep the service running.</li>
+        </ul>
+
+        <h2 id="service-providers">Service providers</h2>
+        <p>We use four types of third-party providers to run GEOX:</p>
+
+        <figure>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Third-party service providers used by GEOX">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Data shared</th>
+                </tr>
+              </thead>
+              <tbody>
+                {processors.map(([provider, role, data]) => (
+                  <tr>
+                    <td>{provider}</td>
+                    <td>{role}</td>
+                    <td>{data}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Providers used to host GEOX, generate AI answers, take one-time payments and email paid reports.</figcaption>
+        </figure>
+
+        <h2 id="cookies-and-bots">Cookies and bot protection</h2>
+        <p>We do not use advertising cookies or tracking cookies.</p>
+        <p>We use Cloudflare Turnstile to stop bots from abusing the service.</p>
+
+        <h2 id="retention">How long we keep data</h2>
+        <p>We keep scan data, keyed IP hashes and order email addresses for 12 months.</p>
+        <p>You can ask us to delete your personal data earlier by emailing [CONTACT EMAIL].</p>
+
+        <h2 id="your-rights">Your privacy rights</h2>
+        <p>Under GDPR, you have the right to ask for access to your personal data, correction of inaccurate data, deletion of your data, and to object to processing based on legitimate interest.</p>
+        <p>Send any request to [CONTACT EMAIL]. You also have the right to complain to the Romanian data protection authority, ANSPDCP.</p>
+        <p>California residents can ask for access to or deletion of their personal data in the same way by emailing [CONTACT EMAIL]. We do not sell personal data.</p>
+
+        <h2 id="contact">Contact</h2>
+        <p>Email [CONTACT EMAIL] or write to [OPERATOR NAME], [ADDRESS], Romania.</p>
+        <p>See also our <a href="/terms/">Terms of Use</a>, <a href="/security/">Security</a> and <a href="/imprint/">Imprint</a> pages.</p>
+      </div>
+    </article>
+  </main>
+</Base>

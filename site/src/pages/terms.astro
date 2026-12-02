@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+} from '../lib/seo.ts';
+
+const title = 'Terms of Use | GEOX';
+const description = 'Plain terms for using GEOX free AI visibility checks and one-time paid reports, including refunds and governing law.';
+const updated = '2026-12-02';
+
+const toc = [
+  { slug: 'what-geox-does', text: 'What GEOX does' },
+  { slug: 'rules-of-use', text: 'Rules of use' },
+  { slug: 'paid-reports', text: 'Paid reports' },
+  { slug: 'refunds', text: 'Refunds' },
+  { slug: 'what-results-mean', text: 'What scores and reports mean' },
+  { slug: 'governing-law', text: 'Governing law' },
+  { slug: 'contact', text: 'Contact' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Terms of Use', path: '/terms/' },
+];
+
+const pageUrl = absoluteUrl('/terms/', Astro.site);
+
+const schemas = [
+  {
+    '@type': 'WebPage',
+    name: 'Terms of Use',
+    description,
+    inLanguage: 'en',
+    dateModified: updated,
+    ...(pageUrl && { url: pageUrl }),
+  },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  schemas={schemas}
+>
+  <main class="wrap reading">
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">Terms <span class="h-2">of Use</span></h1>
+        <p class="lead">Plain rules for using GEOX free checks and one-time paid reports. No subscription and no account required.</p>
+        <p class="fine">Updated <time datetime={updated}>December 2, 2026</time></p>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+          {toc.map((heading) => (
+            <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p>GEOX is operated by [OPERATOR NAME], an individual based in Romania (EU). By using this site or buying a report, you agree to these terms.</p>
+
+        <h2 id="what-geox-does">What GEOX does</h2>
+        <p>When you enter a website domain, we read public pages of that site, ask AI assistants buyer questions through the OpenRouter API (models from OpenAI, Perplexity and Google), and show an AI visibility score on a page with an unguessable link.</p>
+
+        <h2 id="rules-of-use">Rules of use</h2>
+        <ul>
+          <li><strong>Right to check the domain:</strong> You must have the right to check the domain you submit.</li>
+          <li><strong>One brand per report:</strong> Each check and paid report covers one brand only.</li>
+          <li><strong>Fair use:</strong> Do not try to bypass free-check limits or bot protection, or disrupt the site.</li>
+        </ul>
+
+        <h2 id="paid-reports">Paid reports</h2>
+        <p>GEOX offers two one-time paid reports: the $9 repair report and the $19 Beat Them report. There is no subscription and no account.</p>
+        <p>Payments are processed by Stripe. We never see your card details. Once your report is ready, we send a private link to the email address you entered.</p>
+
+        <h2 id="refunds">Refunds</h2>
+        <p>We offer a full refund on request within 14 days of purchase if your report was not delivered or is clearly broken.</p>
+        <p>To ask for a refund, email [CONTACT EMAIL] with the email address you used to order and the domain you checked.</p>
+
+        <h2 id="what-results-mean">What scores and reports mean</h2>
+        <p>Your score and report describe what AI assistants answered on the scan date. AI answers change over time.</p>
+        <p>We do not guarantee rankings, mentions or business results.</p>
+
+        <h2 id="governing-law">Governing law</h2>
+        <p>These terms are governed by the laws of Romania.</p>
+
+        <h2 id="contact">Contact</h2>
+        <p>Send questions about these terms or an order to [CONTACT EMAIL], or write to [OPERATOR NAME], [ADDRESS], Romania.</p>
+        <p>See also our <a href="/privacy/">Privacy Policy</a>, <a href="/security/">Security</a> and <a href="/imprint/">Imprint</a> pages.</p>
+      </div>
+    </article>
+  </main>
+</Base>
