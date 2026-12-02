@@ -19,7 +19,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs } from '../utils/project-utils.js';
 import { technicalSummary } from '../utils/geo-signals.js';
-import { normalizeDomain } from '../utils/geox-site.js';
+import { fetchPublic, normalizeDomain } from '../utils/geox-site.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PRESET = 'geox_free';
@@ -44,8 +44,7 @@ const decode = (s: string) => s
 async function readSite(domain: string): Promise<{ title: string; description: string }> {
   let html: string;
   try {
-    const res = await fetch(`https://${domain}/`, {
-      redirect: 'follow',
+    const res = await fetchPublic(`https://${domain}/`, domain, {
       signal: AbortSignal.timeout(10_000),
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GEOX visibility check)' },
     });

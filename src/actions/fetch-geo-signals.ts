@@ -5,7 +5,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { logger } from '../utils/compact-logger.js';
 import { waitForEnterInInteractiveMode, getModuleNameFromUrl } from '../utils/misc-utils.js';
 import { getTargetDateFromProjectOrEnvironment, validateAndLoadProject, loadDataJs, saveDataJs, getLatestCompiledFile } from '../utils/project-utils.js';
-import { callHttpWithRetry } from '../utils/http-caller.js';
+import { fetchPublic } from '../utils/geox-site.js';
 import { PipelineCriticalError } from '../utils/pipeline-errors.js';
 import { assembleGeoSignals, parseRobots, parseSitemap, resolveTargetUrl, robotsBlocksAll } from '../utils/geo-signals.js';
 import type { FetchOutcome, SitemapFetchResult, SitemapUrl } from '../utils/geo-signals.js';
@@ -54,9 +54,13 @@ async function readBodyCapped(res: Response, maxBytes: number): Promise<{ text: 
   return { text: Buffer.concat(chunks).toString('utf8'), truncated: false };
 }
 
+// The site is often one a visitor typed in (GEOX checks): every request and redirect stays on that site and on
+// public addresses, sitemaps from robots.txt included.
+let site = '';
+
 async function fetchOutcome(url: string, timeout: number, maxBytes: number): Promise<FetchOutcome> {
   try {
-    const res = await callHttpWithRetry(url, { userAgent: GEO_USER_AGENT, timeout, maxRetries: 1 });
+    const res = await fetchPublic(url, site, { headers: { 'User-Agent': GEO_USER_AGENT }, signal: AbortSignal.timeout(timeout) });
     if (res.status !== 200) return { url, status: res.status };
     const { text, truncated } = await readBodyCapped(res, maxBytes);
     return { url, status: res.status, body: text, truncated };
@@ -136,6 +140,7 @@ async function main(): Promise<void> {
     const u = new URL(url);
     if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('only http/https supported');
     origin = u.origin;
+    site = u.hostname.toLowerCase().replace(/^www\./, '');
   } catch {
     throw new PipelineCriticalError(`Invalid target URL "${url}". Use an absolute http(s) URL, e.g. https://brand.com`, CURRENT_MODULE_NAME, project);
   }

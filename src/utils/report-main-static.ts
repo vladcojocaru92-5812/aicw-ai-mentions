@@ -1148,7 +1148,8 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     ];
 
     // Build data for rich JSON-LD description
-    const topBrandsListForJsonLd = topBrands.slice(0, 5).map(b => `${b.value} (${formatPercent(b.influence)})`).join(', ');
+    // The repair report shows no share of voice, not even in the page's metadata.
+    const topBrandsListForJsonLd = topBrands.slice(0, 5).map(b => (repair ? b.value : `${b.value} (${formatPercent(b.influence)})`)).join(', ');
     const questionsListForJsonLd = questionsForSeo.map(q => `"${q.text}"`).join(', ');
     const formattedDateForJsonLd = formatDateHuman(targetDate);
     const reportQuestionsJson = JSON.stringify(questionsForSeo);
@@ -1156,7 +1157,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     // Generate JSON-LD with FAQ and ItemList
     const jsonLd = buildJsonLd({
       canonicalUrl,
-      projectName: project,
+      projectName: repair ? repair.brand : project,
       reportDate: targetDate,
       reportTitle,
       brandsCount,
@@ -1169,7 +1170,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       baseUrl
     }, {
       faqs: [],
-      topBrands
+      topBrands: repair ? [] : topBrands
     });
 
     // GEOX sections: score (upstream contract), repair report (9 USD), battlecards (19 USD).
@@ -1192,8 +1193,9 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       data
     };
     const tier = resolveReportTier(data);
-    // With a repair report, the page leads with it: no score (it would count the questions with the brand's
-    // name), no share-of-voice metrics or intro; the mentions, links and domains tables stay below as raw data.
+    // With a repair report, the page is the repair report: no score (it would count the questions with the
+    // brand's name), no share of voice, positions or precise percentages (metrics, intro, FAQ, the mentions,
+    // links and domains tables, cut from the template below). The raw data is in "Every answer, in full".
     const scoreHtml = repair ? '' : safeSection('visibility score', () => generateScoreHtml(data.score, bots));
     const solutionHtml = repair ? safeSection('repair report', () => generateRepairHtml(repair)) : '';
     const battlecardsHtml = tier === 'beat'
@@ -1206,7 +1208,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     // Replace macros
     const replacements: Record<string, string> = {
       '{{REPORT_TITLE}}': escapeHtml(reportTitle),
-      '{{PROJECT_NAME}}': escapeHtml(project),
+      '{{PROJECT_NAME}}': escapeHtml(repair ? repair.brand : project),
       '{{PROJECT_NAME_SLUG}}': projectSlug,
       '{{REPORT_DATE}}': targetDate,
       '{{REPORT_DATE_ISO}}': targetDate,
@@ -1221,13 +1223,14 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       '{{STATIC_BRANDS_TABLE_HTML}}': brandsTableHtml,
       '{{STATIC_DOMAINS_TABLE_HTML}}': domainsTableHtml,
       '{{STATIC_LINKS_TABLE_HTML}}': linksTableHtml,
-      '{{STATIC_QUESTIONS_LIST_HTML}}': questionsListHtml,
+      // The per-question pages rank brands by share of voice: the repair report does not link to them.
+      '{{STATIC_QUESTIONS_LIST_HTML}}': repair ? '' : questionsListHtml,
       '{{STATIC_QUESTION_LINKS_FOOTER_HTML}}': questionLinksFooterHtml,
       '{{STATIC_QUESTIONS_HEADER_HTML}}': questionsHeaderHtml.indicator,
       '{{STATIC_QUESTIONS_MODAL_HTML}}': questionsHeaderHtml.modal,
       '{{STATIC_REPORT_HEADER_HTML}}': reportHeaderHtml,
       '{{STATIC_INTRO_HTML}}': repair ? '' : introHtml,
-      '{{STATIC_FAQ_HTML}}': faqHtml,
+      '{{STATIC_FAQ_HTML}}': repair ? '' : faqHtml,
       '{{STATIC_SCORE_HTML}}': scoreHtml,
       '{{STATIC_SOLUTION_HTML}}': solutionHtml,
       '{{STATIC_BATTLECARDS_HTML}}': battlecardsHtml,
@@ -1236,6 +1239,14 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     };
 
     let html = template;
+    if (repair) {
+      // The template's mentions report wording, head descriptions included, becomes the repair report's.
+      const description = escapeHtml(`${repair.brand}: where AI assistants recommend you, what they say about you and what to change first.`);
+      html = html
+        .replace(/<!-- GEOX:RAW_TABLES[\s\S]*?<!-- \/GEOX:RAW_TABLES -->\n?/, '')
+        .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, `$1${description}`)
+        .replaceAll('AI Mentions, Links & Domains Report for', 'AI visibility repair report for');
+    }
     for (const [macro, value] of Object.entries(replacements)) {
       html = html.replace(new RegExp(macro.replace(/[{}]/g, '\\$&'), 'g'), value);
     }

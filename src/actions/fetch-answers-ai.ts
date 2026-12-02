@@ -3,7 +3,7 @@ import path from 'path';
 import { QuestionEntry } from '../config/types.js';
 import { ModelConfig } from '../utils/model-config.js';
 import { formatFileSize, colorize, writeFileAtomic, waitForEnterInInteractiveMode } from '../utils/misc-utils.js';
-import { CAPTURE_DIR } from '../config/paths.js';
+import { CAPTURE_DIR, DATE_FOLDER_NAME_PATTERN_REGEX } from '../config/paths.js';
 import { USER_SYSTEM_PROMPT_FILE_PATH, MIN_VALID_ANSWER_SIZE } from '../config/user-paths.js';
 import { callAIWithRetry, createAiClientInstance } from '../utils/ai-caller.js';
 import { interruptibleDelay as delay, isInterrupted } from '../utils/delay.js';
@@ -334,7 +334,11 @@ async function main(): Promise<void> {
   await logger.initialize(import.meta.url, project);
 
 
-  const date: string = new Date().toISOString().split('T')[0];
+  // AICW_ANSWERS_DATE (geox-repair-report --project) keeps a rerun in the date the project already has,
+  // so on another UTC day it still fetches only the missing answers.
+  const date: string = DATE_FOLDER_NAME_PATTERN_REGEX.test(process.env.AICW_ANSWERS_DATE ?? '')
+    ? process.env.AICW_ANSWERS_DATE!
+    : new Date().toISOString().split('T')[0];
   const questions: QuestionEntry[] = await readQuestions(project);
   
   if (questions.length === 0) {

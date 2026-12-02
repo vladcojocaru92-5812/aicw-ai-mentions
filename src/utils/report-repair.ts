@@ -130,7 +130,7 @@ export function generateRepairHtml(repair: RepairData): string {
   }).join('');
   const actions = section('repair-actions', 'fa-list-check', 'What to do', repair.actions.length
     ? `${muted('Ordered by impact, from the most useful. Impact compares these actions with each other; it is not a forecast. Every action is tied to what the answers showed, listed under it with a link to the full answer.')}${groups}`
-    : muted('The answers gave no reason to change anything: you were recommended in most of them. Re-check in 30 to 60 days.'));
+    : muted('No question was lost: on each question that does not name you, you were recommended in at least half of the answers, and no other check found anything to fix. Re-check in 30 to 60 days.'));
 
   // ---- what the answers say about the business, against the site ----
   const verdict = (c: RepairData['claims'][number]) => c.verdict === 'confirmed'

@@ -183,6 +183,13 @@ const mostlyIn = (claim: string, text: string) => {
   const { total, hits } = stemsFound(claim, text);
   return total > 0 && hits >= Math.ceil(total / 2);
 };
+// On the site: every word of the claim is there, and every number ("Strada Observatorului 12" does not confirm
+// "Strada Memorandumului 28" nor "terapie de cuplu" confirm "terapie individuala").
+const allIn = (claim: string, text: string) => {
+  const { total, hits } = stemsFound(claim, text);
+  const numbers = new Set(text.match(/\d+/g) ?? []);
+  return total > 0 && hits === total && (claim.match(/\d+/g) ?? []).every(n => numbers.has(n));
+};
 const digits = (s: string) => s.replace(/\D/g, '').slice(-9);
 /** The answer really says it: most of its words are there, or, for "0754 272 832" or "9-18", its digits. */
 const inText = (said: string, text: string) => {
@@ -337,7 +344,7 @@ Rules:
 
 // ---------- claims ----------
 
-function checkClaim(topic: ClaimTopic, said: string, site: SiteFacts, domain: string): Pick<Claim, 'verdict' | 'site'> {
+export function checkClaim(topic: ClaimTopic, said: string, site: SiteFacts, domain: string): Pick<Claim, 'verdict' | 'site'> {
   const siteText = `${site.text} ${site.address ?? ''} ${site.hours.join(' ')}`;
   switch (topic) {
     case 'phone': {
@@ -365,10 +372,10 @@ function checkClaim(topic: ClaimTopic, said: string, site: SiteFacts, domain: st
     case 'city':
     case 'address':
       // A town or street the site never names, when the site does give an address, is wrong.
-      if (mostlyIn(said, siteText)) return { verdict: 'confirmed' };
+      if (allIn(said, siteText)) return { verdict: 'confirmed' };
       return site.address ? { verdict: 'wrong', site: site.address } : { verdict: 'unconfirmed' };
     default:
-      return { verdict: mostlyIn(said, siteText) ? 'confirmed' : 'unconfirmed' };
+      return { verdict: allIn(said, siteText) ? 'confirmed' : 'unconfirmed' };
   }
 }
 
@@ -618,14 +625,31 @@ export async function analyzeRepair(input: RepairInput, ask: Ask): Promise<Repai
   const allowedHosts = new Set([domain, ...profiles, ...answers.flatMap(a => a.citations.map(host))]);
   const siteDigits = site.text.replace(/\D/g, '') + site.phones.map(p => p.replace(/\D/g, '')).join(' ');
   // Contact details and links the site (or the cited sources) do not show become TODO.
-  // ponytail: prices, years and credentials are left to the prompt; a regex cannot tell them from facts.
+  // ponytail: credentials and other claims without a number are left to the prompt.
   const guard = (s: unknown) => noDashes(String(s ?? ''))
     .replace(/https?:\/\/[^\s)"'<>]+/g, u => (allowedHosts.has(host(u)) ? u : 'TODO'))
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi, e => (site.emails.includes(e.toLowerCase()) ? e : 'TODO'))
     .replace(/(?:\+|\b0)\d[\d\s().-]{6,}\d/g, p => (p.replace(/\D/g, '').length < 7 || siteDigits.includes(p.replace(/\D/g, '').slice(-9)) ? p : 'TODO'));
 
+  // The FAQ and the answer block go on the site as the business's own words: a price, year or count that is
+  // not on the site becomes TODO too. Links, emails and phones were checked above and are kept whole.
+  const siteNumbers = new Set((`${site.text} ${site.address ?? ''} ${site.hours.join(' ')}`.match(/\d+/g) ?? []).map(Number));
+  const guardFacts = (s: unknown) => guard(s).replace(
+    /https?:\/\/[^\s)"'<>]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}|(?:\+|\b0)\d[\d\s().-]{6,}\d|\d+(?:[.,:]\d+)*/gi,
+    m => (!/^\d/.test(m) || /^0\d[\d\s().-]{6,}/.test(m) || m.match(/\d+/g)!.every(n => siteNumbers.has(Number(n))) ? m : 'TODO'),
+  );
+
   const focus = lost[0];
-  const raw = findings.length ? await ask(actionsPrompt(input, findings, lost, focus), 'actions') : {};
+  // One retry, as for the classifier: a reply that is not JSON should not lose a paid scan.
+  let raw: any = {};
+  for (let attempt = 0; findings.length && attempt < 2; attempt++) {
+    try {
+      raw = await ask(actionsPrompt(input, findings, lost, focus), 'actions');
+      break;
+    } catch (error) {
+      if (attempt) throw error;
+    }
+  }
   const known = new Set(findings.map(f => f.id));
   const defaultGroup: Record<FindingKind, Group> = {
     'lost-question': 'pages', 'listing-source': 'elsewhere', 'bot-blocked': 'site', 'no-schema': 'site',
@@ -648,12 +672,12 @@ export async function analyzeRepair(input: RepairInput, ask: Ask): Promise<Repai
   const sameQuestion = (text: unknown) => lost.find(q => words(String(text ?? '')) === words(q.text));
   const faq = (Array.isArray(raw?.faq) ? raw.faq : []).flatMap((f: any) => {
     const q = sameQuestion(f?.question);
-    return q && typeof f?.answer === 'string' && f.answer.trim() ? [{ question: q.text, answer: guard(f.answer) }] : [];
+    return q && typeof f?.answer === 'string' && f.answer.trim() ? [{ question: q.text, answer: guardFacts(f.answer) }] : [];
   }).slice(0, lost.length);
   const b = raw?.answer_block;
   const blockQuestion = sameQuestion(b?.question) ?? focus;
   const block = blockQuestion && typeof b?.text === 'string' && b.text.trim()
-    ? { question: blockQuestion.text, heading: guard(b.heading) || blockQuestion.text, text: guard(b.text) }
+    ? { question: blockQuestion.text, heading: guardFacts(b.heading) || blockQuestion.text, text: guardFacts(b.text) }
     : null;
 
   return {

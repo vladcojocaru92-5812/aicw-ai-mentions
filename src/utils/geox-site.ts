@@ -50,7 +50,7 @@ const PAGE_KINDS = [
 ];
 const SOCIAL = /^https?:\/\/(www\.)?(facebook|instagram|linkedin|youtube|tiktok|x|twitter)\.com\//i;
 
-const sameSite = (url: URL, domain: string) => url.hostname.toLowerCase().replace(/^www\./, '') === domain;
+export const sameSite = (url: URL, domain: string) => url.hostname.toLowerCase().replace(/^www\./, '') === domain;
 
 // Loopback, private, shared, link-local, unique-local and IPv4-mapped addresses: the site check reads public sites only.
 const PRIVATE_IP = /^(0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1?$|f[cd]|fe[89ab]|::ffff:)/i;
@@ -65,23 +65,28 @@ async function isPublicHost(host: string): Promise<boolean> {
   }
 }
 
+/**
+ * fetch for a site a visitor typed in: redirects are followed here, hop by hop, and every hop must stay on
+ * the site (www or not) and resolve to public addresses. Throws on a refused hop.
+ */
+export async function fetchPublic(url: string, domain: string, init: RequestInit = {}): Promise<Response> {
+  for (let hop = 0; hop < 5; hop++) {
+    const u = new URL(url);
+    if (!/^https?:$/.test(u.protocol) || !sameSite(u, domain) || !(await isPublicHost(u.hostname))) throw new Error(`Refused ${u.origin}: not ${domain} on a public address`);
+    const res = await fetch(u, { ...init, redirect: 'manual' });
+    const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+    if (!location) return res;
+    await res.body?.cancel();
+    url = new URL(location, u).href;
+  }
+  throw new Error(`Too many redirects from ${domain}`);
+}
+
 async function getPage(url: string, domain: string): Promise<string | null> {
   try {
-    // Redirects are followed here, hop by hop, so none leaves the site or reaches a private address.
-    for (let hop = 0; hop < 4; hop++) {
-      if (!(await isPublicHost(new URL(url).hostname))) return null;
-      const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10_000), headers: { 'User-Agent': UA } });
-      const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
-      if (location) {
-        const next = new URL(location, url);
-        if (!/^https?:$/.test(next.protocol) || !sameSite(next, domain)) return null;
-        url = next.href;
-        continue;
-      }
-      if (!res.ok || !/html/i.test(res.headers.get('content-type') ?? 'text/html')) return null;
-      return (await res.text()).slice(0, MAX_PAGE_CHARS);
-    }
-    return null;
+    const res = await fetchPublic(url, domain, { signal: AbortSignal.timeout(10_000), headers: { 'User-Agent': UA } });
+    if (!res.ok || !/html/i.test(res.headers.get('content-type') ?? 'text/html')) return null;
+    return (await res.text()).slice(0, MAX_PAGE_CHARS);
   } catch {
     return null;
   }

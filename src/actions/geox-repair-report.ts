@@ -11,16 +11,18 @@
  *
  *   AICW_GEOX_REPAIR:{"project","report","cost"}
  *
- * --project reruns an existing project: the scan fetches only the answers it does not have yet, then
- * the analysis and the report run again. When the command cannot finish, it exits 1 with the reason on
- * stderr; scan logs go to stderr too.
+ * --project reruns an existing project: the scan fetches only the answers it does not have yet, into the
+ * project's date (any day), then the analysis and the report run again. A second call without --project
+ * creates a new project ("<brand> repair_1") and pays for the whole scan again. An answer that still fails
+ * after the engine's retries is shown as "No answer" in the report. When the command cannot finish, it exits
+ * 1 with the reason on stderr; scan logs go to stderr too.
  */
 import { spawnSync } from 'child_process';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { AGGREGATED_DIR_NAME } from '../config/constants.js';
-import { REPORT_DIR } from '../config/paths.js';
+import { DATE_FOLDER_NAME_PATTERN_REGEX, GET_ANSWERS_DIR_FOR_QUESTION, QUESTIONS_DIR, REPORT_DIR } from '../config/paths.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, loadDataJs, saveDataJs } from '../utils/project-utils.js';
 import { askJson, normalizeDomain, readSiteFacts, SiteFacts } from '../utils/geox-site.js';
@@ -78,8 +80,8 @@ Answer with JSON only: {"questions": ["...", "..."], "branded": ["...", "..."]}
   return [...fresh, ...(branded.length === 2 ? branded : [`What is ${brand}?`, `${brand} reviews`])];
 }
 
-function run(args: string[], what: string): void {
-  const done = spawnSync(process.execPath, [CLI, ...args], { stdio: ['ignore', 2, 2] });
+function run(args: string[], what: string, env: NodeJS.ProcessEnv = process.env): void {
+  const done = spawnSync(process.execPath, [CLI, ...args], { stdio: ['ignore', 2, 2], env });
   if (done.status !== 0) fail(what);
 }
 
@@ -96,9 +98,14 @@ async function main(): Promise<void> {
 
   const site = await readSiteFacts(domain);
   let project = args.project;
+  let answersDate = '';
   if (project) {
     const config = JSON.parse(await fs.readFile(getUserProjectConfigFile(project), 'utf8').catch(() => fail(`No project "${project}"`)));
     if (config.domain !== domain || config.ai_preset !== PRESET) fail(`Project "${project}" is not a ${PRESET} project for ${domain}`);
+    // The date the first scan wrote its answers to: the rerun completes it instead of starting a new day.
+    const first = (await fs.readdir(QUESTIONS_DIR(project))).filter(d => d !== AGGREGATED_DIR_NAME).sort()[0];
+    const dates = first ? (await fs.readdir(GET_ANSWERS_DIR_FOR_QUESTION(project, first)).catch(() => [])).filter(d => DATE_FOLDER_NAME_PATTERN_REGEX.test(d)) : [];
+    answersDate = dates.sort().at(-1) ?? '';
   } else {
     const questions = [...asked, ...await writeQuestions(apiKey, domain, brand, site, asked, spend)];
 
@@ -113,9 +120,9 @@ async function main(): Promise<void> {
     await fs.writeFile(configFile, JSON.stringify({ ...config, display_name: brand, ai_preset: PRESET, domain }, null, 2));
   }
 
-  // 48 answers, entity extraction, enrich steps, score and on-site signals. An answer that fails stops the
-  // scan (every engine must answer every question); rerunning with --project fetches only what is missing.
-  run(['build', project], `The scan failed for ${domain}. Rerun with --project "${project}" to fetch only the missing answers.`);
+  // 48 answers, entity extraction, enrich steps, score and on-site signals.
+  run(['build', project], `The scan failed for ${domain}. Rerun with --project "${project}" to fetch only the missing answers.`,
+    answersDate ? { ...process.env, AICW_ANSWERS_DATE: answersDate } : process.env);
 
   const ask: Ask = async (prompt, kind) => {
     const { data, cost: c } = await askJson(apiKey, kind === 'classify' ? CLASSIFY_MODEL : ACTIONS_MODEL, prompt, kind === 'classify' ? 800 : 8000);
