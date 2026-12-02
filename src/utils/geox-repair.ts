@@ -192,6 +192,8 @@ const keyOf = (url: string) => url.toLowerCase().replace(/^https?:\/\//, '').rep
 /** The URL without tracking parameters ("?utm_source=openai"). */
 const cleanUrl = (url: string) => url.replace(/([?&])utm_[^&#]*&?/g, '$1').replace(/[?&](#|$)/, '$1');
 const BARE_DOMAIN = /^[\w.-]+\.[a-z]{2,}$/i;
+/** A practice's team page in its path: its site, not a directory (no about/despre-noi: directories have those). */
+const TEAM_PAGE = /(^|\/)(echipa|echipa-noastra|team|our-team|staff|equipe|equipo|squadra|unser-team|over-ons)(\/|$|-)/;
 const PHONE = /(?:\+|\b0)\d[\d\s().-]{6,}\d/g;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi;
 const URL_RE = /https?:\/\/[^\s)\]>"'<]+/g;
@@ -550,16 +552,24 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
       for (const h of new Set((block.match(URL_RE) ?? []).map(host).filter(Boolean))) raw.push({ topic: 'website', said: h, key: h, where: where(a) });
     }
   }
-  // A website that is a directory page of other businesses too is a listing, not a site (probe 4: psihologi-cluj.ro):
-  // the listing actions' rule, on every cited page of the host.
+  // A website that is a directory page of other businesses too is a listing, not a site (probe 4: psihologi-cluj.ro).
+  // The businesses the extraction took from any page of the host, cited or not: its owner may be on its homepage only.
   const byHost = new Map<string, Set<string>>();
-  for (const s of cited.values()) for (const c of s.competitors) byHost.set(s.host, (byHost.get(s.host) ?? new Set()).add(c));
+  for (const [k, cs] of extracted) for (const c of cs) byHost.set(k.split('/')[0], (byHost.get(k.split('/')[0]) ?? new Set()).add(c));
+  // A cited team page ("clinica-hope.ro/echipa-clinicii-hope/...") makes the host a practice's site, not a directory.
+  const teamSite = new Set([...cited.values()].filter(s => TEAM_PAGE.test(keyOf(s.url).replace(/^[^/]+/, ''))).map(s => s.host));
   const compactName = (x: string) => fold(x).replace(/[^a-z0-9]/g, '');
-  const owns = (c: string, h: string) => compactName(c) === label(h);
+  // Its owner: a business whose name and the host's name hold one another ("Eunoia Clinic" for eunoia.ro, "Mental
+  // Training Cluj" for mental-training.ro).
+  const owns = (c: string, h: string) => {
+    const l = compactName(label(h));
+    const n = compactName(c);
+    return Math.min(l.length, n.length) >= 5 && (n.includes(l) || l.includes(n));
+  };
   // Not a rival's site, not another site of yours (psihologbiancaiuga.ro for Bianca Iuga).
   const isListing = (h: string) => {
     const others = [...(byHost.get(h) ?? [])];
-    return !PLATFORMS.test(h) && others.length >= 2 && !others.some(c => owns(c, h))
+    return !PLATFORMS.test(h) && !teamSite.has(h) && others.length >= 2 && !others.some(c => owns(c, h))
       && !names.some(n => compactName(n).length >= 5 && compactName(label(h)).includes(compactName(n)));
   };
   for (const c of raw) if (c.topic === 'website' && !ownHost(`https://${c.key}`) && isListing(c.key)) c.topic = 'listing';
@@ -658,7 +668,8 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     hosts.set(s.host, h);
   }
   const listings = [...hosts]
-    .filter(([h, x]) => x.competitors.size >= 2 && !PLATFORMS.test(h) && ![...x.competitors].some(c => owns(c, h)))
+    // The same rule as the contact details, on every cited page of the host: its owner may be named in answers that name you.
+    .filter(([h]) => isListing(h))
     .sort((a, b) => new Set(b[1].hits.map(x => said(x.w))).size - new Set(a[1].hits.map(x => said(x.w))).size || b[1].competitors.size - a[1].competitors.size)
     .slice(0, 3);
   for (const [h, x] of listings) {
