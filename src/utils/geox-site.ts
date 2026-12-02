@@ -132,8 +132,11 @@ function jsonLdNames(html: string): { business: string[]; people: string[] } {
   return { business, people };
 }
 
-/** A name split at title separators: "Psiholog Cluj-Napoca · Bianca Iuga, psihoterapeut"; a hyphen only between spaces. */
-const partsOf = (name: string) => name.split(/\s*[·|–—]\s*|\s+-\s+|:\s+|,\s+/).map(s => s.trim()).filter(Boolean);
+/**
+ * A name split at title separators: "Psiholog Cluj-Napoca · Bianca Iuga, psihoterapeut"; a hyphen only between spaces.
+ * A later part of one word is a page's name, not the business's: "Bianca Iuga | Acasa" is not "Acasa".
+ */
+const partsOf = (name: string) => name.split(/\s*[·|–—]\s*|\s+-\s+|:\s+|,\s+/).map(s => s.trim()).filter((p, i) => p && (i === 0 || p.split(/\s+/).length >= 2));
 
 /**
  * The business's names (geox.md 2.0.3, probe 3): the names it is found by in answers, and the one the report shows.
@@ -143,11 +146,13 @@ const partsOf = (name: string) => name.split(/\s*[·|–—]\s*|\s+-\s+|:\s+|,\s
  * without a capital ("psihoterapeut").
  * People the JSON-LD names always count. display: the short business name, then a person, then the brand.
  */
-export function businessNames(site: Pick<SiteFacts, 'domain' | 'businessNames' | 'people'>, brand: string, questions: string[], extra: string[] = []): { display: string; aliases: string[] } {
+export function businessNames(site: Pick<SiteFacts, 'domain' | 'businessNames' | 'people'>, brand: string, questions: string[], extra: string[] = [], inQuestions = 1): { display: string; aliases: string[] } {
   // A question's word, or one that continues it by at most 3 letters (psiholog, psihologi, psihologul; cabinet,
   // cabinete; cluj, clujul); not one that only begins like it: Dentavis is not "dentar", Psihomed not "psiholog".
-  const asked = [...new Set(questions.flatMap(q => words(q).trim().split(' ')))].filter(Boolean);
-  const generic = (w: string) => asked.some(g => g === w || (Math.min(g.length, w.length) >= 4 && (w.startsWith(g) || g.startsWith(w)) && Math.abs(w.length - g.length) <= 3));
+  // inQuestions: in how many of the questions it must be (the question writer's check asks 2 of the others).
+  const asked = questions.map(q => words(q).trim().split(' ').filter(Boolean));
+  const like = (g: string, w: string) => g === w || (Math.min(g.length, w.length) >= 4 && (w.startsWith(g) || g.startsWith(w)) && Math.abs(w.length - g.length) <= 3);
+  const generic = (w: string) => asked.filter(q => q.some(g => like(g, w))).length >= inQuestions;
   // A name has a capitalized word that is not a category word: "Bianca Iuga", "Dentavis"; not "psihoterapeut".
   const proper = (n: string) => n.split(/[^\p{L}\p{N}]+/u).some(w => w.length >= 3 && /^[\p{Lu}\p{N}]/u.test(w) && !generic(words(w).trim()));
   const withParts = (list: string[]) => list.flatMap(n => [...partsOf(n), n]).filter(proper);
