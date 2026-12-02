@@ -6,7 +6,7 @@ import { readCheck, verdict } from '../../lib/check.ts';
 
 export const prerender = false;
 
-const check = await readCheck(env.DB, Astro.params.id ?? '', import.meta.env.DEV);
+const check = await readCheck(env.DB, Astro.params.id ?? '', import.meta.env.DEV && !env.ENGINE_URL);
 if (!check) return new Response(null, { status: 404 });
 Astro.response.headers.set('Cache-Control', 'no-store');
 

@@ -21,12 +21,12 @@ export function verdict(overall: number): string {
   return 'Strong';
 }
 
-// ponytail: the engine container is not wired yet (geox.md 2.3). Until it is, dev fills a check with a made-up
-// score after a few seconds and production lets it fail after the wait below. Replace with the container's result.
+// The engine service (geox.md 2.0.4, point 2) sends the result to /api/check/<id>/result/. In dev without ENGINE_URL a
+// check gets a made-up score after a few seconds; a check with no result after 5 minutes failed.
 const STUB_AFTER_MS = 6_000;
 const GIVE_UP_AFTER_MS = 5 * 60_000;
 
-export async function readCheck(db: D1Database, id: string, dev: boolean): Promise<Check | null> {
+export async function readCheck(db: D1Database, id: string, stub: boolean): Promise<Check | null> {
   if (!isCheckId(id)) return null;
   const row = await db.prepare('SELECT id, domain, status, result, created_at FROM checks WHERE id = ?').bind(id).first<Omit<Check, 'result'> & { result: string | null }>();
   if (!row) return null;
@@ -34,8 +34,8 @@ export async function readCheck(db: D1Database, id: string, dev: boolean): Promi
   if (check.status !== 'running') return check;
 
   const age = Date.now() - Date.parse(`${check.created_at.replace(' ', 'T')}Z`);
-  if (dev && age > STUB_AFTER_MS) return (await finish(db, check, 'done', stubScore(check.domain))) ?? readCheck(db, id, dev);
-  if (age > GIVE_UP_AFTER_MS) return (await finish(db, check, 'failed', null)) ?? readCheck(db, id, dev);
+  if (stub && age > STUB_AFTER_MS) return (await finish(db, check, 'done', stubScore(check.domain))) ?? readCheck(db, id, stub);
+  if (age > GIVE_UP_AFTER_MS) return (await finish(db, check, 'failed', null)) ?? readCheck(db, id, stub);
   return check;
 }
 
@@ -45,6 +45,57 @@ export async function finish(db: D1Database, check: Pick<Check, 'id'> & Partial<
   const done = await db.prepare("UPDATE checks SET status = ?, result = ?, brand = ?, report_questions = ? WHERE id = ? AND status = 'running'")
     .bind(status, result && JSON.stringify(result), result?.brand ?? null, result?.report_questions ? JSON.stringify(result.report_questions) : null, check.id).run();
   return done.meta.changes === 1 ? ({ ...check, status, result } as Check) : null;
+}
+
+/** Sends a reserved check to the engine service; it answers 202 at once. Called only after reserveCheck succeeded. */
+export async function startCheck(url: string, secret: string, db: D1Database, id: string, domain: string): Promise<void> {
+  try {
+    const res = await fetch(`${url.replace(/\/+$/, '')}/check`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, domain }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (res.status === 202) return;
+  } catch {
+    // The page shows "We couldn't finish the check" with a button to try again.
+  }
+  await finish(db, { id }, 'failed', null);
+}
+
+/** The engine's secret in the Authorization header, compared in constant time (as digests of equal length). */
+export async function fromEngine(header: string | null, secret: string): Promise<boolean> {
+  if (!secret) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(header ?? '')), crypto.subtle.digest('SHA-256', enc.encode(`Bearer ${secret}`))]);
+  // Workers' own SubtleCrypto method; the DOM types in tsconfig do not list it.
+  return (crypto.subtle as SubtleCrypto & { timingSafeEqual(a: ArrayBuffer, b: ArrayBuffer): boolean }).timingSafeEqual(a, b);
+}
+
+/**
+ * The engine's AICW_GEOX_RESULT, rebuilt from the fields the pages use, each checked and bounded: nothing else in the
+ * body is stored. null when it is not a score.
+ */
+export function parseScore(x: any): Score | null {
+  const pct = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+  const str = (v: unknown, max: number): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+  const list = (v: unknown, max: number, len: number) => (Array.isArray(v) ? v.filter((s): s is string => str(s, len)).slice(0, max) : null);
+  if (!x || typeof x !== 'object' || !pct(x.overall)) return null;
+  const perEngine = Object.fromEntries(Object.entries(x.perEngine && typeof x.perEngine === 'object' ? x.perEngine : {}).filter(([k, v]) => str(k, 60) && pct(v)).slice(0, 5)) as Record<string, number>;
+  const breakdown: Part[] = (Array.isArray(x.breakdown) ? x.breakdown : [])
+    .filter((p: any) => p && str(p.key, 40) && str(p.label, 80) && pct(p.value) && typeof p.weight === 'number' && p.weight >= 0 && p.weight <= 1)
+    .slice(0, 10).map((p: any) => ({ key: p.key, label: p.label, value: p.value, weight: p.weight }));
+  const t = x.technical && typeof x.technical === 'object' ? x.technical : null;
+  const technical: Technical | undefined = t ? {
+    blockedBots: list(t.blockedBots, 20, 40),
+    llmsTxt: typeof t.llmsTxt === 'boolean' ? t.llmsTxt : null,
+    sitemapUrls: typeof t.sitemapUrls === 'number' && Number.isFinite(t.sitemapUrls) && t.sitemapUrls >= 0 ? Math.floor(t.sitemapUrls) : null,
+    schemaTypes: list(t.schemaTypes, 20, 60),
+  } : undefined;
+  const report_questions: ReportQuestion[] = (Array.isArray(x.report_questions) ? x.report_questions : [])
+    .filter((q: any) => q && str(q.question, 300)).slice(0, 6)
+    .map((q: any) => ({ question: q.question, ...(str(q.service, 120) ? { service: q.service } : {}), ...(str(q.page, 300) ? { page: q.page } : {}) }));
+  return { overall: x.overall, perEngine, breakdown, questions: list(x.questions, 6, 300) ?? [], technical, ...(str(x.brand, 120) ? { brand: x.brand } : {}), report_questions };
 }
 
 // Dev only: the same domain always gets the same made-up score, built like the engine's (weighted parts).

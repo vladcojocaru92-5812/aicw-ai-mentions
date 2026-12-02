@@ -23,6 +23,10 @@
 	"vars": {
 		"FREE_CHECKS_PER_DAY": "50"
 	},
+	// Set with `npx wrangler secret put <name>` (README.md); locally in .dev.vars. Dev runs without ENGINE_*.
+	"secrets": {
+		"required": ["TURNSTILE_SECRET_KEY", "IP_HASH_KEY", "ENGINE_URL", "ENGINE_SECRET"]
+	},
 	"observability": {
 		"enabled": true
 	}

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { normalizeDomain } from '../../lib/request.ts';
-import { newCheckId } from '../../lib/check.ts';
+import { newCheckId, startCheck } from '../../lib/check.ts';
 import { hashIp, reserveCheck, turnstileOk } from '../../lib/guard.ts';
 
 export const prerender = false;
@@ -17,9 +17,13 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   // Honeypot: only bots fill it. Send them home as if it worked.
   if (String(form.get('website') ?? '') !== '') return redirect('/', 303);
 
-  // No secret, no key or no cap set: no check at all, rather than checks nobody limits.
+  // No secret, no key or no cap set: no check at all, rather than checks nobody limits. Without the engine (ENGINE_URL),
+  // only dev runs, with a made-up score (lib/check.ts).
   const cap = Number(env.FREE_CHECKS_PER_DAY);
-  if (!env.TURNSTILE_SECRET_KEY || !env.IP_HASH_KEY || !Number.isInteger(cap) || cap < 1) return text('The free check is not available right now.', 503);
+  const engine = env.ENGINE_URL && env.ENGINE_SECRET ? { url: env.ENGINE_URL, secret: env.ENGINE_SECRET } : null;
+  if (!env.TURNSTILE_SECRET_KEY || !env.IP_HASH_KEY || !Number.isInteger(cap) || cap < 1 || (!engine && !import.meta.env.DEV)) {
+    return text('The free check is not available right now.', 503);
+  }
   const ip = request.headers.get('CF-Connecting-IP') ?? clientAddress ?? '';
   if (!(await turnstileOk(env.TURNSTILE_SECRET_KEY, String(form.get('cf-turnstile-response') ?? ''), ip))) {
     return text('We could not confirm you are a person. Go back, reload the page and try again.', 403);
@@ -35,5 +39,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
       ? text('You have used today’s 3 free checks. Try again tomorrow.', 429)
       : text('Today’s free checks are all used. Try again tomorrow.', 429);
   }
+  // The only place a check reaches the engine: after Turnstile and a successful reservation, never from a page view.
+  if (engine) await startCheck(engine.url, engine.secret, env.DB, id, domain);
   return redirect(`/score/${id}/${plan}`, 303);
 };
