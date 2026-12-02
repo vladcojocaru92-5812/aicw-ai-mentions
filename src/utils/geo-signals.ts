@@ -60,6 +60,8 @@ export interface SitemapAnalysis {
   freshLast90d: number;
   newestLastmod: string | null;
   oldestLastmod: string | null;
+  /** The pages it lists, by path (first 300): the repair report's actions check what already exists. */
+  paths?: string[];
 }
 
 export interface HomepageFacts {
@@ -223,6 +225,7 @@ const LOCALE = /^[a-z]{2}(?:-[a-z]{2})?$/i;
 /** Groups URLs by first path segment (page families) and measures lastmod freshness. */
 export function analyzeSitemap(urls: SitemapUrl[], now: number = Date.now()): SitemapAnalysis {
   const sections = new Map<string, { count: number; examples: string[]; fresh: number }>();
+  const paths = new Set<string>();
   let withLastmod = 0;
   let fresh30 = 0;
   let fresh90 = 0;
@@ -235,6 +238,7 @@ export function analyzeSitemap(urls: SitemapUrl[], now: number = Date.now()): Si
     let u: URL;
     try { u = new URL(loc); } catch { continue; }
     const path = u.pathname.toLowerCase();
+    if (paths.size < 300) paths.add(path);
     let segs = path.split('/').filter(Boolean);
     if (segs[0] && LOCALE.test(segs[0]) && segs.length > 1) segs = segs.slice(1);
     const key = segs.length > 1 ? `/${segs[0]}` : segs.length === 1 ? '/(root pages)' : '/';
@@ -258,7 +262,7 @@ export function analyzeSitemap(urls: SitemapUrl[], now: number = Date.now()): Si
     .map(([path, s]) => ({ path, count: s.count, examples: s.examples, freshLast90d: s.fresh }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 15);
-  return { totalUrls: urls.length, sections: out, withLastmod, freshLast30d: fresh30, freshLast90d: fresh90, newestLastmod, oldestLastmod };
+  return { totalUrls: urls.length, sections: out, withLastmod, freshLast30d: fresh30, freshLast90d: fresh90, newestLastmod, oldestLastmod, paths: [...paths] };
 }
 
 function decodeEntities(s: string): string {
@@ -440,6 +444,11 @@ export interface TechnicalSummary {
 // ponytail: a fixed list; a nested type it misses only adds a name to the row.
 const NESTED_TYPES = new Set(['PostalAddress', 'GeoCoordinates', 'OpeningHoursSpecification', 'City', 'AdministrativeArea', 'Country', 'State', 'Place',
   'Question', 'Answer', 'ListItem', 'ImageObject', 'ContactPoint', 'PropertyValue', 'Offer', 'EntryPoint', 'SearchAction', 'ReadAction', 'GeoShape', 'Rating']);
+
+/** The page paths the site's sitemap lists ("/servicii/anxietate/"); empty when none was read. */
+export function sitemapPaths(geo?: GeoSignalsData | null): string[] {
+  return ((geo?.observations ?? []).find(o => o.data?.analysis)?.data.analysis as SitemapAnalysis | undefined)?.paths ?? [];
+}
 
 export function technicalSummary(geo?: GeoSignalsData | null): TechnicalSummary {
   const obs = geo?.observations ?? [];

@@ -94,10 +94,8 @@ export function generateRepairHtml(repair: RepairData): string {
             </div>`);
 
   // ---- actions, each with the evidence it answers to ----
-  const evidenceHtml = (findingId: string) => {
-    const f = repair.findings.find(x => x.id === findingId);
-    if (!f) return '';
-    const items = f.evidence.map(e => {
+  const evidenceHtml = (f: RepairData['findings'][number], evidence: RepairData['findings'][number]['evidence']) => {
+    const items = evidence.map(e => {
       const where = e.engineId ? `<a href="#${anchor(e.questionId, e.engineId, e.run)}" class="text-indigo-600 dark:text-indigo-400">${esc(engineName(e.engineId))}, run ${e.run}, question ${qIndex(e.questionId) + 1}</a>` : '';
       return `<li class="mt-1">${[
         where,
@@ -110,6 +108,16 @@ export function generateRepairHtml(repair: RepairData): string {
                         <div class="text-gray-800 dark:text-gray-200">${esc(f.text)}</div>
                         <ul class="mt-1 text-gray-600 dark:text-gray-400">${items}</ul>
                     </div>`;
+  };
+  // At most 3 pieces of evidence per action, taken in turn from each of its findings, so an action tied to
+  // every lost question does not repeat every rival under it.
+  const whyHtml = (ids: string[]) => {
+    const findings = ids.map(id => repair.findings.find(x => x.id === id)).filter((f): f is RepairData['findings'][number] => Boolean(f));
+    const picked = new Map<RepairData['findings'][number], RepairData['findings'][number]['evidence']>();
+    for (let i = 0, n = 0; n < 3 && findings.some(f => f.evidence[i]); i++) {
+      for (const f of findings) if (n < 3 && f.evidence[i]) { picked.set(f, [...(picked.get(f) ?? []), f.evidence[i]]); n++; }
+    }
+    return [...picked].map(([f, evidence]) => evidenceHtml(f, evidence)).join('');
   };
   const groups = (Object.keys(GROUPS) as Group[]).map(g => {
     const list = repair.actions.filter(a => a.group === g);
@@ -125,7 +133,7 @@ export function generateRepairHtml(repair: RepairData): string {
                 </div>
                 <ol class="mt-2 list-decimal pl-5 text-sm text-gray-800 dark:text-gray-200 space-y-1">${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
                 <div class="mt-3 text-xs uppercase tracking-wide text-gray-500">Why: what the answers showed</div>
-                ${a.findingIds.map(evidenceHtml).join('')}
+                ${whyHtml(a.findingIds)}
             </article>`).join('')}`;
   }).join('');
   const actions = section('repair-actions', 'fa-list-check', 'What to do', repair.actions.length

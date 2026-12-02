@@ -37,6 +37,10 @@ export interface SiteFacts {
   address: string | null;
   hours: string[];
   jsonLdTypes: string[];
+  /** The homepage's language from <html lang>, "ro" for "ro-RO"; "" when it does not say. */
+  lang: string;
+  /** Same-site page paths the pages read link to ("/servicii/anxietate/"), first 150. */
+  links: string[];
 }
 
 const UA = 'Mozilla/5.0 (compatible; GEOX visibility check)';
@@ -179,6 +183,15 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
     }
   }
   const text = pages.map(p => visibleText(p.html)).join('\n').slice(0, MAX_TEXT_CHARS);
+  const paths = new Set<string>();
+  for (const { url, html } of pages) {
+    for (const m of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["']/gi)) {
+      try {
+        const u = new URL(decodeHtml(m[1]), url);
+        if (sameSite(u, domain) && !/\.(png|jpe?g|webp|gif|svg|pdf|css|js|xml|ico|zip)$/i.test(u.pathname)) paths.add(u.pathname.toLowerCase());
+      } catch { /* not a link */ }
+    }
+  }
   for (const m of text.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi)) {
     if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(m[0])) emails.add(m[0].toLowerCase());
   }
@@ -197,6 +210,8 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
     address,
     hours,
     jsonLdTypes: [...types],
+    lang: homeHtml.match(/<html\b[^>]*\blang\s*=\s*["']?([a-z]{2})/i)?.[1].toLowerCase() ?? '',
+    links: [...paths].slice(0, 150),
   };
 }
 
