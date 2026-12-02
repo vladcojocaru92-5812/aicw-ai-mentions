@@ -554,8 +554,14 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   // the listing actions' rule, on every cited page of the host.
   const byHost = new Map<string, Set<string>>();
   for (const s of cited.values()) for (const c of s.competitors) byHost.set(s.host, (byHost.get(s.host) ?? new Set()).add(c));
-  const owns = (c: string, h: string) => fold(c).replace(/[^a-z0-9]/g, '') === label(h);
-  const isListing = (h: string) => !PLATFORMS.test(h) && [...(byHost.get(h) ?? [])].some(c => !owns(c, h));
+  const compactName = (x: string) => fold(x).replace(/[^a-z0-9]/g, '');
+  const owns = (c: string, h: string) => compactName(c) === label(h);
+  // Not a rival's site, not another site of yours (psihologbiancaiuga.ro for Bianca Iuga).
+  const isListing = (h: string) => {
+    const others = [...(byHost.get(h) ?? [])];
+    return !PLATFORMS.test(h) && others.length >= 2 && !others.some(c => owns(c, h))
+      && !names.some(n => compactName(n).length >= 5 && compactName(label(h)).includes(compactName(n)));
+  };
   for (const c of raw) if (c.topic === 'website' && !ownHost(`https://${c.key}`) && isListing(c.key)) c.topic = 'listing';
   const claims: Claim[] = [];
   const claimKeys = new Map<Claim, string>();
