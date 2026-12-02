@@ -8,14 +8,15 @@
  * <WORKER_URL>/api/check/<id>/result/ with the same secret. Nothing waits on an open connection.
  *
  * Env: ENGINE_SECRET (at least 32 characters, the same as the Worker's), WORKER_URL (the site, https), OPENROUTER_API_KEY,
- * PORT (Railway sets it), ENGINE_PARALLEL (checks at once, default 2), ENGINE_QUEUE_MAX (waiting, default 20).
+ * PORT (Railway sets it), ENGINE_PARALLEL (checks at once, default 2), ENGINE_QUEUE_MAX (waiting, default 20),
+ * ENGINE_DATA_DIR (where each check gets its data folder, default <repo>/.tmp/service: the engine refuses system folders
+ * such as the Mac's /var, where os.tmpdir() is).
  * The callback address comes only from env: a request cannot send the result, or the secret, anywhere else.
  */
 import { spawn } from 'node:child_process';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeDomain } from '../utils/geox-site.js';
@@ -29,6 +30,7 @@ const QUEUE_MAX = Math.max(0, Number(process.env.ENGINE_QUEUE_MAX) || 20);
 // The Worker marks a check failed after 5 minutes; past that, a result is no use.
 const RUN_LIMIT_MS = 4.5 * 60_000;
 const MAX_BODY = 2048;
+const DATA_DIR = path.resolve(process.env.ENGINE_DATA_DIR || path.join(HERE, '..', '..', '.tmp', 'service'));
 const RESULT_LINE = 'AICW_GEOX_RESULT:';
 
 if (SECRET.length < 32) throw new Error('ENGINE_SECRET must be set, at least 32 characters');
@@ -59,9 +61,11 @@ function pump(): void {
 
 /** Runs the engine in its own data folder, deleted after: the disk is not the record, the Worker's D1 is. */
 async function runCheck({ id, domain }: Job): Promise<void> {
-  const data = await mkdtemp(path.join(tmpdir(), 'geox-'));
+  await mkdir(DATA_DIR, { recursive: true });
+  const data = await mkdtemp(path.join(DATA_DIR, 'check-'));
   try {
-    const { code, stdout, stderr } = await run([FREE_CHECK, domain], { ...process.env, AICW_DATA_FOLDER: data });
+    // The engine needs the OpenRouter key, not the service's secret.
+    const { code, stdout, stderr } = await run([FREE_CHECK, domain], { ...process.env, ENGINE_SECRET: undefined, AICW_DATA_FOLDER: data });
     const line = stdout.split('\n').find((l) => l.startsWith(RESULT_LINE));
     let result: unknown = null;
     try { result = code === 0 && line ? JSON.parse(line.slice(RESULT_LINE.length)) : null; } catch { result = null; }

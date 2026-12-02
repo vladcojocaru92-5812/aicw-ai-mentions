@@ -38,7 +38,8 @@ with a shared secret; the service answers at once, runs `geox-free-check.js` and
    - `ENGINE_SECRET`: from step 1
    - `WORKER_URL`: the site, `https://<domain>` (results go only there)
    - optional: `ENGINE_PARALLEL` (checks at once, default 2), `ENGINE_QUEUE_MAX` (waiting, default 20; past it the
-     service answers 503 and the check fails)
+     service answers 503 and the check fails), `ENGINE_DATA_DIR` (each check's data folder goes there and is deleted
+     after; default `<repo>/.tmp/service`, not a system folder: the engine refuses those)
 5. Service Settings > Networking > Generate Domain: `https://<name>.up.railway.app`.
 6. On the Worker:
    ```bash
