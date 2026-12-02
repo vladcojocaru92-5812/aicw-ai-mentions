@@ -10,7 +10,11 @@
  * creates a project on the geox_repair preset (4 engines x 2 runs), runs the scan, classifies the answers,
  * writes the actions (geox-repair.ts) and renders the report. It prints one line on stdout:
  *
- *   AICW_GEOX_REPAIR:{"project","report","cost","missing"}
+ *   AICW_GEOX_REPAIR:{"project","report","cost_total","cost_run","missing"}
+ *
+ * cost_run is what this call paid: the answers it fetched and its model calls (questions, classification,
+ * service check, actions). cost_total adds the answers an earlier call paid for. Entity extraction runs inside
+ * the scan and is in neither.
  *
  * missing counts the answers the scan could not get (of 6 questions x 4 engines x 2 runs); the report shows
  * them as "No answer". Rerun with --project before delivery to fetch them.
@@ -32,7 +36,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { DATE_FOLDER_NAME_PATTERN_REGEX, GET_ANSWERS_DIR_FOR_QUESTION, OUTPUT_DIR, QUESTIONS_DIR } from '../config/paths.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, loadDataJs, saveDataJs } from '../utils/project-utils.js';
-import { askJson, fold, normalizeDomain, readSiteFacts, SiteFacts } from '../utils/geox-site.js';
+import { askJson, fold, normalizeDomain, readMorePages, readSiteFacts, SiteFacts } from '../utils/geox-site.js';
 import { ACTIONS_MODEL, analyzeRepair, Ask, CLASSIFY_MODEL, loadRepairInput, REPAIR_ENGINES, RUNS } from '../utils/geox-repair.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -109,8 +113,10 @@ Answer with JSON only: {"questions": [{"question": "...", "service": "..."}, {"q
   for (let attempt = 0; attempt < 2; attempt++) {
     const { data, cost } = await askJson(apiKey, QUESTION_MODEL, prompt, 1200);
     spend(cost);
+    // The question must be about its service: one of the service's words (or its page's) is in it.
+    const about = (q: string, service: string) => (fold(service).match(/\p{L}{4,}/gu) ?? []).some(w => fold(q).includes(w.slice(0, 5)));
     const fresh = (Array.isArray(data?.questions) ? data.questions : [])
-      .filter((q: any) => typeof q?.service === 'string' && onSite(q.service))
+      .filter((q: any) => typeof q?.service === 'string' && onSite(q.service) && about(String(q?.question ?? ''), q.service))
       .map((q: any) => oneLine(q?.question))
       .filter((q: string) => q && !named(q))
       .slice(0, 2);
@@ -128,6 +134,7 @@ function run(args: string[], what: string, env: NodeJS.ProcessEnv = process.env)
 
 async function main(): Promise<void> {
   const apiKey = process.env.OPENROUTER_API_KEY || fail('OPENROUTER_API_KEY is not set');
+  const startedAt = Date.now();
   const args = parseArgs(process.argv.slice(2));
   const domain = normalizeDomain(args.domain);
   let cost = 0;
@@ -176,7 +183,7 @@ async function main(): Promise<void> {
     return data;
   };
   const input = await loadRepairInput(project, site);
-  const repair = await analyzeRepair(input, ask);
+  const repair = await analyzeRepair(input, ask, urls => readMorePages(site, urls, 12));
 
   const file = await getLatestCompiledFile(project, AGGREGATED_DIR_NAME, input.date) || fail(`No compiled data for ${project}`);
   const { data, dataKey } = await loadDataJs(file);
@@ -184,10 +191,18 @@ async function main(): Promise<void> {
   await saveDataJs(file, dataKey, data);
   run(['rebuild-report-only', project], `The report could not be rendered for ${project}`);
 
-  // Answers cost what their answer.json says; extraction runs inside the scan and is not counted here.
-  const answersCost = input.answers.reduce((sum, a) => sum + (a.cost ?? 0), 0);
+  // Answers cost what their answer.json says; the ones this call fetched were created after it started.
+  const answersCost = (list: typeof input.answers) => list.reduce((sum, a) => sum + (a.cost ?? 0), 0);
+  const fetchedNow = input.answers.filter(a => (a.created ?? 0) * 1000 >= startedAt - 60_000);
   const missing = input.questions.length * REPAIR_ENGINES.length * RUNS - input.answers.length;
-  console.log(`AICW_GEOX_REPAIR:${JSON.stringify({ project, report: path.join(OUTPUT_DIR(project), 'index.html'), cost: Number((cost + answersCost).toFixed(4)), missing })}`);
+  const usd = (n: number) => Number(n.toFixed(4));
+  console.log(`AICW_GEOX_REPAIR:${JSON.stringify({
+    project,
+    report: path.join(OUTPUT_DIR(project), 'index.html'),
+    cost_total: usd(cost + answersCost(input.answers)),
+    cost_run: usd(cost + answersCost(fetchedNow)),
+    missing,
+  })}`);
 }
 
 main().catch(error => fail(error?.message ?? String(error)));

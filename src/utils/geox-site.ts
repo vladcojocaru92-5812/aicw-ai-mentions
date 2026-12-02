@@ -24,12 +24,15 @@ export const decodeHtml = (s: string): string => s
   .replace(/\s+/g, ' ')
   .trim();
 
+export interface SitePage { url: string; title: string; text: string }
+
 export interface SiteFacts {
   domain: string;
-  pages: Array<{ url: string; title: string }>;
+  /** The pages read, each with its visible text (capped per page). */
+  pages: SitePage[];
   title: string;
   description: string;
-  /** Visible text of the pages read, capped. */
+  /** Visible text of all the pages read, one after the other. */
   text: string;
   phones: string[];
   emails: string[];
@@ -45,7 +48,8 @@ export interface SiteFacts {
 
 const UA = 'Mozilla/5.0 (compatible; GEOX visibility check)';
 const MAX_PAGE_CHARS = 500_000;
-const MAX_TEXT_CHARS = 20_000;
+// Per page, not in total: a long homepage must not push the services page out of what the checks see.
+const MAX_PAGE_TEXT = 15_000;
 // The pages that hold what an AI answer says about a business: contact, about, services and prices.
 const PAGE_KINDS = [
   /contact|kontakt|contatt|contacto/,
@@ -133,6 +137,34 @@ function hoursOf(n: any): string[] {
   return out;
 }
 
+const titleOf = (html: string) => decodeHtml(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '');
+const pathKey = (url: URL) => url.pathname.toLowerCase().replace(/\/?$/, '/');
+
+/**
+ * The same facts with more of the site's pages read: up to `max` of `urls` (same site, not read yet), in
+ * the order given. The repair report checks claims against them.
+ */
+export async function readMorePages(site: SiteFacts, urls: string[], max = 12): Promise<SiteFacts> {
+  const seen = new Set(site.pages.map(p => pathKey(new URL(p.url))));
+  const pages = [...site.pages];
+  let tries = 0;
+  for (const raw of urls) {
+    if (pages.length - site.pages.length >= max || tries >= max * 2) break;
+    let u: URL;
+    try { u = new URL(raw, `https://${site.domain}/`); } catch { continue; }
+    if (!sameSite(u, site.domain) || seen.has(pathKey(u))) continue;
+    seen.add(pathKey(u));
+    tries++;
+    const html = await getPage(u.origin + u.pathname, site.domain);
+    if (html !== null) pages.push({ url: u.origin + u.pathname, title: titleOf(html), text: visibleText(html).slice(0, MAX_PAGE_TEXT) });
+  }
+  return { ...site, pages, text: pages.map(p => p.text).join('\n') };
+}
+
+/** The pages' text for a prompt, each under its URL, capped in total. */
+export const pagesText = (site: SiteFacts, max: number): string =>
+  site.pages.map(p => `[${p.url}]\n${p.text}`).join('\n\n').slice(0, max);
+
 /**
  * Reads the homepage and up to 3 pages it links to on the same site (contact, about, services),
  * then keeps what a site states about itself: visible text, phones and emails from tel:/mailto:
@@ -182,7 +214,8 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
       if (!hours.length) hours.push(...hoursOf(n));
     }
   }
-  const text = pages.map(p => visibleText(p.html)).join('\n').slice(0, MAX_TEXT_CHARS);
+  const read = pages.map(p => ({ url: p.url, title: titleOf(p.html), text: visibleText(p.html).slice(0, MAX_PAGE_TEXT) }));
+  const text = read.map(p => p.text).join('\n');
   const paths = new Set<string>();
   for (const { url, html } of pages) {
     for (const m of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["']/gi)) {
@@ -196,11 +229,10 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
     if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(m[0])) emails.add(m[0].toLowerCase());
   }
 
-  const titleOf = (html: string) => decodeHtml(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '');
   const description = homeHtml.match(/<meta\b[^>]*(?:name|property)\s*=\s*["'](?:og:)?description["'][^>]*>/i)?.[0].match(/content\s*=\s*(["'])(.*?)\1/is)?.[2] ?? '';
   return {
     domain,
-    pages: pages.map(p => ({ url: p.url, title: titleOf(p.html) })),
+    pages: read,
     title: titleOf(homeHtml),
     description: decodeHtml(description),
     text,

@@ -35,6 +35,9 @@ const link = (url: string, text = url) => (/^https?:\/\//i.test(url)
   ? `<a href="${esc(url)}" target="_blank" rel="noopener nofollow" class="text-indigo-600 dark:text-indigo-400 underline break-all">${esc(text)}</a>`
   : esc(text));
 
+// A page of the business's own site by its path: "/servicii/burnout/".
+const pageLink = (url: string) => link(url, (() => { try { return new URL(url).pathname; } catch { return url; } })());
+
 // The report template gives every table a search box and unbroken lines; these tables opt out
 // (data-search-installed is the template's own "already done" flag) and wrap their cells.
 // Answers are markdown from the engines: escaped first, then only http(s) links and bold come back.
@@ -111,8 +114,10 @@ export function generateRepairHtml(repair: RepairData): string {
   };
   // At most 3 pieces of evidence per action, taken in turn from each of its findings, so an action tied to
   // every lost question does not repeat every rival under it.
-  const whyHtml = (ids: string[]) => {
-    const findings = ids.map(id => repair.findings.find(x => x.id === id)).filter((f): f is RepairData['findings'][number] => Boolean(f));
+  // Each action starts from another of its findings, so two actions on the same questions do not show the same blocks.
+  const whyHtml = (ids: string[], index: number) => {
+    const tied = ids.map(id => repair.findings.find(x => x.id === id)).filter((f): f is RepairData['findings'][number] => Boolean(f));
+    const findings = [...tied.slice(index % (tied.length || 1)), ...tied.slice(0, index % (tied.length || 1))];
     const picked = new Map<RepairData['findings'][number], RepairData['findings'][number]['evidence']>();
     for (let i = 0, n = 0; n < 3 && findings.some(f => f.evidence[i]); i++) {
       for (const f of findings) if (n < 3 && f.evidence[i]) { picked.set(f, [...(picked.get(f) ?? []), f.evidence[i]]); n++; }
@@ -133,7 +138,7 @@ export function generateRepairHtml(repair: RepairData): string {
                 </div>
                 <ol class="mt-2 list-decimal pl-5 text-sm text-gray-800 dark:text-gray-200 space-y-1">${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
                 <div class="mt-3 text-xs uppercase tracking-wide text-gray-500">Why: what the answers showed</div>
-                ${whyHtml(a.findingIds)}
+                ${whyHtml(a.findingIds, repair.actions.indexOf(a))}
             </article>`).join('')}`;
   }).join('');
   const actions = section('repair-actions', 'fa-list-check', 'What to do', repair.actions.length
@@ -142,14 +147,14 @@ export function generateRepairHtml(repair: RepairData): string {
 
   // ---- what the answers say about the business, against the site ----
   const verdict = (c: RepairData['claims'][number]) => c.verdict === 'confirmed'
-    ? pill('On your site', STATUS_CLASS.recommended)
+    ? `${pill('On your site', STATUS_CLASS.recommended)}${c.page ? ` <span class="text-xs whitespace-normal">${pageLink(c.page)}</span>` : ''}`
     : c.verdict === 'wrong'
       ? `${pill('Wrong', 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200')} <span class="text-xs text-gray-600 dark:text-gray-400">your site says ${esc(c.site ?? '')}</span>`
       : pill('Not on your site', STATUS_CLASS.mentioned);
   const order = { wrong: 0, unconfirmed: 1, confirmed: 2 } as const;
   const claims = [...repair.claims].sort((a, b) => order[a.verdict] - order[b.verdict]);
   const accuracy = section('repair-accuracy', 'fa-magnifying-glass', 'What the assistants say about you', claims.length ? `
-            ${muted(`Facts the answers gave about you (services, city, address, contact, hours), checked against your site: ${repair.pagesRead.map(u => link(u)).join(', ')}. Wrong ones and ones your site does not show come first.`)}
+            ${muted(`Facts the answers gave about you (services, city, address, contact, hours), checked against ${repair.pagesRead.length} page${repair.pagesRead.length === 1 ? '' : 's'} of ${esc(repair.domain)}: ${repair.pagesRead.map(pageLink).join(', ')}. Wrong ones and ones your site does not show come first.`)}
             <div class="mt-4 overflow-x-auto">
                 <table class="w-full text-sm [&_th]:whitespace-normal [&_td]:whitespace-normal" data-search-installed="true">
                     <thead><tr class="text-left text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400"><th class="pb-2 pr-3">About</th><th class="pb-2 pr-3">What the answers say</th><th class="pb-2 pr-3">Where</th><th class="pb-2">Against your site</th></tr></thead>
