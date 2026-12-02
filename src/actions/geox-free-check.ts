@@ -19,6 +19,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs } from '../utils/project-utils.js';
 import { technicalSummary } from '../utils/geo-signals.js';
+import { normalizeDomain } from '../utils/geox-site.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PRESET = 'geox_free';
@@ -31,14 +32,6 @@ const ENGINE_NAMES: Record<string, string> = {
 function fail(reason: string): never {
   console.error(reason);
   return process.exit(1) as never;
-}
-
-// "https://www.Acme.com/about" -> "acme.com". IPs and localhost are refused, so a check only reads public sites.
-// ponytail: a public name that resolves to a private address still passes; resolve and check the IP if the container can reach internal hosts.
-function normalizeDomain(input: string): string {
-  const host = input.toLowerCase().trim().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#:]/)[0];
-  if (!/^([a-z0-9-]+\.)+([a-z]{2,}|xn--[a-z0-9-]+)$/.test(host) || host.endsWith('.localhost')) fail(`Not a website domain: ${input}`);
-  return host;
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };

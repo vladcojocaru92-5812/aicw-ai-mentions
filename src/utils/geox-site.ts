@@ -1,0 +1,199 @@
+/**
+ * Shared by the GEOX commands (geox-free-check, geox-repair-report): the domain guard, the site
+ * reader the repair report compares AI answers with, and one JSON call to OpenRouter.
+ */
+
+// "https://www.Acme.com/about" -> "acme.com". IPs and localhost are refused, so a check only reads public sites.
+// ponytail: a public name that resolves to a private address still passes; resolve and check the IP if the container can reach internal hosts.
+export function normalizeDomain(input: string): string {
+  const host = input.toLowerCase().trim().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#:]/)[0];
+  if (!/^([a-z0-9-]+\.)+([a-z]{2,}|xn--[a-z0-9-]+)$/.test(host) || host.endsWith('.localhost')) throw new Error(`Not a website domain: ${input}`);
+  return host;
+}
+
+/** Lowercase without diacritics: "Ștefania" and "stefania" compare equal. */
+export const fold = (s: string): string => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+const ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+export const decodeHtml = (s: string): string => s
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&([a-z]+);/gi, (m, e) => ENTITIES[e.toLowerCase()] ?? m)
+  .replace(/\s+/g, ' ')
+  .trim();
+
+export interface SiteFacts {
+  domain: string;
+  pages: Array<{ url: string; title: string }>;
+  title: string;
+  description: string;
+  /** Visible text of the pages read, capped. */
+  text: string;
+  phones: string[];
+  emails: string[];
+  sameAs: string[];
+  address: string | null;
+  hours: string[];
+  jsonLdTypes: string[];
+}
+
+const UA = 'Mozilla/5.0 (compatible; GEOX visibility check)';
+const MAX_PAGE_CHARS = 500_000;
+const MAX_TEXT_CHARS = 20_000;
+// The pages that hold what an AI answer says about a business: contact, about, services and prices.
+const PAGE_KINDS = [
+  /contact|kontakt|contatt|contacto/,
+  /about|despre|uber-uns|ueber-uns|chi-siamo|quienes|a-propos|qui-sommes|over-ons/,
+  /servic|leistungen|servizi|tarif|preturi|prices|pricing/,
+];
+const SOCIAL = /^https?:\/\/(www\.)?(facebook|instagram|linkedin|youtube|tiktok|x|twitter)\.com\//i;
+
+const sameSite = (url: URL, domain: string) => url.hostname.toLowerCase().replace(/^www\./, '') === domain;
+
+async function getPage(url: string, domain: string): Promise<string | null> {
+  try {
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10_000), headers: { 'User-Agent': UA } });
+    // A redirect off the site is not the site.
+    if (!res.ok || !sameSite(new URL(res.url), domain) || !/html/i.test(res.headers.get('content-type') ?? 'text/html')) return null;
+    return (await res.text()).slice(0, MAX_PAGE_CHARS);
+  } catch {
+    return null;
+  }
+}
+
+function jsonLdNodes(html: string): any[] {
+  const nodes: any[] = [];
+  const walk = (n: any, depth = 0) => {
+    if (!n || typeof n !== 'object' || depth > 6) return;
+    if (Array.isArray(n)) return n.forEach(x => walk(x, depth + 1));
+    nodes.push(n);
+    Object.values(n).forEach(v => walk(v, depth + 1));
+  };
+  for (const m of html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { walk(JSON.parse(m[1])); } catch { /* a broken block adds nothing */ }
+  }
+  return nodes;
+}
+
+const visibleText = (html: string) => decodeHtml(html
+  .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]+>/g, ' '));
+
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v : [v]).filter((x): x is string => typeof x === 'string' && x.trim() !== '').map(x => x.trim());
+
+function addressOf(a: any): string | null {
+  if (typeof a === 'string') return a.trim() || null;
+  if (!a || typeof a !== 'object') return null;
+  const parts = [a.streetAddress, a.addressLocality, a.postalCode, a.addressRegion, a.addressCountry?.name ?? a.addressCountry]
+    .filter((x: unknown) => typeof x === 'string' && x.trim());
+  return parts.length ? parts.join(', ') : null;
+}
+
+function hoursOf(n: any): string[] {
+  const out = strings(n.openingHours);
+  for (const s of Array.isArray(n.openingHoursSpecification) ? n.openingHoursSpecification : n.openingHoursSpecification ? [n.openingHoursSpecification] : []) {
+    const days = strings(s?.dayOfWeek).map(d => d.replace(/^https?:\/\/schema\.org\//, '')).join(', ');
+    if (s?.opens && s?.closes) out.push(`${days || 'Days not given'}: ${s.opens}-${s.closes}`);
+  }
+  return out;
+}
+
+/**
+ * Reads the homepage and up to 3 pages it links to on the same site (contact, about, services),
+ * then keeps what a site states about itself: visible text, phones and emails from tel:/mailto:
+ * links and JSON-LD, social profiles, address and hours from JSON-LD. Throws when the homepage
+ * cannot be read.
+ */
+export async function readSiteFacts(domain: string): Promise<SiteFacts> {
+  const home = `https://${domain}/`;
+  const homeHtml = await getPage(home, domain);
+  if (homeHtml === null) throw new Error(`Could not read https://${domain}/`);
+
+  const links = [...homeHtml.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["']/gi)].flatMap(m => {
+    try {
+      const u = new URL(decodeHtml(m[1]), home);
+      return /^https?:$/.test(u.protocol) ? [u] : [];
+    } catch {
+      return [];
+    }
+  });
+  const picked = PAGE_KINDS.flatMap(kind => {
+    const hit = links.find(u => sameSite(u, domain) && u.pathname !== '/' && kind.test(fold(decodeURIComponent(u.pathname))));
+    return hit ? [hit.origin + hit.pathname] : [];
+  });
+  const extra = [...new Set(picked)].slice(0, 3);
+  const pages: Array<{ url: string; html: string }> = [{ url: home, html: homeHtml }];
+  for (const url of extra) {
+    const html = await getPage(url, domain);
+    if (html !== null) pages.push({ url, html });
+  }
+
+  const phones = new Set<string>();
+  const emails = new Set<string>();
+  const sameAs = new Set<string>();
+  const hours: string[] = [];
+  const types = new Set<string>();
+  let address: string | null = null;
+  for (const { html } of pages) {
+    for (const m of html.matchAll(/href\s*=\s*["']tel:([^"']+)["']/gi)) phones.add(decodeURIComponent(m[1]).replace(/\s+/g, ' ').trim());
+    for (const m of html.matchAll(/href\s*=\s*["']mailto:([^"'?]+)/gi)) emails.add(decodeURIComponent(m[1]).trim().toLowerCase());
+    for (const m of html.matchAll(/href\s*=\s*["'](https?:\/\/[^"']+)["']/gi)) if (SOCIAL.test(m[1])) sameAs.add(m[1]);
+    for (const n of jsonLdNodes(html)) {
+      for (const t of strings(n['@type'])) types.add(t);
+      for (const t of strings(n.telephone)) phones.add(t);
+      for (const e of strings(n.email)) emails.add(e.replace(/^mailto:/i, '').toLowerCase());
+      for (const s of strings(n.sameAs)) if (/^https?:\/\//.test(s)) sameAs.add(s);
+      address ??= addressOf(n.address);
+      if (!hours.length) hours.push(...hoursOf(n));
+    }
+  }
+  const text = pages.map(p => visibleText(p.html)).join('\n').slice(0, MAX_TEXT_CHARS);
+  for (const m of text.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi)) {
+    if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(m[0])) emails.add(m[0].toLowerCase());
+  }
+
+  const titleOf = (html: string) => decodeHtml(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '');
+  const description = homeHtml.match(/<meta\b[^>]*(?:name|property)\s*=\s*["'](?:og:)?description["'][^>]*>/i)?.[0].match(/content\s*=\s*(["'])(.*?)\1/is)?.[2] ?? '';
+  return {
+    domain,
+    pages: pages.map(p => ({ url: p.url, title: titleOf(p.html) })),
+    title: titleOf(homeHtml),
+    description: decodeHtml(description),
+    text,
+    phones: [...phones],
+    emails: [...emails],
+    sameAs: [...sameAs],
+    address,
+    hours,
+    jsonLdTypes: [...types],
+  };
+}
+
+/**
+ * One chat completion that must answer with a JSON object. Returns the parsed object and the cost
+ * OpenRouter reports. Throws on HTTP errors and on answers that are not JSON.
+ */
+export async function askJson(apiKey: string, model: string, prompt: string, maxTokens: number): Promise<{ data: any; cost: number }> {
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: 'user', content: prompt }],
+      max_tokens: maxTokens,
+      // JSON mode where the provider has it; other models get the instruction in the prompt.
+      ...(model.startsWith('openai/') ? { response_format: { type: 'json_object' } } : {}),
+      ...(model.startsWith('openai/gpt-5') ? { reasoning: { effort: 'low' } } : {}),
+    }),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!res.ok) throw new Error(`${model} answered ${res.status}`);
+  const body = await res.json();
+  const text: string = body?.choices?.[0]?.message?.content ?? '';
+  const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+  try {
+    return { data: JSON.parse(json), cost: Number(body?.usage?.cost) || 0 };
+  } catch {
+    throw new Error(`${model} did not answer with JSON`);
+  }
+}
