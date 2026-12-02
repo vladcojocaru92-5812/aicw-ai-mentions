@@ -7,7 +7,7 @@
  * free link, and the full report folder only after payment.
  */
 import { esc, generateScoreHtml, normalizeScore } from './report-score.js';
-import { deriveFindings, SolutionContext } from './report-solution.js';
+import { SolutionContext } from './report-solution.js';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -17,13 +17,7 @@ export function generateFreeReportHtml(ctx: SolutionContext, buyUrl: string | un
 
   const allBots = (Array.isArray(ctx.data?.bots) ? ctx.data.bots : ctx.bots) as Array<{ id: string; name: string }>;
   const engines = score.engines.length || ctx.bots.length;
-  const findings = deriveFindings(ctx);
-  const critical = findings.filter(f => f.severity === 'critical').length;
-
-  // ponytail: counts only, no titles. Titles name rivals and gaps, which is what the paid report sells.
-  const teaser = findings.length
-    ? `This scan turned up ${plural(findings.length, 'finding')}${critical ? `, ${critical} of them critical` : ''}. The full report explains each one and gives you the fixes.`
-    : 'The full report shows every answer, mention and citation behind this score.';
+  const teaser = 'The repair report shows every answer behind this score, the questions you lost and what to change first.';
 
   const cta = buyUrl
     ? `<a href="${esc(buyUrl)}" class="inline-block rounded-md bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700">Get the full report for $9</a>`

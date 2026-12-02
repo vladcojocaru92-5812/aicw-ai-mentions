@@ -15,7 +15,8 @@ import { getCurrentDateTimeAsStringISO } from '../config/user-paths.js';
 import { MAX_BRANDS_IN_REPORT, MAX_SOURCES_IN_REPORT } from '../config/constants.js';
 import { getModelById } from '../ai-preset-manager.js';
 import { generateScoreHtml } from './report-score.js';
-import { generateSolutionHtml, resolveReportTier, SolutionContext } from './report-solution.js';
+import { resolveReportTier, SolutionContext } from './report-solution.js';
+import { generateRepairHtml } from './report-repair.js';
 import { generateBattlecardsHtml } from './report-battlecards.js';
 import { generateFreeReportHtml } from './report-free.js';
 import { mergeRuns } from './merge-runs.js';
@@ -1022,8 +1023,14 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     const questionsCount = isAggregate ? questions.length : 1;
     const botsCount = bots.length;
 
+    // The $9 repair report (geox-repair-report) leaves `repair` in the aggregated data; it names the
+    // business by its display name, never by the project's folder name.
+    const repair = isAggregate && data.repair && Array.isArray(data.repair.answers) ? data.repair : null;
+
     // Report title
-    const reportTitle = isAggregate
+    const reportTitle = repair
+      ? `${repair.brand}: AI visibility repair report`
+      : isAggregate
       ? (questionsCount > 1 ? `${project} - Aggregate Report` : `${project} - AI Mentions Report`)
       : (questionText || `${project} - AI Mentions Report`);
 
@@ -1064,7 +1071,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     const questionLinksFooterHtml = generateQuestionLinksFooterHtml(questions, isAggregate, questionId);
     const questionsHeaderHtml = generateQuestionsHeaderHtml(questions, isAggregate);
     const reportHeaderHtml = generateReportHeaderHtml({
-      projectName: project,
+      projectName: repair ? repair.brand : project,
       reportTitle,
       reportDate: targetDate,
       isAggregate,
@@ -1165,7 +1172,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       topBrands
     });
 
-    // GEOX sections: score (upstream contract), solution (9 USD), battlecards (19 USD).
+    // GEOX sections: score (upstream contract), repair report (9 USD), battlecards (19 USD).
     // Each degrades to an empty string so a missing field never fails the report.
     const safeSection = (label: string, build: () => string): string => {
       try {
@@ -1185,8 +1192,10 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       data
     };
     const tier = resolveReportTier(data);
-    const scoreHtml = safeSection('visibility score', () => generateScoreHtml(data.score, bots));
-    const solutionHtml = safeSection('solution section', () => generateSolutionHtml(solutionContext));
+    // With a repair report, the page leads with it: no score (it would count the questions with the brand's
+    // name), no share-of-voice metrics or intro; the mentions, links and domains tables stay below as raw data.
+    const scoreHtml = repair ? '' : safeSection('visibility score', () => generateScoreHtml(data.score, bots));
+    const solutionHtml = repair ? safeSection('repair report', () => generateRepairHtml(repair)) : '';
     const battlecardsHtml = tier === 'beat'
       ? safeSection('battlecards', () => generateBattlecardsHtml(solutionContext))
       : '';
@@ -1208,7 +1217,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       '{{BOT_COUNT}}': botsCount.toString(),
       '{{CANONICAL_URL}}': canonicalUrl,
       '{{JSON_LD_DATA}}': jsonLd,
-      '{{STATIC_METRICS_HTML}}': metricsHtml,
+      '{{STATIC_METRICS_HTML}}': repair ? '' : metricsHtml,
       '{{STATIC_BRANDS_TABLE_HTML}}': brandsTableHtml,
       '{{STATIC_DOMAINS_TABLE_HTML}}': domainsTableHtml,
       '{{STATIC_LINKS_TABLE_HTML}}': linksTableHtml,
@@ -1217,7 +1226,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       '{{STATIC_QUESTIONS_HEADER_HTML}}': questionsHeaderHtml.indicator,
       '{{STATIC_QUESTIONS_MODAL_HTML}}': questionsHeaderHtml.modal,
       '{{STATIC_REPORT_HEADER_HTML}}': reportHeaderHtml,
-      '{{STATIC_INTRO_HTML}}': introHtml,
+      '{{STATIC_INTRO_HTML}}': repair ? '' : introHtml,
       '{{STATIC_FAQ_HTML}}': faqHtml,
       '{{STATIC_SCORE_HTML}}': scoreHtml,
       '{{STATIC_SOLUTION_HTML}}': solutionHtml,
