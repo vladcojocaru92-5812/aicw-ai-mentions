@@ -1,10 +1,12 @@
+import { lookup } from 'dns/promises';
+
 /**
  * Shared by the GEOX commands (geox-free-check, geox-repair-report): the domain guard, the site
  * reader the repair report compares AI answers with, and one JSON call to OpenRouter.
  */
 
-// "https://www.Acme.com/about" -> "acme.com". IPs and localhost are refused, so a check only reads public sites.
-// ponytail: a public name that resolves to a private address still passes; resolve and check the IP if the container can reach internal hosts.
+// "https://www.Acme.com/about" -> "acme.com". IPs and localhost are refused; readSiteFacts also refuses names
+// that resolve to a private address.
 export function normalizeDomain(input: string): string {
   const host = input.toLowerCase().trim().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#:]/)[0];
   if (!/^([a-z0-9-]+\.)+([a-z]{2,}|xn--[a-z0-9-]+)$/.test(host) || host.endsWith('.localhost')) throw new Error(`Not a website domain: ${input}`);
@@ -50,12 +52,36 @@ const SOCIAL = /^https?:\/\/(www\.)?(facebook|instagram|linkedin|youtube|tiktok|
 
 const sameSite = (url: URL, domain: string) => url.hostname.toLowerCase().replace(/^www\./, '') === domain;
 
+// Loopback, private, shared, link-local, unique-local and IPv4-mapped addresses: the site check reads public sites only.
+const PRIVATE_IP = /^(0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1?$|f[cd]|fe[89ab]|::ffff:)/i;
+// ponytail: checks the name, then fetch resolves it again; a DNS rebinding in between gets through. Pin the
+// checked address with an undici Agent lookup if the engine runs next to internal services.
+async function isPublicHost(host: string): Promise<boolean> {
+  try {
+    const addresses = await lookup(host, { all: true });
+    return addresses.length > 0 && addresses.every(a => !PRIVATE_IP.test(a.address));
+  } catch {
+    return false;
+  }
+}
+
 async function getPage(url: string, domain: string): Promise<string | null> {
   try {
-    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10_000), headers: { 'User-Agent': UA } });
-    // A redirect off the site is not the site.
-    if (!res.ok || !sameSite(new URL(res.url), domain) || !/html/i.test(res.headers.get('content-type') ?? 'text/html')) return null;
-    return (await res.text()).slice(0, MAX_PAGE_CHARS);
+    // Redirects are followed here, hop by hop, so none leaves the site or reaches a private address.
+    for (let hop = 0; hop < 4; hop++) {
+      if (!(await isPublicHost(new URL(url).hostname))) return null;
+      const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10_000), headers: { 'User-Agent': UA } });
+      const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+      if (location) {
+        const next = new URL(location, url);
+        if (!/^https?:$/.test(next.protocol) || !sameSite(next, domain)) return null;
+        url = next.href;
+        continue;
+      }
+      if (!res.ok || !/html/i.test(res.headers.get('content-type') ?? 'text/html')) return null;
+      return (await res.text()).slice(0, MAX_PAGE_CHARS);
+    }
+    return null;
   } catch {
     return null;
   }
