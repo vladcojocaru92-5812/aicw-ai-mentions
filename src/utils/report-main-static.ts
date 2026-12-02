@@ -1228,7 +1228,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       '{{STATIC_QUESTION_LINKS_FOOTER_HTML}}': questionLinksFooterHtml,
       '{{STATIC_QUESTIONS_HEADER_HTML}}': questionsHeaderHtml.indicator,
       '{{STATIC_QUESTIONS_MODAL_HTML}}': questionsHeaderHtml.modal,
-      '{{STATIC_REPORT_HEADER_HTML}}': reportHeaderHtml,
+      '{{STATIC_REPORT_HEADER_HTML}}': repair ? reportHeaderHtml.replace('AI mentions in answers to', 'AI answers to') : reportHeaderHtml,
       '{{STATIC_INTRO_HTML}}': repair ? '' : introHtml,
       '{{STATIC_FAQ_HTML}}': repair ? '' : faqHtml,
       '{{STATIC_SCORE_HTML}}': scoreHtml,

@@ -371,8 +371,11 @@ export function checkClaim(topic: ClaimTopic, said: string, site: SiteFacts, dom
     }
     case 'city':
     case 'address':
-      // A town or street the site never names, when the site does give an address, is wrong.
+      // Every word and number on the site: confirmed. Most of them ("Str. Observatorului nr. 12, Cluj-Napoca
+      // 400000", a postal code the site does not show): not on the site, but not called wrong either. A town or
+      // street the site never names, when the site does give an address, is wrong.
       if (allIn(said, siteText)) return { verdict: 'confirmed' };
+      if (mostlyIn(said, siteText)) return { verdict: 'unconfirmed' };
       return site.address ? { verdict: 'wrong', site: site.address } : { verdict: 'unconfirmed' };
     default:
       return { verdict: allIn(said, siteText) ? 'confirmed' : 'unconfirmed' };
