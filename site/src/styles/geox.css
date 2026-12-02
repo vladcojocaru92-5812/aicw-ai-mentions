@@ -48,7 +48,6 @@
   --green-tint: #f1f7f2;
   --on-green-2: #e8f8ee;
   --px-on: #86efac;
-  --px-off: rgba(255, 255, 255, 0.14);
   --error: #b42318;
   --frame-w: min(1248px, 100% - 32px);
   --lift: 0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18);
@@ -126,7 +125,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn.ghost:hover { background: var(--green-tint); box-shadow: inset 0 0 0 1px var(--field); }
 
-/* Hero: the question and the form on the left, the score panel on the right. */
+/* Hero: the question and the form on the left, the example score on the right. */
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 80px 96px; }
 .hero > * { min-width: 0; }
 .hero .lead { margin-top: 20px; }
@@ -148,7 +147,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* A diagonal scan passes over 100 hex pixels, leaving the score lit. */
-.placard-wrap { width: 100%; }
+.score-wrap { width: 100%; }
 .score { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: center; }
 .honey { --idle-pixel: #d3dfd7; width: 100%; height: auto; }
 .honey use { --pixel: var(--idle-pixel); fill: var(--pixel); }
@@ -171,7 +170,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .engines dt { color: var(--ink-2); }
 .engines dd { font-weight: 500; font-variant-numeric: tabular-nums; }
 .score .stamp { font-size: 13px; color: var(--ink-2); }
-.placard-note { margin-top: 20px; max-width: 46ch; }
+.score-note { margin-top: 20px; max-width: 46ch; }
 
 /* Sections */
 .section { padding-block: 112px; }
@@ -319,7 +318,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 @media (max-width: 960px) {
   .wrap { width: calc(100% - 48px); }
   .hero { grid-template-columns: 1fr; gap: 48px; padding-block: 56px 80px; }
-  .placard-wrap { max-width: 460px; }
+  .score-wrap { max-width: 460px; }
   .split, .faq { grid-template-columns: 1fr; gap: 48px; }
   .section { padding-block: 80px; }
   .ticket { grid-template-columns: 1fr; }
@@ -335,15 +334,13 @@ a { color: inherit; text-underline-offset: 0.22em; }
 @media (max-width: 560px) {
   :root { --frame-w: calc(100% - 12px); }
   .wrap { width: calc(100% - 32px); }
-  .mast { min-height: 60px; }
-  .mast { gap: 12px; }
+  .mast { min-height: 60px; gap: 12px; }
   .mast nav { gap: 14px; font-size: 14px; }
-  .mast nav .pill { white-space: nowrap; }
   .wordmark { font-size: 18px; gap: 8px; }
-  .mast nav .pill { padding: 0 12px; font-size: 14px; }
+  .mast nav .pill { padding: 0 12px; font-size: 14px; white-space: nowrap; }
   /* Stack the introduction and form above the example on phones. */
   .hero { padding-block: 28px 64px; gap: 0; }
-  .hero-copy, .placard-wrap { display: contents; }
+  .hero-copy, .score-wrap { display: contents; }
   .display { order: 1; font-size: 34px; letter-spacing: -0.035em; }
   .score { order: 4; margin-top: 24px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
   .score-info { gap: 10px; }
@@ -353,7 +350,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .hero .slip { order: 3; margin-top: 16px; padding: 18px; gap: 12px; grid-template-columns: 1fr; }
   .slip-send { justify-items: stretch; }
   .hero .lead { order: 2; margin-top: 14px; }
-  .placard-note { order: 5; margin-top: 12px; }
+  .score-note { order: 5; margin-top: 12px; }
   .headline { font-size: 30px; }
   .lead { font-size: 16px; }
   .printout, .answer { --pad: 16px; padding-top: 16px; }

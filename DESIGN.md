@@ -1,375 +1,373 @@
 ---
 name: GEOX
-description: "Free AI visibility check for small businesses, staged as a shop window after closing: night glass, white vinyl lettering, paper sheets taped on."
+description: "Free AI visibility check for small businesses: a white page in a hairline frame, one committed green, and the score drawn as 100 hex pixels that a diagonal scan lights."
 colors:
-  navy: "#0d2b6b"
-  navy-hover: "#163c8f"
-  gold: "#f2c230"
-  gold-hover: "#f6d25e"
-  tape: "rgba(242, 194, 48, 0.62)"
-  frame: "#08151f"
-  glass: "#0f2a3f"
-  glass-hi: "#16394f"
-  glass-lo: "#0b2030"
-  lamp: "rgba(255, 196, 120, 0.09)"
-  vinyl: "#f4f7f9"
-  vinyl-2: "#b8cad8"
-  vinyl-rule: "rgba(184, 202, 216, 0.28)"
-  paper: "#ffffff"
-  paper-tint: "#eef2f8"
-  ink-2: "#44536b"
-  paper-rule: "#d5dde6"
-  rule-strong: "#9fb0c0"
-  field-rule: "#6b7d92"
+  bg: "#ffffff"
+  ink: "#0b0f0c"
+  ink-2: "#5b625d"
+  line: "#e4e7e4"
+  line-strong: "#c9cfc9"
+  field: "#8c948e"
+  green: "#0b8043"
+  green-hover: "#096e3a"
+  green-text: "#0b6b3a"
+  green-tint: "#f1f7f2"
+  on-green-2: "#e8f8ee"
+  px-on: "#86efac"
+  idle-pixel: "#d3dfd7"
   error: "#b42318"
 typography:
-  wordmark:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "26px"
-    fontWeight: 800
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 125"
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(36px, 4.9vw, 72px)"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.03em"
-    fontVariation: "'wdth' 108"
+    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(40px, 4vw, 58px)"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(34px, 3.8vw, 54px)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.028em"
-    fontVariation: "'wdth' 108"
+    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(32px, 3.4vw, 46px)"
+    fontWeight: 500
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
   numeral:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(120px, 13vw, 188px)"
-    fontWeight: 800
-    lineHeight: 0.86
-    letterSpacing: "-0.02em"
+    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
+    fontSize: "72px"
+    fontWeight: 500
+    lineHeight: 0.9
+    letterSpacing: "-0.05em"
     fontFeature: "'tnum' 1"
-    fontVariation: "'wdth' 62"
+  verdict:
+    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(26px, 2.4vw, 36px)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
     fontSize: "20px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.2
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 104"
+    letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.45vw, 20px)"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(17px, 1.35vw, 19px)"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.55
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.5
-  body-sm:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.5
-  action:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 600
-  label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 800
-    letterSpacing: "0.05em"
-    fontVariation: "'wdth' 125"
-  field-label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 600
+    lineHeight: 1.55
+  prose:
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.65
   fine:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.5
-  decal:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    lineHeight: 1.55
+  label:
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 600
-    letterSpacing: "0.1em"
-    fontVariation: "'wdth' 125"
+    letterSpacing: "0.08em"
+  code:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
-  sheet: "2px"
-  field: "4px"
-  window: "6px"
-  pill: "999px"
+  month: "3px"
+  field: "8px"
+  button: "10px"
+  card: "12px"
 spacing:
-  window-inset: "14px"
-  gutter: "48px"
-  column-gap: "72px"
-  stack-gap: "48px"
+  sm: "12px"
+  md: "16px"
+  card: "24px"
+  cell: "28px"
+  hero-gap: "48px"
+  block: "56px"
+  column: "72px"
   section: "112px"
-  section-compact: "80px"
-  sheet-offset: "56px"
-  sheet-inset: "24px"
-  field-gap: "16px"
 components:
   button-primary:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.paper}"
-    typography: "{typography.action}"
-    rounded: "{rounded.pill}"
-    padding: "0 26px"
-    height: "54px"
+    backgroundColor: "{colors.green}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.button}"
+    padding: "0 22px"
+    height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.navy-hover}"
+    backgroundColor: "{colors.green-hover}"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.navy}"
-    typography: "{typography.action}"
-    rounded: "{rounded.pill}"
-    padding: "0 26px"
-    height: "54px"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.button}"
+    padding: "0 22px"
+    height: "52px"
   button-ghost-hover:
-    backgroundColor: "{colors.paper-tint}"
-  button-on-glass:
-    backgroundColor: "{colors.vinyl}"
-    textColor: "{colors.frame}"
-    typography: "{typography.action}"
-    rounded: "{rounded.pill}"
-    padding: "0 26px"
-    height: "54px"
-  button-on-glass-hover:
-    backgroundColor: "{colors.paper}"
-  nav-pill:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.frame}"
-    typography: "{typography.action}"
-    rounded: "{rounded.pill}"
-    padding: "0 20px"
-    height: "44px"
-  nav-pill-hover:
-    backgroundColor: "{colors.gold-hover}"
-  input-field:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.navy}"
-    typography: "{typography.body}"
+    backgroundColor: "{colors.green-tint}"
+  button-masthead:
+    backgroundColor: "{colors.green}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.button}"
+    padding: "0 16px"
+    height: "40px"
+  input-text:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.field}"
     padding: "0 14px"
-    height: "52px"
-  paper-sheet:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.sheet}"
-    padding: "24px"
-  placard-band:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.paper}"
+    height: "48px"
+  card-paper:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+  card-label:
+    textColor: "{colors.green-text}"
     typography: "{typography.label}"
-    padding: "14px 22px"
-  verdict-row:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.paper}"
-    padding: "14px 26px"
-  tape-strip:
-    backgroundColor: "{colors.tape}"
-    height: "26px"
+  pixel-lit:
+    backgroundColor: "{colors.green-text}"
+  pixel-idle:
+    backgroundColor: "{colors.idle-pixel}"
+  score-verdict:
+    textColor: "{colors.ink}"
+    typography: "{typography.verdict}"
+  price-stub:
+    backgroundColor: "{colors.green}"
+    textColor: "{colors.bg}"
+    padding: "28px"
+    width: "220px"
+  answer-missing:
+    backgroundColor: "{colors.green-tint}"
+    textColor: "{colors.ink}"
+    padding: "14px 24px"
+  model-mark:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.button}"
+    size: "52px"
+  month-paid:
+    backgroundColor: "{colors.ink}"
+    rounded: "{rounded.month}"
+  month-unpaid:
+    backgroundColor: "{colors.line}"
+    rounded: "{rounded.month}"
 ---
 
 # Design System: GEOX
 
 ## Overview
 
-**Creative North Star: "The Shop Window After Closing"**
+**Creative North Star: "A Score You Can Count"**
 
-The page is one pane of night window glass, seen from inside the shop after the lights are off. Deep blue-green glass fills every region inside a thin dark shopfront frame, lit from the top right by one lamp left on in the back. Headlines are white vinyl lettering applied straight to the glass. Everything a visitor reads closely or acts on is paper posted on that glass with a strip of gold tape: a grade placard, a request slip, a printed answer slip, a repair work order with a tear-off price stub, a price list with leader dots, a receipt.
+GEOX draws a business's AI visibility as 100 hex pixels in a ten-by-ten grid, one per point. The earned ones are lit in Text Green and the rest stay a pale idle green-gray; on the landing the example's 41 lit pixels also draw its digits, 41. When the figure scrolls into view, a diagonal scan sweeps it once from the top-left corner and leaves the score lit. The figure sits straight on the white page, with no card or colored panel around it. Everything else exists to keep that mechanism legible: a white page, a content column held between two full-height hairlines, rules that meet the frame in small plus marks, cards with one hairline and 12px corners, and behind it all a floor of tiny pale hex tiles laid outward from the first screen's bottom-right corner and rising from the footer, thinning as they go. The score and the floor share one shape at two scales: the floor is texture, the pixels are the count.
 
-Density is split by material. The glass carries one headline, one or two leads and a lot of dark space per section; the paper carries the detail at reading size, in navy ink. One typeface does all the work: Archivo, a variable grotesque, stretched wide for printed bands and labels and squeezed condensed for scores and prices, so the hierarchy comes from the width axis more than from a second family.
+The green is committed, not sprinkled. Its solid blocks are the primary buttons and the $9 stub on the repair ticket; beyond those it rings the featured price, and its darker Text Green lights the earned pixels and carries the second tone of each two-tone headline. The rest is near-black ink on white, sage-gray secondary text and hairlines. Density is calm: sections breathe at 112px, cards are few, surfaces are flat with one soft lift.
 
-The confirmed rejection is the split SaaS hero with a dashboard screenshot and a row of feature cards. Nothing here is a generic card. Each sheet is a specific printed object with one job, and the score is posted the way an inspection grade card is posted in a shop window, readable from the street.
+Confirmed rejections: the direct competitor's grammar (a colored hero block with a drifting chevron field, hatched bands between sections, dashboard screenshots); the generic SaaS grid of icon cards with gradients; a score shown on a green panel (tried and rejected by the owner); dark mode; and the retired "shop window after hours" world (navy glass, gold tape, paper sheets, Archivo), which this system replaces entirely. Where the build departs from the landing's original direction contract (square pixels on a green panel, a green closing block), this record follows the build.
 
 **Key Characteristics:**
-- One glass surface owns every region; light appears only as paper posted on it.
-- Two inks: white vinyl on glass, navy on paper.
-- Archivo variable across widths 62–125: condensed numerals, wide printed labels.
-- Square-cut paper (2px corners) lifted by one soft shadow and held by gold tape.
-- Pill buttons in three dresses: navy on paper, gold in the masthead, vinyl on open glass.
-- Motion plays once on arrival: a glare crosses the glass and the placard presses on; both are off under reduced motion.
+- White page, 1200px column, two full-height 1px hairlines at the frame, plus marks where rules cross them.
+- The score as 100 hex pixels on the bare page: earned in Text Green, the rest idle, lit once by a diagonal scan when the figure comes into view.
+- One committed green: buttons and the $9 stub as blocks, the featured ring; its darker Text Green for earned pixels and the second headline tone.
+- Section separators drawn as a row of 6px squares, a few of them lit mint.
+- Funnel Display headlines in two tones; Funnel Sans for everything read.
+- A pale hex tile floor behind the first screen and the footer that clears around every text block.
+- Every example is made up, on reserved `.example` domains, and labeled as an example.
 
 ## Colors
 
-Night glass and white paper, with navy ink and gold tape as the only two hues that speak.
+Ink on white with one committed green family and a mint kept for light and sparks.
 
 ### Primary
-- **Placard Navy** (#0d2b6b): the ink of every sheet. Text on paper, the grade placard's band, the "not mentioned" verdict row, primary buttons, the ghost button's ring, the heavy 2px rule that closes a list, and the focus ring inside paper. It never appears on open glass.
-- **Lit Navy** (#163c8f): the primary button's hover, as if the ink caught the lamp.
+- **Committed Green** (#0b8043): the action and point color. Fills every primary button and the $9 stub on the repair ticket, and draws the 2px inset ring on the featured price column. White text on it reads at 5.0:1. Never a small scattered accent.
+- **Pressed Green** (#096e3a): hover state of primary buttons only.
+- **Text Green** (#0b6b3a): green that has to be read on white (6.6:1). The second tone of headlines, the lit pixels of the score (4.8:1 against an idle one), card labels (including "AI visibility" beside the score), links in prose, list markers, the FAQ plus icon, the answer-card position numbers, the focus ring and the text caret.
+- **Green Wash** (#f1f7f2): the lightest tint. The "missing brand" row of an answer card, the ghost-button hover, blockquotes and code blocks in articles.
 
 ### Secondary
-- **Tape Gold** (#f2c230): the masthead's "Free check" pill, the 3px focus ring on glass, and text selection. The one warm signal on the glass.
-- **Gold Tape** (rgba(242, 194, 48, 0.62)): the same gold, translucent, for the tape strips that hold each sheet. The glass shows through it.
-- **Pale Tape Gold** (#f6d25e): the nav pill's hover.
+- **Spark Mint** (#86efac): light, not data. The flash every score pixel passes through as the scan crosses it, the few lit squares in the section separators, the fourth square of the wordmark, text selection, and sparks in the hex tile floor. Never text on white (1.4:1) and never a resting state of a counted shape.
+- **On-Green Mist** (#e8f8ee): secondary text on a green block ("once" on the $9 stub), 4.6:1 on Committed Green.
 
 ### Neutral
-- **Shopfront Black** (#08151f): the frame around the glass, the page and browser theme color, and the dark text on gold and vinyl buttons.
-- **Night Window Glass** (#0f2a3f): the body of the glass and the middle stop of its 115° gradient.
-- **Glass Sheen** (#16394f): the upper-left stop of the glass gradient, where the street light falls.
-- **Glass Shadow** (#0b2030): the lower-right stop of the glass gradient.
-- **Back-Room Lamp** (rgba(255, 196, 120, 0.09)): a single warm radial glow at the top right of the glass (ellipse 60% × 40% at 88% 0%). The only warm light in the scene.
-- **White Vinyl** (#f4f7f9): headlines, nav links, the decal and every strong word on glass. Also the fill of the button that sits on open glass.
-- **Frosted Vinyl** (#b8cad8): leads, FAQ answers and fine print on glass.
-- **Vinyl Hairline** (rgba(184, 202, 216, 0.28)): the 1px rules between sections, under the masthead, above the decal and between FAQ items.
-- **Posted Paper** (#ffffff): every sheet.
-- **Thumbed Paper** (#eef2f8): the ghost button's hover fill on paper.
-- **Carbon Gray** (#44536b): secondary text on paper (descriptions, stamps, the "/100", stub captions).
-- **Ruled Line** (#d5dde6): 1px hairlines between rows on paper and the dashed rule under a printout's header.
-- **Perforation Gray** (#9fb0c0): the dashed perforation of the tear-off stub and the dotted price leaders.
-- **Field Stroke** (#6b7d92): the 1.5px border of input fields on paper (about 4.2:1 on white).
-- **Rejection Red** (#b42318): the only status color. Invalid-field border after the visitor has interacted.
+- **Page White** (#ffffff): the only page background. No section sits on a dark or tinted band, and the score sits on it directly.
+- **Idle Pixel** (#d3dfd7): an unearned pixel of the score, and every pixel while the figure waits for its scan (1.4:1 on white, so the whole grid reads). Set as `--idle-pixel` on the figure itself, not in `:root`.
+- **Green-Black Ink** (#0b0f0c): headlines, body text, the score's verdict, footer links, the current masthead link, and the paid months in the year figure.
+- **Sage Gray** (#5b625d): leads, descriptions, notes, inactive nav links, the "41/100" beside the verdict, engine names and the example stamp beside the score (6.3:1 on white).
+- **Hairline** (#e4e7e4): the frame, rules, card borders, row dividers, unlit separator squares and unpaid months.
+- **Outline Gray** (#c9cfc9): the ghost button's 1px inset outline and the scrollbar thumb.
+- **Field Stroke** (#8c948e): the 1px border of text inputs (3.1:1 on white) and the ghost button's hover outline.
+- **Invalid Red** (#b42318): functional only; the border of a form field that failed validation. Nothing else on the site is red.
 
 ### Named Rules
-**The Glass Owns Every Region Rule.** No section switches to a light background. Every region sits on the glass gradient; light surfaces exist only as paper sheets posted on it.
+**The Points-Earned Rule.** Green counts, it never grades. A lit pixel is a point earned and an idle pixel is a point not earned; the verdict ("Weak") stays ink and its "41/100" Sage Gray, and no score, verdict or missing-brand row ever takes a status color (no red for bad, no green for good). The one exception to this palette is the year figure: its squares count charges, not points, so a paid month is filled in Green-Black Ink, an unpaid month in Hairline, and neither is ever green.
 
-**The Two Inks Rule.** On glass, text is White Vinyl or Frosted Vinyl. On paper, text is Placard Navy or Carbon Gray. Navy never letters the glass, and vinyl never prints on paper.
+**The Committed Green Rule.** Green appears as buttons, the price stub, earned points and the second headline tone, never as confetti. If a new surface wants green, it must be something the visitor acts on or a count of points.
 
-**The Tape Gold Rule.** Gold is tape and one glass-side signal (the masthead pill, the focus ring, selection). It never fills a sheet, never colors text, and never appears inside paper; inside paper the focus ring turns navy.
+**The No Alarm Rule.** The brand that AI left out is marked with Green Wash and a dashed Text Green rule, never red. Red is reserved for an invalid form field.
 
 ## Typography
 
-**Display Font:** Archivo (with system-ui, sans-serif)
-**Body Font:** Archivo (with system-ui, sans-serif)
-**Label/Mono Font:** Archivo at 125% width; no second family. Paste-ready code is the one exception: ui-monospace at 13px on Thumbed Paper.
+**Display Font:** Funnel Display (with Funnel Sans, system-ui, sans-serif)
+**Body Font:** Funnel Sans (with system-ui, sans-serif)
+**Label/Mono Font:** ui-monospace stack, for pasteable code in articles only
 
-**Character:** One grotesque, self-hosted as a variable font (weight 400–800, width 62–125%), stretched and squeezed instead of paired. Wide 800 capitals read like a printed form header, condensed 800 numerals read like a grade card, and 100% width carries the reading text. In code, width is set with `font-stretch`.
+**Character:** A wide, slightly quirky grotesque for headlines and numbers, set tight, paired with its quieter sans sibling for reading. Both are self-hosted variable woff2 (weights 400 to 600, latin and latin-ext subsets), the latin files preloaded.
 
 ### Hierarchy
-- **Wordmark** (800, 26px, width 125%, -0.01em): "GEOX" in the masthead, lettered on the glass.
-- **Display** (800, clamp(36px, 4.9vw, 72px), line-height 0.98, width 108%, -0.03em): the one hero headline, White Vinyl, max 16ch, balanced wrap. On phones it drops to 34px at 100% width and -0.02em.
-- **Headline** (800, clamp(34px, 3.8vw, 54px), line-height 1.02, width 108%, -0.028em): section headlines on the glass, max 20ch, balanced wrap. 30px at 100% width on phones.
-- **Numeral** (800, clamp(120px, 13vw, 188px), line-height 0.86, width 62%, tabular): the score on the placard. The same condensed 800 face sets every number that scores, ranks or prices: the stub's $9 (84px, 56px when stacked), list prices (48px, 40px on phones), answer ranks (26px). A trailing "/100" drops to 0.22em at 100% width in Carbon Gray.
-- **Title** (700, 20px, line-height 1.2, width 104%, -0.01em): line-item heads on the work order. Price-list item names use the same voice at 22px.
-- **Lead** (400, clamp(17px, 1.45vw, 20px), line-height 1.5): the paragraph under each glass headline, Frosted Vinyl, max 56ch. Strong words inside it go White Vinyl at 600. 16px on phones.
-- **Body** (400, 17px, line-height 1.5): FAQ answers (max 62ch), answer-list rows, input text, nav links.
-- **Body Small** (400, 16px, line-height 1.5): descriptions printed on sheets, in Carbon Gray, max 60–62ch.
-- **Action** (600, 17px): every button and the nav pill.
-- **Label** (800, 15px, width 125%, 0.05em, uppercase): the printed heading of a sheet ("Repair report", "Price list") and the placard band (0.04em there, 12px on phones). The verdict word on the placard uses the same voice at 22px and 0.06em; the request slip's title uses 700 at 112% width and 0.06em; the stub caption uses 13px.
-- **Field Label** (600, 14px): labels above inputs on the request slip.
-- **Fine** (400, 14px, line-height 1.5): reassurance and caption lines on glass, Frosted Vinyl. Printed stamps on paper go to 13px in Carbon Gray.
-- **Decal** (600, 12px, width 125%, 0.1em, uppercase): the door-hours line in the footer, White Vinyl.
+- **Display** (500, clamp(40px, 4vw, 58px), 1.04, -0.04em, balanced): the landing h1 only. From 961px up it breaks before "in AI recommendations?", whose last two words take the second tone. 34px and -0.035em on phones.
+- **Headline** (500, clamp(32px, 3.4vw, 46px), 1.06, -0.035em, max 22ch, balanced): section h2s, article and index h1s. 30px on phones.
+- **Numeral** (500, 72px, 0.9, -0.05em, tabular): the $9 on the repair ticket's stub (56px when the stub becomes a band at 960px). Price-list amounts use the same face at 52px (44px on phones), line-height 1, -0.04em.
+- **Verdict** (500, clamp(26px, 2.4vw, 36px), 1.1, -0.035em): the score's one-word verdict ("Weak") in ink, with "41/100" on the same line in 14px Funnel Sans, Sage Gray, tabular. The score has no large numeral.
+- **Title** (500, 20px, 1.2, -0.02em): h3s inside cards and articles. Larger relatives: article h2 at 28px (24px on phones), list heading 26px, post-list title 22px, thanks h1 34px.
+- **Lead** (400, clamp(17px, 1.35vw, 19px), Sage Gray, max 54ch): the paragraph under a headline; strong words inside it go to ink at 500.
+- **Body** (400, 16px, 1.55): interface text, FAQ answers, card copy.
+- **Prose** (400, 18px, 1.65, max 68ch): article bodies; 17px on phones.
+- **Fine** (400, 14px, Sage Gray): notes under figures, captions, the form's promise, dates.
+- **Label** (600, 12px, 0.08em, uppercase, Text Green): the name of a card or figure.
+- **Wordmark** (Funnel Display 600, 20px, -0.03em; 18px on phones).
 
 ### Named Rules
-**The Width Is the Hierarchy Rule.** Archivo's width axis carries role: 62% for numbers that score, rank or price; 104–108% for headlines and titles; 100% for reading text; 125% for the wordmark, printed labels, bands and the decal. Every number that scores or prices is condensed 800 with tabular figures.
+**The Two-Tone Headline Rule.** A display or headline sets its second part in Text Green by wrapping existing words in a span; words are never added to create a second tone. Article titles split automatically at the first colon or sentence end ("vs." does not count). A headline with no natural second part ("Before you buy") stays one tone.
 
-**The Wide Caps Rule.** Uppercase appears only at 112–125% width with 0.04–0.1em tracking, and only on printed labels: a sheet's heading, the placard band, the verdict word, the stub caption, the footer decal. Headlines and reading text are never set in capitals.
+**The No-Kicker Rule.** Nothing stands above an h1 or h2. A section opens with its headline. The Label style names a card or figure that has no heading of its own ("AI visibility", "Repair report", "Price list", the form's "Repair report request · $9"), uses only text that already exists, and never sits above a section headline.
+
+**The Counted Numbers Rule.** Every score, price, count and table figure is set with tabular numerals.
+
+**The No Em Dash Rule.** Copy never uses an em dash. Split with a full stop, a comma, a colon, or the middle dot the system already uses ("Example · illustrative bakery and numbers", "Repair report request · $9").
 
 ## Layout
 
-The page is one window. Shopfront Black fills the viewport; the glass sits inset 14px from every edge (6px on phones) with 6px corners and at least the viewport's height, so the frame always shows. Content lives in a centered column of min(1200px, 100% − 96px): a 48px gutter per side on wide screens, 24px per side at 960px and below, 16px per side at 560px and below.
+**The frame.** A frame of min(1248px, 100% minus 32px) runs the full page height as two 1px Hairline lines (on phones under 560px it widens to the screen minus 12px). The content column sits inside it at min(1200px, 100% minus 96px), then 100% minus 48px at 960px and 100% minus 32px at 560px. Every horizontal rule that meets the frame ends in an 11px plus mark (#aeb5af strokes). The page is a flex column at least one screen tall, so the footer sits at the bottom of short pages.
 
-The masthead is an 84px row (64px on phones) with the wordmark left and navigation right, closed by a Vinyl Hairline. The hero is a two-column grid, copy to sheet at 1.7fr to 1fr with a 72px gap, padded 56px above and 120px below. Each following section is open glass between Vinyl Hairlines, padded 112px top and bottom (80px at 960px and below), holding a headline and lead on the glass and at most one sheet. Side-by-side sections split 1.05fr to 1fr; the FAQ splits 1fr to 1.6fr; both use the 72px gap. A sheet that follows a full-width headline drops 56px below the lead. The closing call to action is centered with 96px of padding.
+**Section rhythm.** Landing sections pad 112px top and bottom (80px at 960px and below). Each section opens with a pixel separator instead of a hairline: a row of 6px squares on a 10px pitch, drawn in Hairline, with three to five squares lit in Spark Mint at fixed offsets that alternate between odd and even sections. Within a section, a headline is followed by its lead at 20px, and figures sit 48 to 56px below.
 
-At 960px every two-column grid collapses to one column with a 48px gap, and the hero placard caps at 380px. At 560px the hero reorders so the placard sits between the headline and the lead as a compact strip, the slip stacks its fields, and the masthead keeps only the wordmark and the gold pill.
+**The hero.** Two columns at 1.3fr / 1fr, 48px apart, padded 80px over 96px: headline, lead and form card on the left; on the right, top-aligned with the headline, the score figure and its note. The score figure is itself two columns (pixels 1.7fr, facts 1fr, 24px apart, centered on each other). At 960px the hero stacks and the score figure caps at 460px.
 
-Spacing inside sheets runs 24–28px (32px on the receipt, 18–20px on phones); fields sit 16px apart; copy blocks stack at 14–22px.
+**Other grids.** Two-column sections split 1.05fr / 1fr with a 72px gap; the FAQ splits 1fr / 1.6fr. The repair ticket is three equal items plus a 220px stub; the price list is three equal columns; the model grid is six columns (four at 960px, three at 560px). All collapse to one column at 960px.
 
-**The One Sheet per Section Rule.** A section holds one headline and its lead on the glass and at most one paper sheet. The glass between sections stays empty except for the hairline that divides them.
+**Phones (560px and below).** The hero reorders so the action starts on the first screen: headline, lead, then the form (button full width), then the score as a strip (pixels 1.3fr beside the label, name, verdict and stamp; engine scores hidden), then the note. No horizontal scroll at 320px.
+
+**Reading pages** (articles, blog and comparison indexes, the sample report) are a single 760px column padded 72px over 112px: a header block closed by a hairline, then prose at 68ch. No cards around the text.
+
+**The closing call.** The landing ends with a centered primary button and a fine line, padded 128px over 112px, standing inside the hex tiles that rise from the footer. It is not a green block.
+
+**The masthead** is sticky, white, 68px tall (60px on phones), closed by a hairline with plus marks. **The footer** is a white strip above a hairline: links and facts centered in 13px Sage Gray, wrapping freely.
 
 ## Elevation & Depth
 
-Depth comes from one physical fact: paper hangs a little off the glass. The glass itself is flat, shaded only by its 115° gradient (Glass Sheen to Night Window Glass to Glass Shadow) and the lamp glow. Everything lettered on the glass (headlines, leads, the decal, FAQ rows) casts nothing. Every sheet casts the same soft drop shadow, deep and blurred, as if lit from the front by the street. A single glare band, white at 7% opacity, skewed −18°, sweeps across the first viewport once on load.
+Surfaces are flat. Depth comes from one hairline and, on a handful of objects, one soft lift. The score has no surface at all: the pixels and their facts sit on the page. Green blocks carry no shadow; their color is their weight. The hex tile floor is a canvas drawn behind everything (z-index -1); cards and the score sit on top of it, and the floor leaves a clear margin around every text block.
 
 ### Shadow Vocabulary
-- **Paper lift** (`box-shadow: 0 18px 40px rgba(2, 10, 18, 0.42)`): every paper sheet at rest.
-- **Ticket lift** (`filter: drop-shadow(0 18px 26px rgba(2, 10, 18, 0.42))`): the work order, whose punched notches are cut with a mask that would clip a box shadow. Same depth, applied to the silhouette.
-- **Press-on lift** (`box-shadow: 0 34px 60px rgba(2, 10, 18, 0.5)`): the placard's starting point as it is pressed onto the glass on load (from 8px higher and 3% larger, 0.8s), settling into the paper lift.
+- **Lift** (`box-shadow: 0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18)`): the landing answer card, the year figure, the repair ticket, the price list and the model grid.
+- **Slip** (`box-shadow: 0 1px 3px rgba(11, 15, 12, 0.06)`): the request form only, in place of the Lift.
+- **Ghost outline** (`box-shadow: inset 0 0 0 1px #c9cfc9`, hover `inset 0 0 0 1px #8c948e`): the secondary button's border, drawn inside so it does not change size.
+- **Featured ring** (`box-shadow: inset 0 0 0 2px #0b8043`): the $9 column of the price list.
+- **Focus ring** (`outline: 2px solid #0b6b3a; outline-offset: 3px`, 1px offset on inputs): every focusable element.
 
-**The Paper Lifts, Glass Stays Flat Rule.** Only paper casts a shadow, and every sheet casts the same one. Lettering on the glass never gets a shadow, glow or outline, and no shadow is a hard offset.
+### Named Rules
+**The One Lift Rule.** The Lift is the one shadow for cards and figures; only the request form takes the smaller Slip. A new card either takes the Lift or stays flat with its hairline; no other blur, no colored glow, no stacked elevation levels.
 
 ## Shapes
 
-Paper is square-cut: every sheet has 2px corners, enough to read as a trimmed edge and no more. Input fields soften to 4px; the glass pane itself to 6px. Buttons and the nav pill are full pills (999px), the only round shapes in the system, so an action is never mistaken for a sheet.
+Two counted shapes, each with one meaning. Points are hexagons: the score is 100 pointy-top hex pixels in a 10 × 10 grid on a square 16-unit pitch, with no row offset; each pixel is 14 × 15 units in its 16 × 16 cell, so a thin white seam separates neighbors. Everything else on a grid is a square: the section separators (6px, sharp), the months of the year figure (3px corners), and the wordmark's 2×2 mark (three Committed Green squares, one Spark Mint square bottom right). The hex tile floor repeats the score's shape far smaller (radius 3.4px, drawn at 86%), in offset rows and pale tones, so it reads as texture, never as a count.
 
-Two sheets tilt slightly as if posted by hand: the grade placard (1.4°) and the answer printout (−0.8°). Forms, the work order, the price list and the receipt hang square. The work order is the one silhouette with a cut: two 12px half-circle notches punched top and bottom where the tear-off stub meets the order, joined by a 2px dashed perforation in Perforation Gray.
+Containers round gently: cards at 12px, buttons and model marks at 10px (not pills), inputs and code blocks at 8px. Lines are 1px Hairline everywhere: the frame, rules, card borders, dividers between ticket items and price columns, FAQ rows, the rule above the engine scores. Two lines carry meaning: the answer card's missing-brand row opens with a 1px dashed Text Green rule, and table headers in articles sit on a 1px ink rule.
 
-Lines on paper follow print conventions: 1px Ruled Line between rows, a 1px dashed Ruled Line under a printout's header, a 2px solid navy rule that closes a list into a total or a note, a 3px dotted Perforation Gray leader between an item and its price.
-
-**The Square-Cut Paper Rule.** Sheets keep 2px corners and never round further; actions are always full pills. Nothing sits between those two shapes except inputs (4px) and the window itself (6px).
-
-**The Tape Rule.** One strip of Gold Tape holds each sheet; the grade placard, the heaviest card, takes two. Each strip is 26px tall and cut to its own length (66–110px) and angle (between −33° and +11°), and overhangs a corner or the top edge by 6–15px. On phones the strips shrink to 20px tall and 52–70px long and flatten to within ±7°, so none reaches the lettering around the sheet. Tape belongs on the sheet's edge and never crosses copy on the glass.
+### Named Rules
+**The Hex Pixel Rule.** A hexagon counts only inside the score, and the score is always exactly 100 pixels, ten by ten: the number of lit pixels is the score. On the landing the 41 lit pixels also draw the digits 41. The floor's tiles stay small and pale; the score's pixels stay solid Text Green or Idle Pixel.
 
 ## Components
 
 ### Buttons
-Rounded, solid and plain: a full pill that reads as a press-on label against square paper.
-- **Shape:** full pill (999px), 54px tall, 26px side padding, Action type (600, 17px).
-- **Primary:** Placard Navy fill with Posted Paper text. The one solid action on a sheet: "Check my visibility for free" on the slip, the $9 offer on the price list.
-- **Hover / Focus:** fill shifts to Lit Navy over 0.2s on the house ease. Focus is a 3px ring offset 3px: navy inside paper, Tape Gold on glass.
-- **Ghost:** transparent with a 2px inset navy ring and navy text; hovers to Thumbed Paper. Used for the secondary offers on the price list and "Back to home" on the receipt.
-- **On glass:** White Vinyl fill with Shopfront Black text, hovering to pure white. Used only where a button stands on open glass with no sheet behind it (the closing call to action).
+Solid, unfussy, sized for a thumb.
+- **Shape:** gently rounded (10px), 52px tall, 22px side padding, Funnel Sans 500 at 16px.
+- **Primary:** white text on Committed Green. Hover deepens to Pressed Green over 0.2s. While the form sends, the button is disabled at 60% opacity with a progress cursor, and wakes again if the visitor comes back.
+- **Ghost:** ink text on transparent with the 1px Outline Gray inset; hover fills Green Wash and darkens the outline to Field Stroke. Used for every non-featured offer and for "Back to home".
+- **Masthead:** the primary button at 40px tall with 16px padding and 15px text (14px and 12px padding on phones), never wrapping.
+- **Focus:** the 2px Text Green ring.
 
-### Navigation
-- **Masthead:** an 84px row on the glass, wordmark at left (Archivo 800, 125% width, 26px, White Vinyl), links at right 28px apart in Body (17px). Text links are underlined on hover only, with the underline offset 0.22em.
-- **Nav pill:** "Free check" as a 44px Tape Gold pill with Shopfront Black Action text and 20px side padding, hovering to Pale Tape Gold. It is the only gold object that is not tape.
-- **Mobile:** at 560px the row shrinks to 64px and the text links hide; the wordmark and the gold pill stay.
+### Card Label
+- **Style:** Label type (12px, 600, uppercase, 0.08em) in Text Green.
+- **Use:** names the card or figure it heads, either inline at the top (the form, the score) or as a header row closed by a hairline (repair ticket, price list). The form shows no label for the free check; choosing a paid offer shows one ("Repair report request · $9", "Beat Them request · $19").
 
 ### Cards / Containers
-There are no generic cards. Every container is a sheet of paper with a specific printed identity.
-- **Corner Style:** square-cut (2px).
-- **Background:** Posted Paper, with Placard Navy ink and Carbon Gray secondary text.
-- **Shadow Strategy:** the paper lift (see Elevation & Depth).
-- **Border:** none; the sheet's edge is the shadow and the white against the glass.
-- **Internal Padding:** 24–28px, 18–20px on phones.
-- **Tape:** one Gold Tape strip at an edge, per the Tape Rule.
-- **Printed heading:** a sheet may print its own name at its top in Label type (800, 15px, 125% width, uppercase, navy). It names the sheet it is printed on and never introduces a headline on the glass.
+- **Corner Style:** 12px.
+- **Background:** Page White.
+- **Shadow Strategy:** the Lift; the request form takes the Slip (see Elevation & Depth).
+- **Border:** 1px Hairline.
+- **Internal Padding:** 18px 20px for the form (18px on phones), 24px for the answer card, 28px for ticket items and price columns (20px on phones), 32px on the thanks card.
 
 ### Inputs / Fields
-- **Style:** 52px tall (48px on phones), Posted Paper fill, navy text at Body size, 4px corners, 14px side padding, 1.5px Field Stroke border. Placeholder in a mid slate gray (#5b6a7f, 5.5:1 on white). Field Label (600, 14px) sits 6px above.
-- **Focus:** the stroke turns Placard Navy and a 2px navy outline sits 1px outside it.
-- **Error:** after interaction, an invalid field's stroke turns Rejection Red. There is no disabled state in the build.
+- **Style:** 48px tall, 14px side padding, 1px Field Stroke border, 8px corners, white, 16px text (never smaller, so phones do not zoom). Placeholder in a mid gray (#6b736d, 4.9:1). Labels above in 14px 500 ink.
+- **Hover:** the border darkens to Sage Gray.
+- **Focus:** the border turns Text Green with the 2px ring at 1px offset; the caret is Text Green.
+- **Error:** after the visitor has interacted (`:user-invalid`), the border turns Invalid Red.
+- **Layout:** website and email side by side in the form card, 14px apart, then the button with its one-line promise 6px below it in 14px Sage Gray; one column on phones, with the button full width.
 
-### Request Slip (signature)
-The form, as a paper slip taped to the glass in the hero. Max 640px wide, 24px inside, two fields side by side 18px apart with the primary button spanning both below. Its printed title ("Free check request", 700, 15px, 112% width, uppercase, 0.06em) rewrites itself to name the offer when a visitor arrives from a price button ("Repair report request · $9"). On phones the title hides, the fields stack 12px apart, and the top padding grows to 28px to clear the tape.
+### Navigation
+- **Masthead:** wordmark left (2×2 square mark plus "GEOX"); right, "Blog" and "Pricing" in 15px Sage Gray that turn ink on hover or when current, then the green masthead button "Free check". 28px between items, 14px on phones.
+- **Footer:** the same links in ink (underlined on hover) followed by plain facts in Sage Gray, centered at 13px with 24px between items.
 
-### Grade Placard (signature)
-The inspection grade card, the world's emblem. A paper sheet tilted 1.4° and held by two tape strips, headed by a full-width Placard Navy band in Label type (14px by 22px padding) with the card's subject at left and the business at right. Below, centered: the score in Numeral type with "/100" set small, the verdict word in wide capitals (800, 22px, 125%, 0.06em), then a two-column list of per-engine scores closed above by a 2px navy rule, and a 13px Carbon Gray stamp. On load it presses onto the glass once (0.8s). An example placard always says it is an example on its own stamp. On phones it collapses to a strip: the band (12px type, 8px by 14px padding), then the score at 64px left and the verdict at 18px right, then the example stamp on its own line at 12px; the engine list hides.
+### Score Matrix (signature)
+The mechanism made visible, drawn straight on the page. Left, an SVG (viewBox 160 × 160) of 100 hex pixels in a 10 × 10 grid: one pointy-top hexagon path (`#score-pixel`) reused at x × 16, y × 16. Lit pixels are points earned, in Text Green; the rest are Idle Pixel. The score is the count of lit pixels, and on the landing the 41 lit pixels also draw the digits 41. Right, the facts in a column 14px apart: the "AI visibility" label over the business name (15px 500 ink); the verdict "Weak" in the Verdict style with "41/100" beside it; engine scores (14px, names in Sage Gray, values tabular ink) under a Hairline rule; and the stamp "Example · illustrative bakery and numbers" in 13px Sage Gray. A Fine note sits below the figure.
+- **Scan:** once 40% of the figure is in view, a diagonal scan sweeps it a single time from the top-left. Every pixel runs a 430ms ease-out keyframe from Idle Pixel through Spark Mint (at 35%) to its final color, starting at x × 65ms + y × 32ms, so the sweep takes about 1.3s. Until then every pixel waits in Idle Pixel, so the figure never gives the score away early. There is no scale pop and no count-up. Without JavaScript or with reduced motion, the figure shows its final state.
+- **Phones:** a strip below the form, pixels left, facts right, engine scores hidden.
 
-### Answer Printout (signature)
-A printed AI answer slip, tilted −0.8°, max 520px, 26px inside with no bottom padding. A small Carbon Gray header ("Buyer question / Example answer") over a dashed Ruled Line, then the question as a quoted 18px 600 line, then the ranked answer: each row a condensed rank numeral (26px) in a 34px column, the brand name, and its domain in 13px Carbon Gray, divided by Ruled Lines. It ends in the verdict row: a full-bleed Placard Navy band (14px by 26px) naming the missing brand in 700 at left and "not mentioned" at right in a pale blue (#c9d6ee).
+### Pixel Separator (signature)
+A row of 6px Hairline squares on a 10px pitch across the column (frame width minus 24px), centered on the top edge of each section, with a few squares lit in Spark Mint at fixed positions. It replaces the hairline between sections; plus marks still meet the frame at both ends.
 
-### Repair Work Order (signature)
-A wide paper work order with a tear-off price stub. Main area (26px by 32px) carries a Label heading and line items in a 32% / rest grid, Title head left and Body Small description right, divided by Ruled Lines. The 168px stub on the right shows the price in condensed Numeral at 84px over a wide-caps "once" caption. Notches and a dashed perforation mark the tear line. At 960px the stub drops below the order as a row (price 56px beside the caption) and the notches go away.
+### Hex Tile Floor (signature)
+Two canvases drawn by the base layout. On long landing pages, one covers the first screen and is laid from its bottom-right corner on load; on every page, one rises from the top of the footer (500px tall, 300px on reading pages) and is laid when it scrolls into view. Tiles thin with distance (probability falls as (1 - d)^1.8) and appear over about 1.8s, nearest first; they only ever appear, never move. Every heading, paragraph, list item, definition list, FAQ summary and button, and the score's pixels and head, clears its own patch: no tile within 10px, thinning over the next 28px. Tones run from near to far: first screen #b2d8be, #cbe4d2, #deede2; footer, laid fuller, #a3d9b3, #c2e6cc, #dcf0e1. About 2.5% of the nearer tiles are sparks (#86efac on the first screen, #4ade80 at the footer). Reduced motion draws the final floor at once.
 
-### Price List (signature)
-A paper price list, max 920px, flush rows with no inner cards. Each row: an item name (Title voice at 22px) joined to a condensed 48px price by a 3px dotted Perforation Gray leader, a Body Small description beneath, and the row's button at right. Rows are divided by Ruled Lines; the list ends with a note above a 2px navy rule. The middle (paid) offer takes the primary button; the others take ghost buttons.
+### Answer Card
+A buyer's question and what the model answered. A Hairline-bordered white card (12px corners, 24px padding, 16px on phones): a 13px Sage Gray head row ("Buyer question" / "Example answer") over a hairline; the question in curly quotes at 18px 500; optionally the answer text with superscript citation numbers; a numbered list whose positions are 22px Funnel Display numerals in Text Green, each row ruled in Hairline; and, flush to the card's edges, the missing-brand row in Green Wash under a dashed Text Green rule, the brand in ink 600 and the outcome ("not mentioned", "named and cited") in Text Green. On the landing it takes the Lift; in articles it stays flat.
 
-### FAQ Disclosure
-Lettered on the glass, not on paper. Each question is a row at least 64px tall in 19px 600 White Vinyl, divided by Vinyl Hairlines, with a 22px line-drawn plus at right that turns 45° into a cross when open (0.25s, house ease). Answers in Body, Frosted Vinyl, max 62ch.
+### Repair Ticket and Price List
+- **Ticket:** a white card with the "Repair report" header row, three equal items divided by hairlines (title in Title type, text 15px Sage Gray), and a 220px Committed Green stub with "$9" in the Numeral style over "once" in On-Green Mist. On narrow screens the items stack and the stub becomes a horizontal band.
+- **Price list:** a white card with the "Price list" header row and three columns divided by hairlines: name, a 52px tabular amount, a line of copy, and a button pinned to the bottom. The $9 column carries the Featured ring and the only primary button; the others use ghost buttons. A 15px 500 note closes the card under a hairline.
 
-### Door-Hours Decal
-The footer, lettered on the glass like opening hours on a shop door: short facts in Decal type (600, 12px, 125% width, 0.1em, uppercase, White Vinyl), centered and wrapping with 28px between items, above a Vinyl Hairline.
+### Model Grid
+Twelve cells in one Hairline-ruled block (1px gaps over a Hairline background, 12px outer corners, the Lift). Each cell centers a 52px Hairline-bordered square (10px corners) holding the model's mark at 26px in ink (Lobe Icons, MIT, monochrome via currentColor), then the name in 15px 500.
 
-### Receipt
-The confirmation page reuses the window and masthead and posts a single square receipt sheet (max 560px, 32px inside, tape near center top) with an 800 34px heading at 108% width, a Carbon Gray line, and a ghost button home.
+### Year Figure
+"No subscription" drawn as two rows of 12 squares, one per month, on a white card: the monthly tracker fills all twelve, the GEOX report fills one. Paid months are Green-Black Ink, unpaid months Hairline, 3px corners, 5px gaps; a month-initial axis in 11px Sage Gray runs below. This is the one counted figure whose filled cells are not green, by rule: they count charges, not points.
 
-### Motion
-One ease for everything: `cubic-bezier(0.16, 1, 0.3, 1)`, a fast start that settles softly. The glare crosses the window once (2.6s after a 0.15s pause); the placard presses on once (0.8s after 0.25s); color changes take 0.2s; the FAQ cross turns in 0.25s. Nothing loops. Under `prefers-reduced-motion: reduce` the glare is removed and the placard simply appears.
+### FAQ
+Rows divided by Hairline, 64px minimum height, question in 18px 500 with a 22px Text Green plus that rotates 45° to an × when open (0.25s). The answer is 16px Sage Gray, max 62ch. Native details/summary, no script.
+
+### Reading Pages
+- **Header:** headline in two tones, lead, and a Fine dateline, closed by a hairline at 40px.
+- **Prose:** 18px/1.65 at 68ch; h2 at 28px and h3 at 20px in Funnel Display; links in Text Green 500 with a 1px underline that thickens to 2px on hover; ordered-list markers in Text Green 600; blockquotes as Green Wash cards with a Hairline border.
+- **Tables:** 15px tabular rows ruled in Hairline under an ink-ruled uppercase header row; wide tables scroll inside their own container at 600px minimum.
+- **Code:** the only monospace, 13px/1.5 on Green Wash with 8px corners, for files the reader pastes.
+- **Index lists:** flush rows divided by hairlines; 22px Funnel Display titles that turn Text Green and underline on hover, a 16px Sage Gray description, a 14px date.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every light surface on paper: Posted Paper, 2px corners, the paper lift (0 18px 40px rgba(2, 10, 18, 0.42)), and its own strip of Gold Tape.
-- **Do** letter headlines straight onto the glass in White Vinyl, Archivo 800 at 108% width with tight tracking (−0.03em display, −0.028em headline) and balanced wrapping.
-- **Do** set every score, rank and price in Archivo 800 at 62% width with tabular figures.
-- **Do** cut each tape strip to its own length (66–110px) and angle (−33° to +11°) so no two sheets are taped alike, and flatten it on phones (20px tall, within ±7°) so it stays off nearby copy.
-- **Do** switch the focus ring from Tape Gold on glass to Placard Navy inside paper, 3px with a 3px offset.
-- **Do** keep sheets that hold inputs, buttons or prices square; tilt only the evidence sheets (placard, printout), by 1.5° or less.
-- **Do** play motion once and remove it under reduced motion.
+- **Do** keep all styling in `site/src/styles/geox.css`, the single stylesheet, imported once by the base layout. Inline style is allowed only for a dynamic custom property (each score pixel's scan delay `--delay`).
+- **Do** draw the score as 100 hex pixels, ten by ten, straight on the white page, lit pixels in Text Green (#0b6b3a) and the rest in Idle Pixel (#d3dfd7).
+- **Do** keep solid green blocks to the buttons and the $9 stub, and use Text Green (#0b6b3a) for any green that must be read on white.
+- **Do** fill paid months in the year figure with ink (#0b0f0c), never green: those squares count charges, not points.
+- **Do** set every headline in two tones when the existing copy has a natural second part, with the span on the words already there.
+- **Do** make every example up, put it on reserved `.example` domains, and label it where it appears (the score stamp, "Example answer", a caption under the figure).
+- **Do** open each landing section with the pixel separator and end each rule at the frame with a plus mark.
+- **Do** keep the form starting on the first phone screen: headline, lead, form, and only then the score strip.
+- **Do** honor reduced motion by showing every animated element in its final state.
 
 ### Don't:
-- **Don't** build the split SaaS hero with a dashboard screenshot and a row of feature cards.
-- **Don't** give any section a light full-width background; light exists only as paper on the glass.
-- **Don't** add navy bands to sheets other than the grade placard's header and an answer slip's verdict row; other sheets print their heading as navy text.
-- **Don't** use gold for text, fills inside paper, or anything other than tape, the masthead pill, the focus ring on glass and selection.
-- **Don't** round sheets past 2px or square off buttons.
-- **Don't** put shadows, glows or outlines on lettering on the glass, and don't use hard offset shadows anywhere.
-- **Don't** let tape cross copy on the glass.
-- **Don't** loop any animation.
+- **Don't** use an em dash anywhere in the copy.
+- **Don't** put an eyebrow or kicker above a headline; a Label names a card or figure, never a section.
+- **Don't** show a real client, real business or real scan on the site; examples are invented and labeled.
+- **Don't** put the score on a card or a green panel, or color the verdict, its "41/100" or a missing brand by status: no red for weak, no green for good.
+- **Don't** set Spark Mint (#86efac) as text on white or as the resting color of anything counted.
+- **Don't** add a second stylesheet, `<style>` blocks in components, or a CSS framework.
+- **Don't** separate sections with hatched bands, solid color strips or dark bands.
+- **Don't** build a hero around a dashboard screenshot, a colored hero block or a drifting background field of chevrons or dots.
+- **Don't** use a grid of icon cards with gradients, or any shadow other than the Lift.
+- **Don't** let floor tiles sit under text, or use a hexagon to count anything outside the score.
+- **Don't** bring back navy glass, gold tape, paper sheets or Archivo.
