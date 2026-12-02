@@ -113,8 +113,12 @@ Answer with JSON only: {"questions": [{"question": "...", "service": "..."}, {"q
   for (let attempt = 0; attempt < 2; attempt++) {
     const { data, cost } = await askJson(apiKey, QUESTION_MODEL, prompt, 1200);
     spend(cost);
-    // The question must be about its service: one of the service's words (or its page's) is in it.
-    const about = (q: string, service: string) => (fold(service).match(/\p{L}{4,}/gu) ?? []).some(w => fold(q).includes(w.slice(0, 5)));
+    // The question must be about its service: one of the service's words is in it; for a page, the words of its
+    // last segment ("/servicii/consiliere-mame/" -> consiliere, mame), not the section's ("servicii").
+    const about = (q: string, service: string) => {
+      const name = /^(https?:\/\/|\/)/i.test(service) ? service.split(/[?#]/)[0].split('/').filter(Boolean).pop() ?? '' : service;
+      return (fold(name).match(/\p{L}{4,}/gu) ?? []).some(w => fold(q).includes(w.slice(0, 5)));
+    };
     const fresh = (Array.isArray(data?.questions) ? data.questions : [])
       .filter((q: any) => typeof q?.service === 'string' && onSite(q.service) && about(String(q?.question ?? ''), q.service))
       .map((q: any) => oneLine(q?.question))
