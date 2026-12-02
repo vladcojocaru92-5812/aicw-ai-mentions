@@ -5,7 +5,6 @@
  * Supports multiple AI providers: OpenAI (with rich content), Perplexity (numbered refs), Claude (inline links).
  */
 
-import { isUrlLikeTitle } from './url-utils.js';
 import { CITATION_HEADER, CITATION_ITEM_FORMAT_WITH_URL} from '../config/constants.js';
 import { replaceMacrosInTemplate } from './misc-utils.js';
 import { resolveCitationUrls } from './grounding-resolver.js';
@@ -76,7 +75,7 @@ export async function formatAnswerWithCitations(responseData: any, answerContent
         // For root-level citations, we only have URLs, no titles or content
         // Index is 1-based for user-facing references
         citationsByIndex.set(index + 1, {
-          title: url, // Will be detected as URL-like by isUrlLikeTitle
+          title: url,
           url: url
         });
       }
@@ -203,15 +202,9 @@ export async function formatAnswerWithCitations(responseData: any, answerContent
       const citation = citationsByIndex.get(refNum);
 
       if (citation && match.index !== undefined) {
-        // Determine the replacement format
-        let replacement: string;
-        if (isUrlLikeTitle(citation.url, citation.title)) {
-          // Use double brackets to preserve [N] appearance when rendered
-          replacement = `[[${refNum}]](${citation.url})`;
-        } else {
-          // Use the title as the link text if it's meaningful
-          replacement = `[${citation.title}](${citation.url})`;
-        }
+        // Keep the marker as [N]: a page title here would count as a brand mention
+        // (titles like "Therapy in Cluj · Bianca Iuga"). Titles stay in the citations list.
+        const replacement = `[[${refNum}]](${citation.url})`;
 
         // Replace in content (safe because we're processing backwards)
         enrichedContent = enrichedContent.substring(0, match.index) +

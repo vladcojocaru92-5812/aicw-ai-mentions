@@ -37,7 +37,8 @@ async function main(): Promise<void> {
 
   const { data, dataKey } = await loadDataJs(file);
   const subjectName = projectConfig.display_name || projectConfig.name || project;
-  const score = calculateVisibilityScore(data, subjectName);
+  // domain (optional in project.json) lets the score find the brand by its website too.
+  const score = calculateVisibilityScore(data, subjectName, projectConfig.domain);
   if (!score) {
     logger.warn('Compiled data has no brands/bots; visibility score skipped.');
     await logger.showSummary();

@@ -1,0 +1,13 @@
+{
+  "name": "GEOX free score",
+  "description": "Free on-page score: GPT-5.4 Nano (native search) + Perplexity Sonar; entity extraction on gpt-4o-mini. Gemini is left to the paid report: its native search runs ~6 queries per answer at 0.014 USD each.",
+  "models": {
+    "get_answer": [
+      "or_openai_gpt_5_4_nano",
+      "or_perplexity_sonar_with_search"
+    ],
+    "extract_entities": [
+      "or_openai_gpt_4o_mini"
+    ]
+  }
+}

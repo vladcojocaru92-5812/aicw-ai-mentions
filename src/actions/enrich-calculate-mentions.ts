@@ -9,7 +9,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { DirentLike } from '../config/types.js';
 import { QUESTIONS_DIR, CAPTURE_DIR } from '../config/paths.js';
-import { AGGREGATED_DIR_NAME } from '../config/constants.js';
+import { AGGREGATED_DIR_NAME, CITATION_HEADER } from '../config/constants.js';
 import { logger } from '../utils/compact-logger.js';
 import { waitForEnterInInteractiveMode } from '../utils/misc-utils.js';
 import { isInterrupted } from '../utils/delay.js';
@@ -484,7 +484,8 @@ async function readAnswers(
         const modelId = modelDir.name;
         const answerFile = path.join(answersDir, modelId, 'answer.md');
         try {
-          const text = await fs.readFile(answerFile, 'utf-8');
+          // Only the answer itself: the citations list repeats page titles, which are not mentions.
+          const text = (await fs.readFile(answerFile, 'utf-8')).split(CITATION_HEADER)[0];
           answers.push({ text, modelId, date, promptId });
         } catch (error) {
           // Answer file doesn't exist for this model

@@ -721,7 +721,7 @@ async function validateProjectConfig(projectPath: string): Promise<ValidationRes
     // Check for unknown fields
     const knownFields = ['name', 'display_name', 'ai_preset', 'questions',
                         'created_at', 'updated_at', 'description', 'latest_complete_answers_date',
-                        'published_url_base'];
+                        'published_url_base', 'domain'];
     const unknownFields = Object.keys(config).filter(key => !knownFields.includes(key));
     if (unknownFields.length > 0) {
       result.errors.push(`Unknown fields in project.json: ${unknownFields.join(', ')}`);
