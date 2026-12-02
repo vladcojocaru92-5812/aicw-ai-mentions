@@ -18,7 +18,7 @@ const published = '2026-12-02';
 const components = [
   ['Mentions vs top brand', '35%', 'Your mention count divided by the most-mentioned brand in the scan, scaled 0 to 100.'],
   ['Appearance position', '25%', 'Average rank where your brand appears: 1st scores 100, dropping 20 points per rank down to 0 at 6th or later. Engines that omit you contribute 0.'],
-  ['Engine coverage', '20%', 'Share of tested AI models that mention your brand at least once (0, 50 or 100 across two models).'],
+  ['Engine coverage', '20%', 'Share of tested AI assistants that mention your brand at least once, scaled 0 to 100.'],
   ['Cited sources vs top brand', '20%', 'Your cited source URL count divided by the top brand’s cited source count, scaled 0 to 100.'],
 ];
 
@@ -31,8 +31,8 @@ const bands = [
 
 const workedExample = [
   ['Mentions vs top brand', '30', '35%', '10.5', '3 mentions vs 10 for the top bakery'],
-  ['Appearance position', '34', '25%', '8.5', 'Average rank around 4th across tested models'],
-  ['Engine coverage', '100', '20%', '20.0', 'Mentioned at least once by both tested models'],
+  ['Appearance position', '34', '25%', '8.5', 'Average rank around 4th across tested assistants'],
+  ['Engine coverage', '100', '20%', '20.0', 'Mentioned at least once by every tested assistant'],
   ['Cited sources vs top brand', '10', '20%', '2.0', '1 cited URL vs 10 for the top bakery'],
 ];
 
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: 'Why does my score drop if only one of the two engines mentions me?',
-    a: 'Engine coverage accounts for 20% of the score, and missing an engine also contributes 0 to your average appearance position (25%). A brand mentioned by only one of two models starts with a ceiling on both components.',
+    a: 'Engine coverage accounts for 20% of the score, and missing an engine also contributes 0 to your average appearance position (25%). A brand that some tested assistants leave out starts with a ceiling on both components.',
   },
   {
     q: 'Why does GEOX exclude sentiment from the score?',
@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: 'Why can a manual ChatGPT check show a different result than my GEOX score?',
-    a: 'GEOX queries model APIs with web search and no personal chat history: GPT-5.4 Nano and Perplexity Sonar for the free score, plus Gemini 3 Flash in paid reports. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
+    a: 'GEOX queries AI assistants through their APIs, with web search and no personal chat history. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
   },
 ];
 
@@ -187,7 +187,7 @@ const schemas = [
         </figure>
 
         <h2 id="worked-example">A worked example: how 41 adds up</h2>
-        <p>Take our made-up bakery from the home page, Maple &amp; Main Bakery. Suppose both tested models mention Maple &amp; Main at least once, but a local rival gets far more mentions, ranks earlier, and owns most of the cited URLs.</p>
+        <p>Take our made-up bakery from the home page, Maple &amp; Main Bakery. Suppose every tested assistant mentions Maple &amp; Main at least once, but a local rival gets far more mentions, ranks earlier, and owns most of the cited URLs.</p>
 
         <figure>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Worked example of a 41 out of 100 score">
@@ -234,7 +234,7 @@ const schemas = [
         </ul>
 
         <h2 id="how-scans-run-and-limits">How scans run and their limits</h2>
-        <p>GEOX queries models through their APIs with web search enabled. The free score asks <strong>GPT-5.4 Nano</strong> and <strong>Perplexity Sonar</strong>; paid reports add <strong>Gemini 3 Flash</strong>. Every finding in the $9 repair report and every rival card in the $19 Beat Them report is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
+        <p>GEOX queries AI assistants through their APIs with web search enabled. Every finding in the $9 repair report and every rival card in the $19 Beat Them report is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
         <p>Keep two limits in mind when reading any AI visibility score:</p>
         <ul>
           <li><strong>APIs differ from consumer chats.</strong> A signed-in buyer’s ChatGPT or Gemini app reflects their location, chat history and wording, so it can return a different shortlist than an API scan.</li>

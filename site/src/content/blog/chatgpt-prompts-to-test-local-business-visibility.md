@@ -1,6 +1,7 @@
 ---
 title: 15 ChatGPT Prompts to Test Your Local Business Visibility
-seoTitle: "15 ChatGPT Prompts to Test Local Business Visibility"
+seoTitle: "15 ChatGPT Prompts for Local Business Visibility"
+seoDescription: "Copy 15 local business ChatGPT prompts across 5 buying situations: service, urgent need, budget, special requirement and rivals. Plus a results sheet."
 description: Fifteen buyer questions to copy into ChatGPT across five buying situations, written for different local businesses, plus a sheet to record the answers.
 published: 2026-11-30
 updated: 2026-12-02

@@ -31,7 +31,7 @@ const techRows: [string, string][] = tech ? [
 // The offer the visitor clicked on the landing leads; the repair report otherwise.
 const lead = Astro.url.searchParams.get('plan') === 'beat' ? 'beat' : 'repair';
 const offers = [
-  { plan: 'repair', name: 'Your AI visibility repair report', amount: '$9', button: 'Get my repair report for $9', text: 'Six buyer questions asked to GPT-5.4 Nano, Perplexity Sonar and Gemini 3 Flash with web search: where you are named, who is named instead, the pages they cite and whether those name you, your contact details as the answers give them, the actions to take with the evidence for each, and every answer in full.' },
+  { plan: 'repair', name: 'Your AI visibility repair report', amount: '$9', button: 'Get my repair report for $9', text: 'Six buyer questions asked to AI assistants with web search: where you are named, who is named instead, the pages they cite and whether those name you, your contact details as the answers give them, the actions to take with the evidence for each, and every answer in full.' },
   { plan: 'beat', name: 'Beat Them report', amount: '$19', button: 'Get Beat Them for $19', text: 'Everything in the repair report, plus two head-to-head questions and your three most named competitors side by side: who is named most on each question, the sources that name them and not you, and their pages the answers cite.' },
 ];
 ---
@@ -43,7 +43,7 @@ const offers = [
         <h1 id="headline" class="display"><span class="result-domain">{labels.map((label, i) => <>{i > 0 && <>.<wbr /></>}{label}</>)}</span> <span class="hero-line">in <span class="h-2">AI recommendations</span></span></h1>
 
         {status === 'running' && (
-          <p class="lead" role="status">We’re asking GPT-5.4 Nano and Perplexity Sonar the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
+          <p class="lead" role="status">We’re asking AI assistants the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
         )}
 
         {status === 'failed' && (
@@ -59,7 +59,7 @@ const offers = [
 
         {result && (
           <>
-            <p class="lead">We asked GPT-5.4 Nano and Perplexity Sonar the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
+            <p class="lead">We asked AI assistants the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
             {!!result.questions?.length && (
               <div class="asked">
                 <p class="label" id="asked">The questions we asked</p>

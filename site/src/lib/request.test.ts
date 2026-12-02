@@ -17,28 +17,29 @@ test('normalizeDomain strips protocol, www, path and case', () => {
 });
 
 test('parseRequest accepts a valid request', () => {
-  const r = parseRequest(form({ brand: ' Acme ', domain: 'acme.com', email: 'me@acme.com' }));
-  assert.deepEqual(r, { ok: true, spam: false, value: { brand: 'Acme', domain: 'acme.com', email: 'me@acme.com', plan: 'free' } });
+  const r = parseRequest(form({ brand: ' Acme ', domain: 'acme.com', email: 'me@acme.com', plan: 'repair' }));
+  assert.deepEqual(r, { ok: true, spam: false, value: { brand: 'Acme', domain: 'acme.com', email: 'me@acme.com', plan: 'repair', checkId: null } });
 });
 
 test('parseRequest defaults the brand to the website', () => {
-  const r = parseRequest(form({ domain: 'https://www.acme.com/', email: 'me@acme.com' }));
-  assert.deepEqual(r, { ok: true, spam: false, value: { brand: 'acme.com', domain: 'acme.com', email: 'me@acme.com', plan: 'free' } });
+  const r = parseRequest(form({ domain: 'https://www.acme.com/', email: 'me@acme.com', plan: 'repair' }));
+  assert.deepEqual(r, { ok: true, spam: false, value: { brand: 'acme.com', domain: 'acme.com', email: 'me@acme.com', plan: 'repair', checkId: null } });
 });
 
 test('parseRequest rejects bad fields', () => {
-  assert.equal(parseRequest(form({ brand: 'x'.repeat(101), domain: 'acme.com', email: 'me@acme.com' })).ok, false);
-  assert.equal(parseRequest(form({ brand: 'Acme', domain: 'acme', email: 'me@acme.com' })).ok, false);
-  assert.equal(parseRequest(form({ brand: 'Acme', domain: 'acme.com', email: 'nope' })).ok, false);
+  assert.equal(parseRequest(form({ brand: 'x'.repeat(101), domain: 'acme.com', email: 'me@acme.com', plan: 'repair' })).ok, false);
+  assert.equal(parseRequest(form({ brand: 'Acme', domain: 'acme', email: 'me@acme.com', plan: 'repair' })).ok, false);
+  assert.equal(parseRequest(form({ brand: 'Acme', domain: 'acme.com', email: 'nope', plan: 'repair' })).ok, false);
 });
 
 test('parseRequest keeps the offer the visitor clicked and rejects unknown ones', () => {
   const ok = parseRequest(form({ domain: 'acme.com', email: 'me@acme.com', plan: 'beat' }));
   assert.equal(ok.ok && ok.value.plan, 'beat');
   assert.equal(parseRequest(form({ domain: 'acme.com', email: 'me@acme.com', plan: 'gold' })).ok, false);
+  assert.equal(parseRequest(form({ domain: 'acme.com', email: 'me@acme.com' })).ok, false);
 });
 
 test('parseRequest flags the honeypot as spam', () => {
-  const r = parseRequest(form({ brand: 'Acme', domain: 'acme.com', email: 'me@acme.com', website: 'http://spam' }));
+  const r = parseRequest(form({ brand: 'Acme', domain: 'acme.com', email: 'me@acme.com', plan: 'repair', website: 'http://spam' }));
   assert.equal(r.ok && r.spam, true);
 });

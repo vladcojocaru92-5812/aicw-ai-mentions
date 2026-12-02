@@ -7,7 +7,7 @@ const faqs = [
   ['Can I just check my score?', 'Yes. The visibility check is free. You decide whether to buy the repair report after you see your score.'],
   ['What if AI already recommends my brand?', 'Check where you appear and who gets the citation. A recommendation that links to a directory and one that links to your own product page give buyers different places to go. The report lets you see that difference.'],
   ['Will you make the changes for me?', 'You or your developer apply the edits. The report lists each action with the answers and pages behind it, and the robots.txt lines and structured data to paste in where your site needs them.'],
-  ['Will these edits get me recommended?', 'AI answers vary by question, model and date. The report gives you changes grounded in the answers we collected and a way to check what happens next. The scan uses model APIs, so a buyer’s chat may show a different answer.'],
+  ['Will these edits get me recommended?', 'AI answers vary by question, assistant and date. The report gives you changes grounded in the answers we collected and a way to check what happens next. The scan uses the assistants’ APIs, so a buyer’s chat may show a different answer.'],
 ];
 
 const schemas = [
@@ -37,11 +37,6 @@ const scoreRows = [
   '..........',
 ];
 const score = scoreRows.join('').replaceAll('.', '').length;
-
-// The models the scan asks, with their marks (Lobe Icons, MIT: src/assets/ai/LICENSE).
-const logos = import.meta.glob<{ default: any }>('../assets/ai/*.svg', { eager: true });
-const models = [['openai', 'OpenAI’s GPT-5.4 Nano (the model family behind ChatGPT)'], ['perplexity', 'Perplexity Sonar'], ['gemini', 'Gemini 3 Flash']]
-  .map(([file, name]) => ({ name, Logo: logos[`../assets/ai/${file}.svg`].default }));
 
 // A year of payments, one square per month.
 const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
@@ -86,13 +81,13 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
             <div class="score-head"><span>AI visibility</span><span>Maple &amp; Main</span></div>
             <p class="verdict">Weak <small>{score}/100</small></p>
             <dl class="engines">
-              <dt>GPT-5.4 Nano</dt><dd>34</dd>
-              <dt>Perplexity Sonar</dt><dd>48</dd>
+              <dt>AI assistant 1</dt><dd>34</dd>
+              <dt>AI assistant 2</dt><dd>48</dd>
             </dl>
             <p class="stamp">Example · illustrative bakery and numbers</p>
           </div>
         </figure>
-        <p class="fine score-note">Your free check gives you the overall score from 0 to 100, one score per model and the parts that make it up, with their weights.</p>
+        <p class="fine score-note">Your free check gives you the overall score from 0 to 100, one score per AI assistant and the parts that make it up, with their weights.</p>
       </div>
     </section>
 
@@ -100,7 +95,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
       <div class="wrap split">
         <div>
           <h2 id="free" class="headline">See where you stand <span class="h-2">for free</span></h2>
-          <p class="lead">We ask AI models questions a buyer might ask when looking for a business like yours. Your free score reflects how often your brand comes up, how early it appears in the answer and which sources the models cite.</p>
+          <p class="lead">We ask AI assistants questions a buyer might ask when looking for a business like yours. Your free score reflects how often your brand comes up, how early it appears in the answer and which sources they cite.</p>
           <p class="lead">Want to know what to change on your website? <a href="#repair">See what’s in the $9 repair report.</a></p>
         </div>
         <div>
@@ -114,25 +109,16 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
             </ol>
             <p class="missing"><span>Maple &amp; Main Bakery</span><span>not mentioned</span></p>
           </figure>
-          <p class="fine">Illustrative example; the bakeries are made up. Asked the same thing with the neighborhood named, the model could list Maple &amp; Main first. Your report shows where that happens for your business.</p>
+          <p class="fine">Illustrative example; the bakeries are made up. Asked the same thing with the neighborhood named, the assistant could list Maple &amp; Main first. Your report shows where that happens for your business.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="models">
-      <div class="wrap">
-        <h2 id="models" class="headline">The AI models <span class="h-2">we ask</span></h2>
-        <p class="lead">All three with web search, through their APIs. The free check asks the first two; the reports ask all three.</p>
-        <ul class="models">
-          {models.map(({ name, Logo }) => <li><span class="model-mark"><Logo width={26} height={26} aria-hidden="true" /></span>{name}</li>)}
-        </ul>
-      </div>
-    </section>
 
     <section class="section" aria-labelledby="repair">
       <div class="wrap">
         <h2 id="repair" class="headline">Know which page to edit <span class="h-2">and what to put on it</span></h2>
-        <p class="lead">A model can mention your brand and still send the buyer to someone else’s website. It can recommend you for one question and leave you out of the next. The $9 repair report shows you where that happened and gives you a specific edit to start with.</p>
+        <p class="lead">An AI assistant can mention your brand and still send the buyer to someone else’s website. It can recommend you for one question and leave you out of the next. The $9 repair report shows you where that happened and gives you a specific edit to start with.</p>
 
         <div class="ticket-wrap">
           <div class="ticket">
@@ -140,7 +126,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
               <p class="printed-head">Repair report</p>
               <div class="ticket-item">
                 <h3>See the answer behind each finding</h3>
-                <p>Read the buyer’s question, see which brands the model named instead of you and follow the links it cited. You can trace each finding back to the answer it came from.</p>
+                <p>Read the buyer’s question, see which brands the assistant named instead of you and follow the links it cited. You can trace each finding back to the answer it came from.</p>
               </div>
               <div class="ticket-item">
                 <h3>Find the first change worth making</h3>
@@ -178,12 +164,12 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
           <p class="printed-head">Price list</p>
           <div class="price">
             <div class="price-line"><h3>Free check</h3><span class="amount">$0</span></div>
-            <p>Your visibility score, model by model, with the parts that make it up.</p>
+            <p>Your visibility score, assistant by assistant, with the parts that make it up.</p>
             <a class="btn ghost" href="#check" data-plan="free">Check my visibility for free</a>
           </div>
           <div class="price featured">
             <div class="price-line"><h3>Your AI visibility repair report</h3><span class="amount">$9</span></div>
-            <p><strong>$9 once. One brand. No subscription.</strong> Six buyer questions asked to three AI models with web search: where you are named, who is named instead, the pages they cite and whether those name you, the actions to take with the evidence for each, and every answer in full.</p>
+            <p><strong>$9 once. One brand. No subscription.</strong> Six buyer questions asked to AI assistants with web search: where you are named, who is named instead, the pages they cite and whether those name you, the actions to take with the evidence for each, and every answer in full.</p>
             <a class="btn" href="#check" data-plan="repair">Get my repair report for $9</a>
           </div>
           <div class="price">
