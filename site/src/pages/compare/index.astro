@@ -15,56 +15,56 @@ const overview = [
     href: '/#check',
     free: '0 to 100 score, no email',
     paid: '$9 or $19 once',
-    cadence: 'One-time scan',
     bestFor: 'Small business wanting concrete page edits this week',
+    tradeoff: 'One-time snapshot across 2 models; no daily dashboard or sentiment',
   },
   {
     name: 'HubSpot AI Search Grader',
     href: '/compare/hubspot-ai-search-grader/',
     free: 'Full one-time grade',
     paid: 'Separate paid HubSpot plans',
-    cadence: 'One-time snapshot',
-    bestFor: 'Checking brand perception and sentiment on ChatGPT, Perplexity and Gemini',
+    bestFor: 'Checking brand perception and sentiment on 3 models',
+    tradeoff: 'Focused on brand name and tone; no unbranded buyer answers or page fix brief',
   },
   {
     name: 'Ahrefs Free Checker',
     href: '/compare/ahrefs-ai-visibility-checker/',
     free: 'Mentions, 5 topics, citations',
     paid: 'Paid Brand Radar plans',
-    cadence: 'Pre-indexed database',
-    bestFor: 'Instant lookup of brands that already appear in search-derived prompts',
+    bestFor: 'Instant lookup of brands that already have search demand',
+    tradeoff: 'Pre-indexed prompts often miss small local businesses; no editing brief or files',
   },
   {
     name: 'Manual check (DIY)',
     href: '/compare/manual-ai-visibility-check/',
-    free: 'Free in ChatGPT and Gemini',
-    paid: '$0',
-    cadence: 'Whenever you run it',
-    bestFor: 'Spot-checking exact buyer wording inside consumer chat apps',
+    free: 'ChatGPT and Gemini apps',
+    paid: '$0 (your time)',
+    bestFor: 'Spot-checking 2 or 3 prompts in consumer chat apps',
+    tradeoff: 'Slow to log (30 to 60 min); easy to skew with chat history; no score, rival tally or fix brief',
   },
   {
     name: 'OtterlyAI',
     href: '/compare/otterlyai-vs-geox/',
     free: 'Free trial after sign-up',
     paid: 'From EUR 29/mo (Nov 30, 2026)',
-    cadence: 'Daily or weekly',
-    bestFor: 'Marketers tracking 20 to 1,000+ prompts and sentiment across 7 engines',
+    bestFor: 'Marketers tracking 20 to 1,000+ prompts across 7 engines',
+    tradeoff: 'Monthly subscription; Lite caps at 20 prompts and 3 recommendations a week',
   },
   {
     name: 'Peec AI',
     href: '/compare/peec-ai/',
     free: 'Free GEO report with email',
     paid: 'From $95/mo (Dec 2, 2026)',
-    cadence: 'Daily tracking',
-    bestFor: 'Content teams publishing weekly who want daily tracking and Actions briefs',
+    bestFor: 'Content teams publishing weekly with daily tracking',
+    tradeoff: 'High monthly cost ($1,140/yr at monthly rate) for a single small-business site',
   },
   {
     name: 'Semrush AI Visibility',
     href: '/compare/semrush-ai-visibility/',
     free: 'Score + AI readiness audit',
     paid: 'From $99/mo (Dec 2, 2026)',
-    cadence: 'Daily tracking + crawl',
-    bestFor: 'Existing Semrush users combining technical audits with prompt tracking',
+    bestFor: 'Existing Semrush users combining crawls with prompt tracking',
+    tradeoff: '$99/mo per domain for 25 prompts; no paste-ready content brief for missed answers',
   },
 ];
 
@@ -119,8 +119,8 @@ const schemas = [
                 <th scope="col">Option</th>
                 <th scope="col">Free check</th>
                 <th scope="col">Paid price</th>
-                <th scope="col">Cadence</th>
                 <th scope="col">Best for</th>
+                <th scope="col">Main trade-off</th>
               </tr>
             </thead>
             <tbody>
@@ -129,8 +129,8 @@ const schemas = [
                   <td><a href={row.href}>{row.name}</a></td>
                   <td>{row.free}</td>
                   <td>{row.paid}</td>
-                  <td>{row.cadence}</td>
                   <td>{row.bestFor}</td>
+                  <td>{row.tradeoff}</td>
                 </tr>
               ))}
             </tbody>

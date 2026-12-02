@@ -3,21 +3,37 @@ title: How to Check If ChatGPT Recommends Your Business
 description: Two kinds of questions show what ChatGPT knows about your business and whether it names you to buyers. Five questions to adapt, plus a table for logging the answers.
 seoDescription: "Check if ChatGPT recommends your business using two prompt types, five templates you can adapt, and a copyable table to log answers and links."
 published: 2026-11-30
+updated: 2026-12-02
+faq:
+  - q: "Why did ChatGPT recommend different businesses when I asked the same question twice?"
+    a: "Large language models generate answers probabilistically and can pull slightly different web search results from run to run. Ask every buyer question at least twice in fresh, unpersonalized chats before drawing conclusions."
+  - q: "How do I stop ChatGPT from remembering my own business when I test it?"
+    a: "Start a Temporary Chat and select Unpersonalized before your first message. That disables memory and custom instructions for the session so your own past chats do not bias the recommendation."
+  - q: "Does ChatGPT always show links when it recommends a business?"
+    a: "No. ChatGPT shows source links when it searches the web for an answer, and may omit links when answering from training data alone. Log whether links appeared, because cited pages are the clearest clue to what drove the recommendation."
+  - q: "How long after editing my website will ChatGPT start recommending me?"
+    a: "There is no fixed timeline. Search crawlers need time to re-index your updated page, and AI models weigh your site alongside directories and third-party articles. Re-run the same logged prompts a few weeks after publishing."
 related:
   - /blog/chatgpt-prompts-to-test-local-business-visibility/
   - /blog/chatgpt-recommends-my-competitor/
   - /compare/manual-ai-visibility-check/
 ---
 
-When people want a bakery, a plumber or an accountant, some of them now ask ChatGPT instead of searching. You can see what it tells them. All you need is ChatGPT, a handful of questions and somewhere to write down the answers.
+To check if ChatGPT recommends your business, open an unpersonalized Temporary Chat and ask two kinds of prompts: one that names your business to check accuracy, and several unbranded buyer questions that describe a service and town to see whether ChatGPT recommends you to a stranger. Log the order of businesses named and every source link cited.
+
+When people want a bakery, a plumber or an accountant, some of them now ask ChatGPT instead of searching. You can see what it tells them in fifteen minutes with a free account, five plain questions and a spreadsheet.
 
 ## Start with two questions about one business
 
 Take a made-up example: Maple & Main Bakery in Riverton. Ask ChatGPT two questions.
 
+### Branded check: what ChatGPT knows about your name
+
 > What do you know about Maple & Main Bakery in Riverton?
 
 This question names the business. It checks what the model has on file: where the bakery is, what it sells, and whether those details are right. A good answer means ChatGPT can talk about you when someone already knows your name.
+
+### Unbranded check: whether new buyers discover you
 
 > Where can I order a nut-free birthday cake in Riverton?
 
@@ -41,11 +57,11 @@ The second kind of question is closer to how new customers find a business, so m
 
 ## Make the test fair
 
-- **Use a temporary chat, unpersonalized.** ChatGPT can remember your earlier conversations and shape its answers around them. Open a Temporary Chat and, if ChatGPT asks, choose Unpersonalized before your first message. That turns off memory and custom instructions for the chat, so you see something closer to what a stranger would see.
+- **Use a temporary chat, unpersonalized.** ChatGPT can remember your earlier conversations and shape its answers around them. Open a Temporary Chat and, if ChatGPT asks, choose Unpersonalized before your first message (see [OpenAI Help Center](https://help.openai.com) for current Temporary Chat settings). That turns off memory and custom instructions for the chat, so you see something closer to what a stranger would see.
 - **Don't introduce yourself.** If you start with "I own Maple & Main", the model knows which answer you're hoping for.
 - **Name the town or neighborhood.** Say it the way a buyer would type it.
 - **Ask each question twice, in separate chats.** Answers change from one run to the next. One answer is a sample, not a verdict.
-- **Look for links.** When ChatGPT searches the web for an answer, it shows the pages it used as links beside the text or in a list of sources. Those pages are what it relied on for your category, so keep them.
+- **Look for links.** When ChatGPT searches the web for an answer, it shows the pages it used as links beside the text or in a list of sources. Those pages are what it relied on for your category, so keep them. Being named and being linked are not the same thing, as [AI brand mentions vs. citations](/blog/ai-brand-mentions-vs-citations/) shows.
 
 ## Five questions to adapt
 
@@ -57,7 +73,7 @@ Replace the brackets with your own details and keep the wording plain, the way a
 4. **In a hurry:** "I need [service] by [day]. Who in [town] can do it?" For the bakery: "I need a birthday cake by Saturday. Which bakeries in Riverton can do it?"
 5. **You against a competitor:** "Is [competitor] or [your business] better for [need]?" For the bakery: "Is Sugar Street Bakery or Maple & Main Bakery better for a nut-free birthday cake?"
 
-Questions 1 and 5 name you, so they show what ChatGPT says once someone has your name. Questions 2 to 4 show whether it brings you up on its own.
+Questions 1 and 5 name you, so they show what ChatGPT says once someone has your name. Questions 2 to 4 show whether it brings you up on its own. If you want a broader test across urgent, budget and specialty needs, see [15 ChatGPT prompts to test your local business visibility](/blog/chatgpt-prompts-to-test-local-business-visibility/).
 
 ## Log every answer
 
@@ -97,12 +113,12 @@ Read it like this: Maple & Main isn't named, and neither link is on its website.
 
 ## What this check can't tell you
 
-- **It covers one assistant.** Buyers also ask Gemini, Copilot, Perplexity and others, and those can name different businesses.
+- **It covers one assistant.** Buyers also ask Gemini (see [Google's guide to sources in Gemini](https://support.google.com/gemini/answer/14143489?hl=en)), Copilot, Perplexity and others, and those can name different businesses.
 - **It is a small sample.** A few questions, asked a few times, on one day.
-- **A buyer's chat can differ from yours.** Their memory, location and wording all change what they see.
+- **A buyer's chat can differ from yours.** Their memory, location and wording all change what they see. If you have claimed your listing inside ChatGPT, [ChatGPT Business Hub Insights](/blog/how-to-read-chatgpt-business-hub-insights/) adds a 28-day view of the topics where you already appeared.
 
 ## Get the same check done for you
 
-The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask. It records which businesses they name, in what order, and which pages they cite, and turns that into a score from 0 to 100 with a separate score for each model. Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report. The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask. It records which businesses they name, in what order, and which pages they cite, and turns that into a deterministic score from 0 to 100 with a separate score for each model (see [how GEOX calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can compare DIY testing with the report in [manual check vs. GEOX](/compare/manual-ai-visibility-check/). The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

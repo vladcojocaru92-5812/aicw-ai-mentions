@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Core pages',
     '',
     `- [Home: Free AI Visibility Checker for Small Businesses](${link('/')}): Request a free AI visibility score and see pricing for the $9 repair report and $19 Beat Them report.`,
+    `- [Scoring Methodology](${link('/methodology/')}): Full breakdown of the deterministic 0 to 100 visibility score formula (35% mentions, 25% position, 20% coverage, 20% citations), score bands, worked example, and scan limits.`,
     `- [Sample: Beat Them Competitor Report](${link('/sample/beat-them/')}): One illustrative competitor card showing side-by-side metrics, why the rival wins, a battle plan, and sources to win.`,
     `- [AI Visibility Guides](${link('/blog/')}): Plain how-tos for checking what ChatGPT and Gemini say about a small business and deciding which page to edit.`,
     `- [AI Visibility Tools Compared](${link('/compare/')}): Side-by-side comparisons of GEOX with other AI visibility checkers and manual checks.`,

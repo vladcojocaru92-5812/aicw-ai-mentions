@@ -1,0 +1,284 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  DEFAULT_OG_IMAGE,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  SITE_NAME,
+  absoluteUrl,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from '../lib/seo.ts';
+
+const title = 'How GEOX Calculates Your AI Visibility Score | GEOX';
+const description = 'The deterministic 0 to 100 formula behind a GEOX score: four weighted parts (35/25/20/20), score bands, a worked example and scan limits.';
+const published = '2026-12-02';
+
+const components = [
+  ['Mentions vs top brand', '35%', 'Your mention count divided by the most-mentioned brand in the scan, scaled 0 to 100.'],
+  ['Appearance position', '25%', 'Average rank where your brand appears: 1st scores 100, dropping 20 points per rank down to 0 at 6th or later. Engines that omit you contribute 0.'],
+  ['Engine coverage', '20%', 'Share of tested AI models that mention your brand at least once (0, 50 or 100 across two models).'],
+  ['Cited sources vs top brand', '20%', 'Your cited source URL count divided by the top brand’s cited source count, scaled 0 to 100.'],
+];
+
+const bands = [
+  ['0 to 24', 'Invisible', 'Your business rarely or never comes up when buyers describe a need in your category.'],
+  ['25 to 49', 'Weak', 'You appear occasionally or low in the list, while rivals capture most mentions and source links.'],
+  ['50 to 74', 'Present', 'Models name you reliably for some questions, with clear gaps on specific requirements or citations.'],
+  ['75 to 100', 'Strong', 'You are named early and consistently across tested engines, with strong source citations.'],
+];
+
+const workedExample = [
+  ['Mentions vs top brand', '30', '35%', '10.5', '3 mentions vs 10 for the top bakery'],
+  ['Appearance position', '34', '25%', '8.5', 'Average rank around 4th across tested models'],
+  ['Engine coverage', '100', '20%', '20.0', 'Mentioned at least once by both tested models'],
+  ['Cited sources vs top brand', '10', '20%', '2.0', '1 cited URL vs 10 for the top bakery'],
+];
+
+const toc = [
+  { slug: 'the-four-parts', text: 'The four parts of the score' },
+  { slug: 'score-bands', text: 'What the score bands mean' },
+  { slug: 'worked-example', text: 'A worked example: how 41 adds up' },
+  { slug: 'what-we-do-not-measure', text: 'What GEOX does not measure' },
+  { slug: 'how-scans-run-and-limits', text: 'How scans run and their limits' },
+];
+
+const faqs = [
+  {
+    q: 'Does GEOX use an AI model to grade the AI answers?',
+    a: 'No. Every part of the 0 to 100 score is calculated deterministically in code from the collected mentions, appearance order, engine coverage and cited URLs. Given the same saved answers, the score is always identical.',
+  },
+  {
+    q: 'Why does my score drop if only one of the two engines mentions me?',
+    a: 'Engine coverage accounts for 20% of the score, and missing an engine also contributes 0 to your average appearance position (25%). A brand mentioned by only one of two models starts with a ceiling on both components.',
+  },
+  {
+    q: 'Why does GEOX exclude sentiment from the score?',
+    a: 'Scoring sentiment requires asking another AI model to judge tone, which adds subjectivity and varies between runs. GEOX focuses on verifiable facts a small business owner can inspect and fix: whether you were named, how early, and which pages were cited.',
+  },
+  {
+    q: 'Why can a manual ChatGPT check show a different result than my GEOX score?',
+    a: 'GEOX queries model APIs (GPT-5.4 Nano and Gemini 3 Flash with web search) with no personal chat history. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Methodology', path: '/methodology/' },
+];
+
+const root = absoluteUrl('/', Astro.site);
+const pageUrl = absoluteUrl('/methodology/', Astro.site);
+const imageUrl = absoluteUrl(DEFAULT_OG_IMAGE, Astro.site);
+const publisher = root ? { '@id': `${root}#organization` } : { '@type': 'Organization', name: SITE_NAME };
+
+const schemas = [
+  {
+    '@type': 'TechArticle',
+    headline: 'How GEOX Calculates Your AI Visibility Score',
+    description,
+    inLanguage: 'en',
+    datePublished: published,
+    dateModified: published,
+    author: publisher,
+    publisher,
+    ...(imageUrl && {
+      image: {
+        '@type': 'ImageObject',
+        url: imageUrl,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+      },
+    }),
+    ...(pageUrl && {
+      url: pageUrl,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    }),
+  },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildFaqSchema(faqs),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  ogType="article"
+  publishedTime={published}
+  modifiedTime={published}
+  schemas={schemas}
+>
+  <main class="wrap reading">
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">How GEOX calculates <span class="h-2">your AI visibility score</span></h1>
+        <p class="lead">Every number traces back to real AI answers collected for your category. No AI model grades the AI: four weighted parts add up deterministically to a score from 0 to 100.</p>
+        <p class="fine">Updated <time datetime={published}>December 2, 2026</time> · 4 min read</p>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+          {toc.map((heading) => (
+            <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p>When you run a free GEOX check, we ask AI models the kinds of unbranded questions a buyer asks before they know your business name. We record which brands appear, the order they appear in, and every URL the models cite, then calculate a score from 0 to 100 overall and one score per model.</p>
+
+        <h2 id="the-four-parts">The four parts of the score</h2>
+        <p>Each component is scored from 0 to 100 and multiplied by a fixed weight. Because the weights sum to 100%, you can check the math yourself on every free score page.</p>
+
+        <figure>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="GEOX visibility score weights">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Weight</th>
+                  <th scope="col">How it is calculated</th>
+                </tr>
+              </thead>
+              <tbody>
+                {components.map(([part, weight, how]) => (
+                  <tr>
+                    <td>{part}</td>
+                    <td>{weight}</td>
+                    <td>{how}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Weights match the deterministic scoring engine used to generate every free check and paid report.</figcaption>
+        </figure>
+
+        <p>The same formula runs inside each individual model to produce your per-model scores (with engine coverage set to 100 if that model mentioned you and 0 if it did not). If your business is never mentioned in any answer, all four parts are 0 and the overall score is 0.</p>
+
+        <h2 id="score-bands">What the score bands mean</h2>
+        <p>Every overall score maps to one of four plain-language verdicts so you can see at a glance whether discovery or citation depth is your main bottleneck.</p>
+
+        <figure>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="GEOX visibility score bands">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Score</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">What it means in practice</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bands.map(([range, label, meaning]) => (
+                  <tr>
+                    <td>{range}</td>
+                    <td>{label}</td>
+                    <td>{meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Bands used on the free results page and inside the $9 repair report.</figcaption>
+        </figure>
+
+        <h2 id="worked-example">A worked example: how 41 adds up</h2>
+        <p>Take our made-up bakery from the home page, Maple &amp; Main Bakery. Suppose both tested models mention Maple &amp; Main at least once, but a local rival gets far more mentions, ranks earlier, and owns most of the cited URLs.</p>
+
+        <figure>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Worked example of a 41 out of 100 score">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Part score</th>
+                  <th scope="col">Weight</th>
+                  <th scope="col">Contribution</th>
+                  <th scope="col">Illustrative scan count</th>
+                </tr>
+              </thead>
+              <tbody>
+                {workedExample.map(([part, value, weight, contrib, note]) => (
+                  <tr>
+                    <td>{part}</td>
+                    <td>{value}</td>
+                    <td>{weight}</td>
+                    <td>{contrib}</td>
+                    <td>{note}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td><strong>Overall score</strong></td>
+                  <td><strong>41</strong></td>
+                  <td><strong>100%</strong></td>
+                  <td><strong>41.0</strong></td>
+                  <td><strong>Verdict: Weak (25 to 49)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Illustrative calculation for a made-up bakery showing how each weighted part contributes to a 41/100 score.</figcaption>
+        </figure>
+
+        <p>This example shows why being named once is not enough: even with 100% engine coverage, appearing lower on the list with few citations leaves the business in the Weak band. The $9 repair report opens the answers behind these numbers so you know which specific pages and third-party listings to fix first.</p>
+
+        <h2 id="what-we-do-not-measure">What GEOX does not measure</h2>
+        <ul>
+          <li><strong>No sentiment score.</strong> Measuring whether an AI assistant sounds positive or negative requires another LLM judging tone. If brand tone is your priority, free tools like <a href="/compare/hubspot-ai-search-grader/">HubSpot AI Search Grader</a> measure sentiment directly.</li>
+          <li><strong>No full-site technical crawl.</strong> GEOX does not crawl every URL on your domain for broken links or server headers. If you suspect a technical crawler block, <a href="/compare/semrush-ai-visibility/">Semrush’s free AI readiness audit</a> checks that layer.</li>
+          <li><strong>No daily tracking history.</strong> Each GEOX scan is a single snapshot. If you need daily trend charts across dozens of prompts, compare ongoing trackers in <a href="/compare/otterlyai-vs-geox/">OtterlyAI vs. GEOX</a> or <a href="/compare/peec-ai/">Peec AI vs. GEOX</a>.</li>
+        </ul>
+
+        <h2 id="how-scans-run-and-limits">How scans run and their limits</h2>
+        <p>GEOX currently queries two models through their APIs with web search enabled: <strong>GPT-5.4 Nano</strong> and <strong>Gemini 3 Flash</strong>. Every finding in the $9 repair report and every rival card in the <a href="/sample/beat-them/">$19 Beat Them report</a> is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
+        <p>Keep two limits in mind when reading any AI visibility score:</p>
+        <ul>
+          <li><strong>APIs differ from consumer chats.</strong> A signed-in buyer’s ChatGPT or Gemini app reflects their location, chat history and wording, so it can return a different shortlist than an API scan.</li>
+          <li><strong>AI answers move over time.</strong> Models update their search results and weights. Use your score and report as a concrete editing starting point, then re-test the same buyer questions after publishing changes.</li>
+        </ul>
+
+        <p class="actions">
+          <a class="btn" href="/#check">Get my free score</a>
+          <a class="btn ghost" href="/compare/">Compare AI visibility tools</a>
+        </p>
+      </div>
+
+      <section class="article-faq" aria-labelledby="methodology-faq-head">
+        <h2 id="methodology-faq-head">Frequently asked questions</h2>
+        <div class="faq-list">
+          {faqs.map(({ q, a }) => (
+            <details>
+              <summary>{q}<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+
+    <aside class="related" aria-labelledby="related-head">
+      <h2 id="related-head" class="list-head">Keep reading</h2>
+      <ul class="post-list">
+        <li>
+          <span class="label">Guide</span>
+          <h3><a href="/blog/how-to-check-if-chatgpt-recommends-your-business/">How to Check If ChatGPT Recommends Your Business</a></h3>
+          <p>Two kinds of questions show what ChatGPT knows about your business and whether it names you to buyers.</p>
+        </li>
+        <li>
+          <span class="label">Guide</span>
+          <h3><a href="/blog/ai-brand-mentions-vs-citations/">AI Brand Mentions vs. Citations: Three Examples Side by Side</a></h3>
+          <p>Why being named in an answer and being linked as a source often come apart, and which page to check first.</p>
+        </li>
+        <li>
+          <span class="label">Sample</span>
+          <h3><a href="/sample/beat-them/">Sample: Beat Them Competitor Report ($19)</a></h3>
+          <p>One illustrative competitor card showing side-by-side metrics, why the rival wins, a battle plan and sources to win.</p>
+        </li>
+      </ul>
+    </aside>
+  </main>
+</Base>

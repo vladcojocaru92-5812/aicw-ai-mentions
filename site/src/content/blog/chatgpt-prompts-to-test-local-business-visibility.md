@@ -3,11 +3,23 @@ title: 15 ChatGPT Prompts to Test Your Local Business Visibility
 seoTitle: "15 ChatGPT Prompts to Test Local Business Visibility"
 description: Fifteen buyer questions to copy into ChatGPT across five buying situations, written for different local businesses, plus a sheet to record the answers.
 published: 2026-11-30
+updated: 2026-12-02
+faq:
+  - q: "How many ChatGPT prompts should a local business test?"
+    a: "Start with 12 unbranded buyer prompts across service and place, urgent need, budget and special requirements, plus 3 comparison prompts that include your name. Asking each prompt twice in separate unpersonalized chats gives you 30 answers to spot real patterns."
+  - q: "Should I test these same prompts in Gemini as well?"
+    a: "Yes. ChatGPT and Gemini often recommend different local businesses and cite different directories or articles. Add a second set of rows in the sheet with Gemini in the Assistant column to compare them."
+  - q: "Why should comparison prompts be read separately from discovery prompts?"
+    a: "Prompts 1 to 12 do not mention your name, so they measure whether new buyers discover you. Prompts 13 to 15 name you directly, so they only show how ChatGPT describes you once a customer already knows you exist."
+  - q: "How often should a local business re-run this 15-prompt sheet?"
+    a: "Re-run the sheet after you publish website edits or fix directory listings and allow a few weeks for search engines to re-index the changes. Quarterly spot checks are enough for most local businesses."
 related:
   - /blog/how-to-check-if-chatgpt-recommends-your-business/
   - /blog/how-to-read-chatgpt-business-hub-insights/
   - /compare/manual-ai-visibility-check/
 ---
+
+To test local business visibility in ChatGPT, ask 15 buyer prompts split across five situations: service and place, urgent need, budget, special requirement and competitor comparison. Keep the first 12 prompts unbranded so you measure real discovery, run each prompt twice in an unpersonalized Temporary Chat, and log both business order and cited links.
 
 A buyer who doesn't know you yet can't type your business name. They describe a need: a service in their town, something urgent, a budget, a special requirement, or two options they are weighing. The fifteen questions below cover those five situations, three examples each, written for different kinds of local business.
 
@@ -55,7 +67,7 @@ The buyer already has names and wants help choosing. These questions name you, s
 
 ## Write the answers down
 
-Copy this sheet into a spreadsheet. Put the question you actually asked in the second column, since your version will differ from the example. Write down every business named, in the order given, then your own position, or "not named". Add a row for each second run.
+Copy this sheet into a spreadsheet. Put the question you actually asked in the second column, since your version will differ from the example. Write down every business named, in the order given, then your own position, or "not named". Add a row for each second run, and repeat the sheet in Gemini if you want a second assistant (see [Google's guide to sources in Gemini](https://support.google.com/gemini/answer/14143489?hl=en)).
 
 <figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Results sheet">
@@ -85,14 +97,24 @@ Copy this sheet into a spreadsheet. Put the question you actually asked in the s
 
 ## Reading the sheet
 
+### How to benchmark your 12 discovery prompts
+
+Count prompts 1 to 12 separately from prompts 13 to 15, because the last three include your business name:
+
+- **0 to 2 unbranded mentions:** buyers describing needs in your category almost never hear about you yet. Start with the clearest missing facts on your own service pages.
+- **3 to 6 unbranded mentions:** you appear for general queries but drop out when buyers add constraints like urgency, price or specialty. Fix the missing requirement sections first.
+- **7 or more unbranded mentions:** check your position and whether the links point to your own site or a third-party directory. See [AI brand mentions vs. citations](/blog/ai-brand-mentions-vs-citations/) to sort those links.
+
+### What to inspect next
+
 - **Group the rows by situation.** If you come up for service and place but never for special requirements, the gap is likely in what your pages, or the pages that cite you, say about those requirements.
 - **Look at who keeps appearing.** A competitor named in most rows is the one to study first.
 - **Open the links.** They show which pages ChatGPT relied on: a competitor's site, a directory, an article. [Which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/) explains what to check on each.
 
-Fifteen questions on one day are a sample. Answers vary between runs, between assistants and between buyers, so repeat the sheet before you draw conclusions from a single row.
+Fifteen questions on one day are a sample. Answers vary between runs, between assistants and between buyers, so repeat the sheet before you draw conclusions from a single row. If you have claimed your listing inside ChatGPT, [how to read ChatGPT Business Hub Insights](/blog/how-to-read-chatgpt-business-hub-insights/) shows how to turn its 28-day topics into prompts for this sheet.
 
 ## Let us ask the questions
 
-The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, and turns the answers into a score from 0 to 100, with one score per model. Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report. The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, and turns the answers into a deterministic score from 0 to 100, with one score per model (see [how GEOX calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can weigh DIY testing against the report in [manual check vs. GEOX](/compare/manual-ai-visibility-check/). The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

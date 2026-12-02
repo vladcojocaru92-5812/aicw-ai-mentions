@@ -2,33 +2,59 @@
 title: How to Read Your ChatGPT Business Hub Insights
 description: What mentions, website clicks and discovery topics in ChatGPT's Business Hub show over the past 28 days, and how to turn a topic into buyer questions.
 published: 2026-11-30
+updated: 2026-12-02
 verified: 2026-11-30
+faq:
+  - q: "Does claiming my business in ChatGPT Business Hub improve my AI visibility?"
+    a: "No. OpenAI's help documentation states plainly that claiming your business does not change your visibility in ChatGPT and does not give you control over its recommendations. It lets you verify accurate details and view 28-day Insights."
+  - q: "Why are my ChatGPT Business Hub Insights numbers blank?"
+    a: "OpenAI lists three causes for blank Insights numbers: activity has not reached the reporting threshold, data is still being collected, or reporting is not available. A blank field does not necessarily mean zero appearances."
+  - q: "Can ChatGPT Business Hub show me the exact prompts buyers typed?"
+    a: "No. OpenAI states that businesses do not receive individual prompts or user conversations. Discovery topics only show broad themes across answers that already mentioned or cited your business."
+  - q: "Who can claim a local business in ChatGPT Business Hub?"
+    a: "According to OpenAI's help page (read November 30, 2026), ecommerce and online service businesses can claim their business, while local stores and restaurants can currently only claim an existing U.S. listing, and Insights require an identity check with Persona."
 related:
   - /blog/chatgpt-prompts-to-test-local-business-visibility/
   - /blog/ai-brand-mentions-vs-citations/
   - /blog/chatgpt-recommends-my-competitor/
 ---
 
-ChatGPT's Business Hub lets you claim your business in ChatGPT and see Insights: how often it came up over the past 28 days, how many people clicked through to your website, and which topics those answers were about. This guide explains what each of those counts, what they can't show you, and how to use a topic to run your own check.
+ChatGPT's Business Hub Insights report three 28-day metrics for claimed businesses: mentions, website clicks and discovery topics. They only reflect answers where ChatGPT already surfaced your business, never individual buyer prompts or the questions where competitors appeared instead, so the fastest way to act on Insights is turning your best discovery topic into live buyer test questions.
 
-Everything below about Business Hub comes from [OpenAI's help page on setting up your business in ChatGPT](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt), read on November 30, 2026. The feature may change, so check the page for the current rules.
+This guide explains what each metric counts, what Business Hub cannot show you, and how to inspect the businesses and cited sources behind a topic. Everything below about Business Hub comes from [OpenAI's help page on setting up your business in ChatGPT](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt), read on November 30, 2026. The feature may change, so check the page for the current rules.
 
 ## Who can see Insights
+
+### Eligibility
 
 According to OpenAI, you can claim a business if you own it or are authorized to represent it, and you don't need an Ads account. Availability depends on where the business is and what kind it is:
 
 - **Online businesses.** Ecommerce and online service businesses can claim their business.
 - **Local stores and restaurants.** For now, they can only claim an existing U.S. listing.
 
+### Verification steps
+
 To claim, OpenAI's steps are: sign in to ChatGPT, open **Business Hub** from the sidebar, search for your business, select the matching listing and verify it by one of the methods offered (business phone, business email, website domain or a Shopify store). Insights also require an identity check with Persona. Once that is done, open your business in Business Hub and select **Insights**.
 
 ## The three numbers
 
-Insights show activity added up over the past 28 days. OpenAI describes three things:
+Insights show activity added up over the past 28 days. OpenAI describes three metrics:
 
-- **Mentions.** For an online business, a mention counts when ChatGPT references the business's website. In OpenAI's words, "The brand name alone doesn't count." For a local business, a mention counts when ChatGPT shows a result for that location, even if the person doesn't open the listing or visit the site.
-- **Website clicks.** How often people clicked through to your website.
-- **Discovery topics.** Common themes in the ChatGPT answers that mentioned or cited your business. OpenAI notes that these themes "don't reveal individual prompts or directly measure customer intent."
+<figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ChatGPT Business Hub Insights metrics">
+<table>
+<thead><tr><th>Metric (28 days)</th><th>What it counts</th><th>What it leaves out</th></tr></thead>
+<tbody>
+<tr><td>Mentions</td><td>Online: when ChatGPT references your website (brand name alone does not count). Local: when ChatGPT shows a result for that location</td><td>Your rank in the list, and answers where a competitor appeared instead</td></tr>
+<tr><td>Website clicks</td><td>How often people clicked through to your website from ChatGPT</td><td>Buyers who read your name and searched or called without clicking</td></tr>
+<tr><td>Discovery topics</td><td>Common themes across answers that mentioned or cited your business</td><td>Exact buyer prompts, customer intent and missed topics</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>Summary of Business Hub Insights definitions from OpenAI's help documentation, read November 30, 2026.</figcaption>
+</figure>
+
+Notice the distinction in OpenAI's own wording for online businesses: "The brand name alone doesn't count." A brand name without a linked page behaves differently from a linked citation, which [AI brand mentions vs. citations](/blog/ai-brand-mentions-vs-citations/) breaks down with examples.
 
 A blank number doesn't mean nothing happened. OpenAI lists three reasons it can be blank: activity hasn't reached the reporting threshold, the data is still being collected, or reporting isn't available. The page doesn't say what the threshold is or how often the numbers refresh.
 
@@ -57,11 +83,15 @@ The topic in this example is invented. Use the exact topics your own Insights sh
 
 ## Inspect the businesses and sources in each answer
 
-Ask each question in a Temporary Chat set to Unpersonalized, twice, and record two things from every answer.
+Ask each question in a Temporary Chat set to Unpersonalized, twice (following [our step-by-step ChatGPT check guide](/blog/how-to-check-if-chatgpt-recommends-your-business/)), and record two things from every answer.
 
-**The businesses, in order.** Note whether you are named and where. If you appear for the first question but not the second, the gap is likely in what your pages, or the pages that cite you, say about the requirement.
+### 1. The businesses, in order
 
-**The sources.** When ChatGPT searches the web, it links the pages it used. Sort them into your own pages, competitors' pages, directories and articles. Each kind needs a different fix, and [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/) goes through them one by one.
+Note whether you are named and where. If you appear for the first question but not the second, the gap is likely in what your pages, or the pages that cite you, say about the requirement.
+
+### 2. The sources, by kind
+
+When ChatGPT searches the web, it links the pages it used. Sort them into your own pages, competitors' pages, directories and articles. Each kind needs a different fix, and [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/) goes through them one by one.
 
 <figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Example inspection">
@@ -90,6 +120,6 @@ So a claimed profile gives you accurate details and a view of the answers you ar
 
 ## Check the questions you don't appear in
 
-The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, whether or not your business comes up in the answers, and turns them into a score from 0 to 100, with one score per model. Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report. The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free GEOX check asks two models, GPT-5.4 Nano and Gemini 3 Flash, the questions a buyer in your category would ask, whether or not your business comes up in the answers, and turns them into a deterministic score from 0 to 100, with one score per model (see [how GEOX calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can see how GEOX stacks up against other tools in [AI visibility tools compared](/compare/). The check runs through the models' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

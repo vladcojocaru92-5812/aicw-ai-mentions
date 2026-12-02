@@ -3,6 +3,16 @@ title: "AI Brand Mentions vs. Citations: Three Examples Side by Side"
 seoTitle: "AI Brand Mentions vs. Citations: 3 Examples"
 description: "Three annotated AI answers: named and linked, named but linked to a directory, cited but not named. What each tells the owner and which page to check."
 published: 2026-11-30
+updated: 2026-12-02
+faq:
+  - q: "What is the difference between an AI brand mention and an AI citation?"
+    a: "A mention means the AI assistant writes your business name in the answer text. A citation means it links one of your web pages as a source. You can get a mention with no link to your site, or a link with no brand name in the answer."
+  - q: "What is a ghost citation in AI search?"
+    a: "A ghost citation happens when an AI model cites your page as a source for general facts or advice, but never names your business in its recommendation. Kevin Indig coined the term in collaboration with Semrush's June 2026 study."
+  - q: "Why does ChatGPT cite a directory instead of my own website?"
+    a: "Usually because the directory states the specific fact the buyer asked about, such as walk-in availability, category tags or hours, in a structure the model could retrieve while your own site omitted or buried that detail."
+  - q: "Does adding FAQ JSON-LD schema guarantee an AI citation?"
+    a: "No. Schema helps machines read structured Q&A content, and it must match visible text on the page, but AI models still choose among competing pages and third-party sources."
 related:
   - /blog/chatgpt-recommends-my-competitor/
   - /blog/how-to-check-if-chatgpt-recommends-your-business/
@@ -92,6 +102,12 @@ Below are three answers for a made-up bakery, one of each kind. Under each: what
 
 To sort your own answers this way, ask buyer questions as described in [how to check if ChatGPT recommends your business](/blog/how-to-check-if-chatgpt-recommends-your-business/), and note for every answer whether you are named and where each link goes.
 
+## Which matters more: an AI mention or a citation?
+
+If you had to pick one for a local or service business, **a mention gets you onto the buyer's shortlist first**, because many people read the AI answer and search your name or call directly without clicking a footnote. **A citation controls where the buyer goes when they do click** and proves to the model that your own website holds the authoritative facts.
+
+The best outcome is Example 1: named early in the answer and linked to your own service page. When a competitor gets both and you do not, follow the checklist in [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/). Inside GEOX, both signals count separately: mentions vs. the top brand carry 35% of the score and cited sources carry 20% (see [how GEOX calculates your score](/methodology/)).
+
 ## What the $9 report gives you to edit
 
 The repair report sorts the scan’s answers into findings and matches paste-ready files to them. The facts stay yours to fill in. Here is one finding from a sample report for the same made-up bakery, and one entry from the file that goes with it, as the report prints them.
@@ -119,7 +135,7 @@ The repair report sorts the scan’s answers into findings and matches paste-rea
 <figcaption>Excerpt from a repair report generated for a made-up bakery from an invented scan. The file has one entry for each of the first five scanned questions.</figcaption>
 </figure>
 
-The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, the findings in order, and one brief to paste into an AI editor or hand to a developer. See [what each report costs](/#pricing).
+The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, the findings in order, and one brief to paste into an AI editor or hand to a developer. See [what each report costs](/#pricing), or compare GEOX with Semrush's toolkit in [Semrush AI Visibility Toolkit vs. GEOX](/compare/semrush-ai-visibility/).
 
 ## Start with the free score
 
