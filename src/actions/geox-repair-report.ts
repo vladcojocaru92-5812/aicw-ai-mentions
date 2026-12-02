@@ -9,7 +9,10 @@
  * creates a project on the geox_repair preset (4 engines x 2 runs), runs the scan, classifies the answers,
  * writes the actions (geox-repair.ts) and renders the report. It prints one line on stdout:
  *
- *   AICW_GEOX_REPAIR:{"project","report","cost"}
+ *   AICW_GEOX_REPAIR:{"project","report","cost","missing"}
+ *
+ * missing counts the answers the scan could not get (of 6 questions x 4 engines x 2 runs); the report shows
+ * them as "No answer". Rerun with --project before delivery to fetch them.
  *
  * --project reruns an existing project: the scan fetches only the answers it does not have yet, into the
  * project's date (any day), then the analysis and the report run again. A second call without --project
@@ -26,7 +29,7 @@ import { DATE_FOLDER_NAME_PATTERN_REGEX, GET_ANSWERS_DIR_FOR_QUESTION, QUESTIONS
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, loadDataJs, saveDataJs } from '../utils/project-utils.js';
 import { askJson, normalizeDomain, readSiteFacts, SiteFacts } from '../utils/geox-site.js';
-import { ACTIONS_MODEL, analyzeRepair, Ask, CLASSIFY_MODEL, loadRepairInput } from '../utils/geox-repair.js';
+import { ACTIONS_MODEL, analyzeRepair, Ask, CLASSIFY_MODEL, loadRepairInput, REPAIR_ENGINES, RUNS } from '../utils/geox-repair.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CLI = path.join(HERE, '..', '..', 'bin', 'aicw-ai-mentions.js');
@@ -140,7 +143,8 @@ async function main(): Promise<void> {
 
   // Answers cost what their answer.json says; extraction runs inside the scan and is not counted here.
   const answersCost = input.answers.reduce((sum, a) => sum + (a.cost ?? 0), 0);
-  console.log(`AICW_GEOX_REPAIR:${JSON.stringify({ project, report: path.join(REPORT_DIR(project), 'index.html'), cost: Number((cost + answersCost).toFixed(4)) })}`);
+  const missing = input.questions.length * REPAIR_ENGINES.length * RUNS - input.answers.length;
+  console.log(`AICW_GEOX_REPAIR:${JSON.stringify({ project, report: path.join(REPORT_DIR(project), 'index.html'), cost: Number((cost + answersCost).toFixed(4)), missing })}`);
 }
 
 main().catch(error => fail(error?.message ?? String(error)));
