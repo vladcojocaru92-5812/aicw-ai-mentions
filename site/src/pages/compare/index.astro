@@ -6,15 +6,23 @@ import EntryList from '../../components/EntryList.astro';
 const comparisons = await getCollection('compare');
 ---
 
-<Base title="AI Visibility Checkers Compared for Small Businesses | GEOX" description="How GEOX compares with other AI visibility tools for small businesses: what each one checks, how often, what it costs and who it suits.">
+<Base title="AI Visibility Tools Compared for Small Businesses | GEOX" description="Compare our $9 AI visibility repair report with five tools and a manual check. See a sample edit and decide whether the free options cover what you need.">
   <main class="wrap reading">
     <header class="post-head">
       <h1 class="headline">AI visibility tools <span class="h-2">compared</span></h1>
-      <p class="lead">Each comparison says what we checked, when, and where the other tool is the better fit. Prices carry the date we read them.</p>
+      <p class="lead">Several tools can tell you for free whether AI mentions your business. Our $9 repair report takes the buyer questions you missed and shows you which page to edit first.</p>
     </header>
 
     <div class="index-list">
-      <EntryList heading="Comparisons" base="/compare/" entries={comparisons} />
+      <EntryList heading="Which check fits your business?" base="/compare/" entries={comparisons} />
+    </div>
+    <p class="comparison-link">We make the repair report. The tool comparisons use the vendors’ published descriptions and prices. Each article links to its sources.</p>
+    <div class="compare-offer">
+      <div class="compare-actions">
+        <a class="btn" href="/?plan=repair#check">See my score and report options</a>
+        <a href="/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit">See a sample finding</a>
+      </div>
+      <p class="fine">See your free score first, then choose your report on the results page.</p>
     </div>
   </main>
 </Base>

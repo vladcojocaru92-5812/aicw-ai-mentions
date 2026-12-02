@@ -118,6 +118,6 @@ The TODO is deliberate: the report can tell you which question to answer and whe
 
 ## Start with the free score
 
-The free GEOX check asks GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask and emails you a score from 0 to 100 within a few hours. The score takes into account how often you are named, how early, and which sources the models cite. The check runs through the models’ APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free GEOX check asks GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask and shows your score from 0 to 100 on the results page. The score takes into account how often you are named, how early, and which sources the models cite. The check runs through the models’ APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

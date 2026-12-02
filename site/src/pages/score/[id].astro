@@ -1,0 +1,142 @@
+---
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import { readCheck, verdict } from '../../lib/check.ts';
+
+export const prerender = false;
+
+const check = await readCheck(env.DB, Astro.params.id ?? '', import.meta.env.DEV);
+if (!check) return new Response(null, { status: 404 });
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const { id, domain, status, result } = check;
+// Long domains break after a dot, not mid-word.
+const labels = domain.split('.');
+const score = result?.overall ?? 0;
+// One pixel per point, lit in reading order, so the score can be counted in rows of ten.
+const pixels = Array.from({ length: 100 }, (_, i) => ({ x: i % 10, y: Math.floor(i / 10), on: status === 'done' && i < score }));
+const engines: [string, number | null][] = result ? Object.entries(result.perEngine) : [['GPT-5.4 Nano', null], ['Gemini 3 Flash', null]];
+const percent = (weight: number) => `${Math.round(weight * 100)}%`;
+
+// The offer the visitor clicked on the landing leads; the repair report otherwise.
+const lead = Astro.url.searchParams.get('plan') === 'beat' ? 'beat' : 'repair';
+const offers = [
+  { plan: 'repair', name: 'Your AI visibility repair report', amount: '$9', button: 'Get my repair report for $9', text: 'The answers and sources behind your score, a prioritized plan for your website and a ready-to-use editing brief.' },
+  { plan: 'beat', name: 'Beat Them report', amount: '$19', button: 'Get Beat Them for $19', text: 'Everything in the repair report, plus a side-by-side with up to three competitors the models named, the sites that send buyers their way, and a plan for closing the gap.' },
+];
+---
+
+<Base title={`${domain}: AI visibility score | GEOX`} noindex>
+  <main>
+    <section class="wrap hero result" aria-labelledby="headline">
+      <div class="result-copy">
+        <h1 id="headline" class="display"><span class="result-domain">{labels.map((label, i) => <>{i > 0 && <>.<wbr /></>}{label}</>)}</span> <span class="hero-line">in <span class="h-2">AI recommendations</span></span></h1>
+
+        {status === 'running' && (
+          <p class="lead" role="status">We’re asking GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
+        )}
+
+        {status === 'failed' && (
+          <>
+            <p class="lead" role="alert">We couldn’t finish the check for {domain}. Try again in a minute.</p>
+            <form class="again" method="post" action="/api/check">
+              <input type="hidden" name="domain" value={domain} />
+              <button class="btn" type="submit">Check again</button>
+            </form>
+          </>
+        )}
+
+        {result && (
+          <>
+            <p class="lead">We asked GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
+            <table class="parts">
+              <caption class="label">What makes up your score</caption>
+              <thead><tr><th scope="col">Part</th><th scope="col">Weight</th><th scope="col">Score</th></tr></thead>
+              <tbody>
+                {result.breakdown.map((part) => (
+                  <tr><th scope="row">{part.label}</th><td>{percent(part.weight)}</td><td>{part.value}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="fine parts-note">Each part is scored from 0 to 100. Weighted together, they make your {score}.</p>
+          </>
+        )}
+      </div>
+
+      <div class="result-figure">
+        <figure class="score" aria-label={result ? `AI visibility score for ${domain}: ${score} out of 100, ${verdict(score)}` : `AI visibility score for ${domain}`}>
+          <svg class:list={['honey', { 'scan-loop': status === 'running' }]} viewBox="0 0 160 160" aria-hidden="true">
+            <defs><path id="score-pixel" d="M8 .5 15 4.4v7.2L8 15.5 1 11.6V4.4Z" /></defs>
+            {pixels.map(({ x, y, on }) => (
+              <use href="#score-pixel" x={x * 16} y={y * 16} class={on ? 'on' : undefined} style={`--delay:${x * 65 + y * 32}ms`} />
+            ))}
+          </svg>
+          <div class="score-info">
+            <div class="score-head"><span>AI visibility</span><span class="result-domain">{labels.map((label, i) => <>{i > 0 && <>.<wbr /></>}{label}</>)}</span></div>
+            {result && <p class="verdict">{verdict(score)} <small>{score}/100</small></p>}
+            {status === 'running' && <p class="verdict">Checking <small>about a minute</small></p>}
+            {status === 'failed' && <p class="verdict">No score <small>check failed</small></p>}
+            {status !== 'failed' && (
+              <dl class="engines">
+                {engines.map(([name, value]) => <><dt>{name}</dt><dd>{value ?? <span class="muted">Asking</span>}</dd></>)}
+              </dl>
+            )}
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    {result && (
+      <section class="section" aria-labelledby="report">
+        <div class="wrap">
+          <h2 id="report" class="headline">The answers behind <span class="h-2">your {score}</span></h2>
+          <p class="lead">Your free score counts what the models said. A report shows it: the questions, the answers, the pages they cited and the first edit worth making on your website.</p>
+
+          <form class="paper prices order" method="post" action="/api/request">
+            <label class="order-email">Email for your report
+              <input name="email" type="email" required maxlength="254" placeholder="you@yourbrand.com" autocomplete="email" />
+            </label>
+            <input type="hidden" name="domain" value={domain} />
+            <input type="hidden" name="check" value={id} />
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            {offers.map((offer) => (
+              <div class:list={['price', { featured: offer.plan === lead }]}>
+                <div class="price-line"><h3>{offer.name}</h3><span class="amount">{offer.amount}</span></div>
+                <p>{offer.text} {offer.plan === 'beat' && <a href="/sample/beat-them/">See a sample page</a>}</p>
+                <button class:list={['btn', { ghost: offer.plan !== lead }]} type="submit" name="plan" value={offer.plan}>{offer.button}</button>
+              </div>
+            ))}
+            <p class="prices-note">One brand per report. You pay once, nothing renews.</p>
+          </form>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <script is:inline slot="end" define:vars={{ id, status }}>
+    // While the engine scans, ask every few seconds; once the check is done or failed, reload to show it.
+    if (status === 'running') {
+      const poll = async () => {
+        try {
+          const res = await fetch(`/api/check/${id}`, { cache: 'no-store' });
+          if ((await res.json()).status !== 'running') return location.reload();
+        } catch {}
+        setTimeout(poll, 3000);
+      };
+      setTimeout(poll, 3000);
+    }
+
+    // A finished score plays the landing's diagonal scan once, then rests on the lit points.
+    const matrix = document.querySelector('.honey');
+    if (status === 'done' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      matrix.classList.add('scan-pending');
+      requestAnimationFrame(() => matrix.classList.replace('scan-pending', 'scanning'));
+    }
+
+    // One order per press: the buttons wait while the form sends, and wake again if the visitor comes back.
+    const order = document.querySelector('.order');
+    // Disabled after the event, or the pressed button (and its plan) would drop out of the sent form.
+    order?.addEventListener('submit', () => setTimeout(() => order.querySelectorAll('[type=submit]').forEach((b) => { b.disabled = true; })));
+    addEventListener('pageshow', () => order?.querySelectorAll('[type=submit]').forEach((b) => { b.disabled = false; }));
+  </script>
+</Base>

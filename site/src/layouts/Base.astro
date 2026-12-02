@@ -12,6 +12,7 @@ const { title, description, noindex = false } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const path = Astro.url.pathname;
 const blogCurrent = path === '/blog/' ? 'page' : path.startsWith('/blog/') ? 'true' : undefined;
+const compareCurrent = path === '/compare/' ? 'page' : path.startsWith('/compare/') ? 'true' : undefined;
 ---
 
 <html lang="en">
@@ -38,6 +39,7 @@ const blogCurrent = path === '/blog/' ? 'page' : path.startsWith('/blog/') ? 'tr
         </a>
         <nav aria-label="Main navigation">
           <a href="/blog/" aria-current={blogCurrent}>Blog</a>
+          <a href="/compare/" aria-current={compareCurrent}>Compare</a>
           <a href="/#pricing">Pricing</a>
           <a class="btn pill" href="/#check" data-plan="free">Free check</a>
         </nav>
@@ -82,7 +84,7 @@ const blogCurrent = path === '/blog/' ? 'page' : path.startsWith('/blog/') ? 'tr
           cells = [];
           // Tiles stay out from under text: every text block clears its own patch of floor.
           const box = canvas.getBoundingClientRect();
-          const holes = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dl, summary, .btn, .honey, .score-head)')].map((e) => e.getBoundingClientRect())
+          const holes = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dl, summary, table, .btn, .honey, .score-head)')].map((e) => e.getBoundingClientRect())
             .filter((b) => b.bottom > box.top && b.top < box.bottom)
             .map((b) => [b.left - box.left, b.top - box.top, b.right - box.left, b.bottom - box.top]);
           // Distance from a tile to the nearest text block: tiles thin out over 28px and stop 10px short of it.

@@ -22,7 +22,7 @@ GEOX asks AI models the questions a buyer would ask in the owner's category, rec
 - a $9 repair report: the questions, answers and cited pages behind the score, findings in order, one brief to paste into an AI editor or hand to a developer, and paste-ready files matched to the findings (llms.txt, robots.txt rules for AI crawlers, FAQ markup, meta titles and descriptions);
 - a $19 Beat Them report: everything in the repair report plus a side-by-side with up to three competitors the models named, their cited pages and domains, the third-party sites that send buyers to them, and a plan to close the gap.
 
-Success: the visitor leaves their website and email for the free score, then buys the repair report.
+A visitor enters their website, views the free score on the page and can buy either report there.
 
 ## Positioning
 
@@ -30,7 +30,7 @@ Every number and finding traces back to a real AI answer the owner can read. The
 
 ## Operating Context
 
-- Free score is delivered by email as a link "within a few hours"; scans are run by hand at first (concierge), automated later.
+- The free check only asks for a website. The results page shows the score and both one-time report offers.
 - The scan uses model APIs (currently 2 engines: GPT-5.4 Nano and Gemini 3 Flash with web search), so a buyer's own chat can show a different answer.
 - The owner applies the edits themselves, with an AI editor, or through a developer.
 

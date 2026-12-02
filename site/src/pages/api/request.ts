@@ -10,8 +10,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   if (!parsed.ok) return new Response(parsed.error, { status: 400 });
 
   if (!parsed.spam) {
-    const { brand, domain, email, plan } = parsed.value;
-    await env.DB.prepare('INSERT INTO requests (brand, domain, email, plan) VALUES (?, ?, ?, ?)').bind(brand, domain, email, plan).run();
+    const { brand, domain, email, plan, checkId } = parsed.value;
+    await env.DB.prepare('INSERT INTO requests (brand, domain, email, plan, check_id) VALUES (?, ?, ?, ?, ?)').bind(brand, domain, email, plan, checkId).run();
   }
   return redirect('/thanks', 303);
 };

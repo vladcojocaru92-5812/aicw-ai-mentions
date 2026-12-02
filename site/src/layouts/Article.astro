@@ -14,6 +14,7 @@ const { title, description, published, updated } = entry.data;
 const split = title.match(/^(.+?(?::|[a-z]{3}\.))\s+(.+)$/);
 const [first, second] = split ? [split[1], split[2]] : [title, ''];
 const { Content } = await render(entry);
+const isComparison = entry.collection === 'compare';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -32,6 +33,7 @@ const schema = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main class="wrap reading">
     <header class="post-head">
+      {isComparison && <p class="compare-back"><a href="/compare/">All comparisons</a></p>}
       <h1 class="headline">{first} {second && <span class="h-2">{second}</span>}</h1>
       <p class="lead">{description}</p>
       <p class="fine">
@@ -42,6 +44,9 @@ const schema = {
 
     <article class="prose">
       <Content />
+      {isComparison && (
+        <p><a href="/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit">See a sample finding from the $9 repair report</a></p>
+      )}
     </article>
   </main>
 

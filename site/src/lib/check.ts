@@ -1,0 +1,57 @@
+// A free check: created by POST /api/check, shown on /score/<id>, filled in by the engine.
+export type Part = { key: string; label: string; value: number; weight: number };
+// Same shape as VisibilityScore in src/utils/visibility-score.ts, with engines keyed by display name.
+export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[] };
+export type Check = { id: string; domain: string; status: 'running' | 'done' | 'failed'; result: Score | null; created_at: string };
+
+// 128 random bits: the id is the only key to a score page, so it must not be guessable.
+export const newCheckId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+export const isCheckId = (id: string) => /^[0-9a-f]{32}$/.test(id);
+
+// Copied from scoreVerdict() in src/utils/report-score.ts; keep the bands in step with the report.
+export function verdict(overall: number): string {
+  if (overall < 25) return 'Invisible';
+  if (overall < 50) return 'Weak';
+  if (overall < 75) return 'Present';
+  return 'Strong';
+}
+
+// ponytail: the engine container is not wired yet (geox.md 2.3). Until it is, dev fills a check with a made-up
+// score after a few seconds and production lets it fail after the wait below. Replace with the container's result.
+const STUB_AFTER_MS = 6_000;
+const GIVE_UP_AFTER_MS = 5 * 60_000;
+
+export async function readCheck(db: D1Database, id: string, dev: boolean): Promise<Check | null> {
+  if (!isCheckId(id)) return null;
+  const row = await db.prepare('SELECT id, domain, status, result, created_at FROM checks WHERE id = ?').bind(id).first<Omit<Check, 'result'> & { result: string | null }>();
+  if (!row) return null;
+  const check: Check = { ...row, result: row.result ? JSON.parse(row.result) : null };
+  if (check.status !== 'running') return check;
+
+  const age = Date.now() - Date.parse(`${check.created_at.replace(' ', 'T')}Z`);
+  if (dev && age > STUB_AFTER_MS) return finish(db, check, 'done', stubScore(check.domain));
+  if (age > GIVE_UP_AFTER_MS) return finish(db, check, 'failed', null);
+  return check;
+}
+
+async function finish(db: D1Database, check: Check, status: Check['status'], result: Score | null): Promise<Check> {
+  await db.prepare('UPDATE checks SET status = ?, result = ? WHERE id = ?').bind(status, result && JSON.stringify(result), check.id).run();
+  return { ...check, status, result };
+}
+
+// Dev only: the same domain always gets the same made-up score, built like the engine's (weighted parts).
+export function stubScore(domain: string): Score {
+  let h = 0;
+  for (const c of domain) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const pick = (max: number) => { h = (h * 1103515245 + 12345) >>> 0; return h % (max + 1); };
+  const breakdown: Part[] = [
+    { key: 'mentions', label: 'Mentions vs top brand', value: pick(90), weight: 0.35 },
+    { key: 'position', label: 'Appearance position', value: pick(100), weight: 0.25 },
+    { key: 'coverage', label: 'Engine coverage', value: [0, 50, 100][pick(2)], weight: 0.2 },
+    { key: 'citations', label: 'Cited sources vs top brand', value: pick(70), weight: 0.2 },
+  ];
+  const overall = Math.round(breakdown.reduce((sum, p) => sum + p.value * p.weight, 0));
+  const spread = pick(20) - 10;
+  const clamp = (n: number) => Math.max(0, Math.min(100, n));
+  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Gemini 3 Flash': clamp(overall + spread) }, breakdown };
+}

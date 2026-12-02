@@ -40,26 +40,23 @@ const models = [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude'
 const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 ---
 
-<Base title="Free AI Visibility Checker for Small Businesses | GEOX" description="Free AI visibility checker for small businesses. We ask GPT and Gemini the questions your buyers ask and email you a 0–100 score within a few hours.">
+<Base title="Free AI Visibility Checker for Small Businesses | GEOX" description="Free AI visibility checker for small businesses. We ask GPT and Gemini the questions your buyers ask and show your 0–100 score and report options on the page.">
   <main>
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
         <h1 id="headline" class="display">Does your brand show up <span class="hero-line">in <span class="h-2">AI recommendations?</span></span></h1>
         <p class="lead">See how often ChatGPT and Gemini mention your business and which brands they recommend alongside yours.</p>
 
-        <form id="check" class="paper slip" method="post" action="/api/request">
+        <form id="check" class="paper slip" method="post" action="/api/check">
           <p class="slip-title label" id="slip-title" hidden></p>
           <label>Your website
             <input name="domain" required maxlength="253" pattern=".*\..*" placeholder="yourbrand.com" inputmode="url" autocomplete="url" title="A website address, like yourbrand.com" />
-          </label>
-          <label>Email
-            <input name="email" type="email" required maxlength="254" placeholder="you@yourbrand.com" autocomplete="email" />
           </label>
           <input type="hidden" name="plan" value="free" />
           <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div class="slip-send">
             <button class="btn" type="submit">Get my free score</button>
-            <p class="muted">We’ll email your score within a few hours.</p>
+            <p class="muted" role="status">See your score here. No email or account needed.</p>
           </div>
         </form>
       </div>
@@ -181,7 +178,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
             <p>Everything in the repair report, plus a side-by-side with up to three competitors the models named, the sites that send buyers their way, and a plan for closing the gap. <a href="/sample/beat-them/">See a sample page</a></p>
             <a class="btn ghost" href="#check" data-plan="beat">Get Beat Them for $19</a>
           </div>
-          <p class="prices-note">We send your free score first. To get a paid report, reply to that email.</p>
+          <p class="prices-note">See your free score, then choose a report on the same page.</p>
         </div>
       </div>
     </section>
@@ -210,7 +207,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
   <script is:inline slot="end">
     // Price buttons label the request with the offer they came from; without JS the form still sends a free check.
-    const titles = { free: '', repair: 'Repair report request · $9', beat: 'Beat Them request · $19' };
+    const titles = { free: '', repair: 'Free score, then the $9 repair report', beat: 'Free score, then the $19 Beat Them report' };
     // Other pages link here as /?plan=beat#check.
     const form = document.getElementById('check');
     const planTitle = document.getElementById('slip-title');
@@ -224,8 +221,13 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
     for (const link of document.querySelectorAll('a[data-plan]')) link.addEventListener('click', () => choose(link.dataset.plan));
     // One request per press: the button waits while the form sends, and wakes again if the visitor comes back.
     const send = form.querySelector('[type=submit]');
-    form.addEventListener('submit', () => { send.disabled = true; });
-    addEventListener('pageshow', () => { send.disabled = false; });
+    const status = form.querySelector('[role=status]');
+    const initialStatus = status.textContent;
+    form.addEventListener('submit', () => {
+      send.disabled = true;
+      status.textContent = 'Checking your website. Keep this page open for your score.';
+    });
+    addEventListener('pageshow', () => { send.disabled = false; status.textContent = initialStatus; });
 
     const matrix = document.querySelector('.honey');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
