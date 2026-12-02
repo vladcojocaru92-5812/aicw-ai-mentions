@@ -39,6 +39,8 @@ export interface SiteFacts {
   emails: string[];
   sameAs: string[];
   address: string | null;
+  /** The town of the address in JSON-LD (addressLocality); null when it does not say. */
+  city: string | null;
   hours: string[];
   jsonLdTypes: string[];
   /** The business's names in JSON-LD (Organization, LocalBusiness, MedicalBusiness...), in page order. */
@@ -260,6 +262,7 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
   const businessNames = new Set<string>();
   const people = new Set<string>();
   let address: string | null = null;
+  let city: string | null = null;
   for (const { html } of pages) {
     for (const m of html.matchAll(/href\s*=\s*["']tel:([^"']+)["']/gi)) phones.add(decodeURIComponent(m[1]).replace(/\s+/g, ' ').trim());
     for (const m of html.matchAll(/href\s*=\s*["']mailto:([^"'?]+)/gi)) emails.add(decodeURIComponent(m[1]).trim().toLowerCase());
@@ -273,6 +276,7 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
       for (const e of strings(n.email)) emails.add(e.replace(/^mailto:/i, '').toLowerCase());
       for (const s of strings(n.sameAs)) if (/^https?:\/\//.test(s)) sameAs.add(s);
       address ??= addressOf(n.address);
+      city ??= [n.address].flat().map((a: any) => (typeof a?.addressLocality === 'string' ? a.addressLocality.trim() : '')).find(Boolean) ?? null;
       if (!hours.length) hours.push(...hoursOf(n));
     }
   }
@@ -302,6 +306,7 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
     emails: [...emails],
     sameAs: [...sameAs],
     address,
+    city,
     hours,
     jsonLdTypes: [...types],
     businessNames: [...businessNames],

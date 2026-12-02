@@ -58,15 +58,18 @@ export function generateRepairHtml(repair: RepairData): string {
   const anchor = (qid?: string, engineId?: string) => `answer-${qIndex(qid) + 1}-${engines.findIndex(e => e.id === engineId) + 1}`;
   const answerLink = (qid?: string, engineId?: string) => `<a href="#${anchor(qid, engineId)}" class="text-indigo-600 dark:text-indigo-400">${esc(engineName(engineId))}, question ${qIndex(qid) + 1}</a>`;
   const find = (qid: string, engineId: string) => repair.answers.find(a => a.questionId === qid && a.engineId === engineId);
-  const expected = repair.questions.length * engines.length;
-  const named = repair.answers.filter(a => a.named).length;
-  const cited = repair.answers.filter(a => a.siteCited).length;
+  // The buyer questions; Beat Them's comparison questions name you, so they count only in the face-off.
+  const buyer = repair.questions.filter(q => q.kind !== 'comparison');
+  const onBuyer = repair.answers.filter(a => buyer.some(q => q.id === a.questionId));
+  const expected = buyer.length * engines.length;
+  const named = onBuyer.filter(a => a.named).length;
+  const cited = onBuyer.filter(a => a.siteCited).length;
   const lost = repair.actions.filter(a => a.group === 'pages').length;
 
   // ---- the sample and the headline ----
   const summary = section('repair-summary', 'fa-clipboard-check', 'Your AI visibility repair report', `
-            <p class="text-gray-800 dark:text-gray-200">We asked ${plural(engines.length, 'AI assistant')} ${plural(repair.questions.length, 'question')} a buyer would ask before knowing you: ${expected} answers, collected on ${esc(repair.scanDate)} for <strong>${esc(repair.brand)}</strong> (${esc(repair.domain)}).${repair.answers.length < expected ? ` ${repair.answers.length} of ${expected} answers came back; the others are marked "No answer".` : ''}</p>
-            <p class="mt-3 text-gray-800 dark:text-gray-200">You were <strong>named in ${named} of ${repair.answers.length} answers</strong>; ${cited} of the ${repair.answers.length} cited your site. ${lost ? `You were named in fewer than half of the answers to ${lost} of the ${plural(repair.questions.length, 'question')}: the actions below start there.` : 'You were named in at least half of the answers to every question.'}</p>
+            <p class="text-gray-800 dark:text-gray-200">We asked ${plural(engines.length, 'AI assistant')} ${plural(buyer.length, 'question')} a buyer would ask before knowing you: ${expected} answers, collected on ${esc(repair.scanDate)} for <strong>${esc(repair.brand)}</strong> (${esc(repair.domain)}).${onBuyer.length < expected ? ` ${onBuyer.length} of ${expected} answers came back; the others are marked "No answer".` : ''}</p>
+            <p class="mt-3 text-gray-800 dark:text-gray-200">You were <strong>named in ${named} of ${onBuyer.length} answers</strong>; ${cited} of the ${onBuyer.length} cited your site. ${lost ? `You were named in fewer than half of the answers to ${lost} of the ${plural(buyer.length, 'question')}: the actions below start there.` : 'You were named in at least half of the answers to every question.'}</p>
             ${muted(`Engines: ${engines.map(e => esc(e.name)).join(', ')}. Every answer is in full at the end of this report, dated, with the pages it cited.`)}`);
 
   // ---- results: question x engine ----
@@ -77,13 +80,13 @@ export function generateRepairHtml(repair: RepairData): string {
   };
   const results = section('repair-results', 'fa-table-cells', 'Where you were named', `
             ${muted('Named: the answer names you, a name your site goes by, or your domain. Absent: it does not. One answer per assistant and question, so read each cell as what that assistant said that day, not as a rate.')}
-            ${table(['Question', ...engines.map(e => e.name)], repair.questions.map(q => tr([
+            ${table(['Question', ...engines.map(e => e.name)], buyer.map(q => tr([
               `<span class="text-gray-500 mr-1">${qIndex(q.id) + 1}.</span><span class="text-gray-800 dark:text-gray-200">${esc(q.text)}</span>`,
               ...engines.map(e => cell(q.id, e.id)),
             ])).join(''))}`);
 
   // ---- who the answers name ----
-  const rivalRows = repair.questions.map(q => {
+  const rivalRows = buyer.map(q => {
     const answers = repair.answers.filter(a => a.questionId === q.id);
     const list = repair.namedInstead[q.id] ?? [];
     return tr([
@@ -207,12 +210,45 @@ export function generateRepairHtml(repair: RepairData): string {
             ${muted('The raw answers behind every count above, with the date, the engine and where the answer came from. Answers were collected through the providers\' APIs, which can differ from what a signed-in user sees in the app.')}
             ${answersHtml}`);
 
+  // ---- Beat Them: the 3 most named competitors, face to face ----
+  let beat = '';
+  if (repair.beat) {
+    const b = repair.beat;
+    const comparison = repair.questions.filter(q => q.kind === 'comparison');
+    const side = (engineIds: string[], answers: number, wins: boolean) => answers
+      ? (wins ? pill(`${engineIds.length} of ${answers}`, GREEN) : `<span class="whitespace-nowrap">${engineIds.length} of ${answers}</span>`)
+      : '<span class="text-xs text-gray-500">No answer</span>';
+    const board = b.board.map(row => {
+      const q = repair.questions.find(x => x.id === row.questionId);
+      return tr([
+        `<span class="text-gray-500 mr-1">${qIndex(row.questionId) + 1}.</span><span class="text-gray-800 dark:text-gray-200">${esc(q?.text ?? '')}</span>${q?.kind === 'comparison' ? ' <span class="text-xs text-gray-500">(comparison)</span>' : ''}`,
+        side(row.you, row.answers, row.winners.includes(repair.brand)),
+        ...b.rivals.map(r => side(row.rivals[r.name] ?? [], row.answers, row.winners.includes(r.name))),
+      ]);
+    }).join('');
+    const wins = (name: string) => b.board.filter(row => row.winners.length === 1 && row.winners[0] === name).length;
+    const pageList = (list: Array<{ url: string; where: Array<{ questionId: string; engineId: string }> }>) => `<ul class="mt-1 space-y-1">${list.map(x => `<li><span class="text-xs">${link(x.url, shortUrl(x.url))}</span> <span class="text-xs text-gray-500">cited in ${x.where.map(w => answerLink(w.questionId, w.engineId)).join(', ')}</span></li>`).join('')}</ul>`;
+    const cards = b.rivals.map(r => `
+            <article class="mt-4 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+                <h4 class="font-semibold text-gray-900 dark:text-white">${esc(r.name)}</h4>
+                <p class="mt-1 text-sm text-gray-800 dark:text-gray-200">Named in ${r.named} of ${onBuyer.length} answers to the buyer questions (you: ${named}). Named by the most assistants on ${plural(wins(r.name), 'question')} of ${b.board.length}, you on ${wins(repair.brand)}.</p>
+                <div class="mt-3 text-xs uppercase tracking-wide text-gray-500">Their pages the answers cited</div>
+                ${r.ownPages.length ? pageList(r.ownPages) : muted(r.site ? `No page of ${esc(r.site)} was cited.` : 'No page of their own site was cited: the answers took them from other sites.')}
+                <div class="mt-3 text-xs uppercase tracking-wide text-gray-500">Sources where they appear and you do not</div>
+                ${r.withoutYou.length ? pageList(r.withoutYou) + muted('Pages of other sites the answers cited and named them from, that do not name you or that we could not read.') : muted('Every page the answers named them from names you too.')}
+            </article>`).join('');
+    beat = section('repair-beat', 'fa-chess-knight', 'Beat them: your 3 most named competitors', `
+            ${muted(`The businesses the answers to the buyer questions named most often, face to face with you. ${comparison.length ? `We also asked ${plural(comparison.length, 'comparison question')} with the first of them (questions ${comparison.map(q => qIndex(q.id) + 1).join(' and ')}). ` : ''}Each cell: how many assistants named that business; green marks who most assistants named on that question.`)}
+            ${table(['Question', 'You', ...b.rivals.map(r => r.name)], board)}
+            ${cards}`);
+  }
+
   // ---- check again ----
   const recheck = section('repair-recheck', 'fa-rotate', 'Check again in 30 to 60 days', `
             <p class="text-gray-800 dark:text-gray-200">After your changes, ask the same ${plural(repair.questions.length, 'question')} on the same ${plural(engines.length, 'assistant')} and compare with this report (scan of ${esc(repair.scanDate)}). Answers from web search can change within days, as the pages they read change.</p>
             <ol class="mt-3 list-decimal pl-5 text-sm text-gray-800 dark:text-gray-200 space-y-1">${repair.questions.map(q => `<li>${esc(q.text)}</li>`).join('')}</ol>`);
 
-  return `${summary}${results}${actions}${rivals}${sources}${contact}${files}${recheck}${answers}
+  return `${summary}${results}${actions}${rivals}${beat}${sources}${contact}${files}${recheck}${answers}
         <script>
         window.geoxCopyBlock = window.geoxCopyBlock || function (btn) {
             var block = btn.closest('.geox-block');

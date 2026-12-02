@@ -36,12 +36,17 @@ export const GROUPS = {
 } as const;
 export type Group = keyof typeof GROUPS;
 
-/** A question as the free check's question writer gave it: the service it is about and that service's page. */
-export interface QuestionMeta { question: string; service?: string; page?: string }
+/**
+ * A question as the free check's question writer gave it: the service it is about and that service's page. Beat Them
+ * adds 2 comparison questions, filled in by code with the most named competitor.
+ */
+export interface QuestionMeta { question: string; service?: string; page?: string; kind?: 'comparison'; competitor?: string }
 
 export interface RepairQuestion {
   id: string;
   text: string;
+  /** A Beat Them comparison question: it names the business, so it counts only in the face-off. */
+  kind?: 'comparison';
   service?: string;
   /** The site's page about the question's service ("/servicii/burnout/"), when it has one. */
   page?: string;
@@ -117,6 +122,25 @@ export interface RepairFile {
   content: string;
 }
 
+export interface BeatRival {
+  name: string;
+  /** Answers to the buyer questions that name it. */
+  named: number;
+  /** Its own site: the cited host named after it ("dianapitei.com" for "Diana Pitei"). */
+  site?: string;
+  /** Pages of its own site the answers cited. */
+  ownPages: Array<{ url: string; where: Where[] }>;
+  /** Pages of other sites the answers cited and the extraction took it from, that do not name you. */
+  withoutYou: Array<{ url: string; where: Where[]; page: Exclude<PageCheck, 'names-you'> }>;
+}
+
+/** Beat Them ($19): the 3 most named competitors face to face with the business. */
+export interface BeatData {
+  rivals: BeatRival[];
+  /** Per question, the comparison ones last: the engines that named you and each rival, and who most engines named. */
+  board: Array<{ questionId: string; answers: number; you: string[]; rivals: Record<string, string[]>; winners: string[] }>;
+}
+
 export interface RepairData {
   brand: string;
   domain: string;
@@ -136,6 +160,8 @@ export interface RepairData {
   /** Business types the homepage already declares in JSON-LD. */
   siteTypes: string[];
   technical: TechnicalSummary;
+  /** Only with Beat Them comparison questions. */
+  beat?: BeatData;
 }
 
 export interface RepairInput {
@@ -286,7 +312,7 @@ export async function loadRepairInput(project: string, site: SiteFacts): Promise
   const meta: QuestionMeta[] = Array.isArray(config.geox_questions) ? config.geox_questions : [];
   const questions = (await readQuestions(project)).map(q => {
     const m = meta.find(x => words(String(x?.question ?? '')) === words(q.question));
-    return { id: q.folder, text: q.question, service: m?.service || undefined, page: m?.page || undefined };
+    return { id: q.folder, text: q.question, kind: m?.kind === 'comparison' ? 'comparison' as const : undefined, service: m?.service || undefined, page: m?.page || undefined };
   });
   const load = async (folder: string) => {
     const file = await getLatestCompiledFile(project, folder, date);
@@ -306,6 +332,14 @@ export async function loadRepairInput(project: string, site: SiteFacts): Promise
     geo: aggregated?.geoSignals ?? null,
     site,
   };
+}
+
+/** Competitors by the number of answers to the buyer questions that name them, most named first. */
+export function rankRivals(repair: Pick<RepairData, 'answers' | 'questions'>): Array<{ name: string; named: number; questionIds: string[] }> {
+  const buyer = new Set(repair.questions.filter(q => q.kind !== 'comparison').map(q => q.id));
+  const by = new Map<string, string[]>();
+  for (const a of repair.answers.filter(x => buyer.has(x.questionId))) for (const c of a.competitors) by.set(c, [...(by.get(c) ?? []), a.questionId]);
+  return [...by].map(([name, qs]) => ({ name, named: qs.length, questionIds: qs })).sort((a, b) => b.named - a.named);
 }
 
 // ---------- files ----------
@@ -368,7 +402,7 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   const onSite = (input.aggregated?.brands ?? []).filter((b: any) => (b.sources ?? []).some((s: any) => host(s?.url ?? '') === domain)).map((b: any) => String(b.value));
   // Its names: JSON-LD, people, brand, the score's subject and the entities taken from its own site, minus a category
   // and a city ("Psiholog Cluj-Napoca"). Those entities are still it, not a competitor.
-  const known = businessNames(site, input.brand, input.questions.flatMap(q => [q.text, q.service ?? '']), [...(score?.matched ? [score.subject] : []), ...onSite]);
+  const known = businessNames(site, input.brand, input.questions.filter(q => q.kind !== 'comparison').flatMap(q => [q.text, q.service ?? '']), [...(score?.matched ? [score.subject] : []), ...onSite]);
   const names = known.aliases;
   // The report names it by its short name, also for a project saved with a page title as its brand.
   const brand = known.display;
@@ -399,7 +433,8 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
       .filter(x => x.leaf.length && x.leaf.every(s => want.has(s)))
       .sort((a, b) => b.leaf.length - a.leaf.length || a.p.length - b.p.length)[0]?.p;
   };
-  const questions: RepairQuestion[] = input.questions.map(q => ({ ...q, page: pageFor(q) }));
+  const questions: RepairQuestion[] = input.questions.map(q => ({ ...q, page: q.kind === 'comparison' ? undefined : pageFor(q) }));
+  const buyer = questions.filter(q => q.kind !== 'comparison');
 
   const answers: ScoredAnswer[] = input.answers.map(a => ({
     ...a,
@@ -443,10 +478,13 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     }
   }
   const ranked = [...cited.values()].sort((a, b) => b.where.length - a.where.length || b.competitors.length - a.competitors.length);
-  const sources: Source[] = await mapPool(ranked.slice(0, MAX_SOURCES), 6, async s => {
-    const text = await readPage(s.url);
-    return { ...s, page: text === null ? 'unreadable' : namesYou(text) ? 'names-you' : 'does-not' };
-  });
+  // Each cited page is read once, for the sources table and for Beat Them.
+  const checks = new Map<string, Promise<PageCheck>>();
+  const check = (url: string) => {
+    if (!checks.has(url)) checks.set(url, readPage(url).then(text => (text === null ? 'unreadable' : namesYou(text) ? 'names-you' : 'does-not')));
+    return checks.get(url)!;
+  };
+  const sources: Source[] = await mapPool(ranked.slice(0, MAX_SOURCES), 6, async s => ({ ...s, page: await check(s.url) }));
 
   // ---- contact details the answers give for the business ----
   // Only from the rows and items that name it and no other business: a phone next to a rival's name is the rival's.
@@ -470,7 +508,7 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   }
 
   // ---- lost questions: named in fewer than half of their answers ----
-  const lost = questions
+  const lost = buyer
     .filter(q => of(q.id).length > 0 && of(q.id).filter(a => a.named).length * 2 < of(q.id).length)
     .sort((a, b) => of(a.id).filter(x => x.named).length - of(b.id).filter(x => x.named).length || namedInstead[b.id].length - namedInstead[a.id].length);
 
@@ -597,6 +635,32 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     });
   }
 
+  // ---- Beat Them: the 3 most named competitors, face to face (only once the comparison questions exist) ----
+  let beat: BeatData | undefined;
+  if (questions.some(q => q.kind === 'comparison')) {
+    const compact = (x: string) => fold(x).replace(/[^a-z0-9]/g, '');
+    const top = rankRivals({ answers, questions }).slice(0, 3);
+    const rivals: BeatRival[] = await Promise.all(top.map(async r => {
+      // Its own site: a cited host whose name holds its whole name run together ("mental-training.ro" for "Mental
+      // Training", "psihologdianapitei.ro" for "Diana Pitei"); not "psihologie.ro" for "Cabinet de Psihologie X".
+      const site = ranked.map(x => x.host).find(h => compact(r.name).length >= 5 && compact(label(h)).includes(compact(r.name)));
+      const ownPages = ranked.filter(x => x.host === site).map(x => ({ url: x.url, where: x.where }));
+      const elsewhere = ranked.filter(x => x.host !== site && x.competitors.includes(r.name)).slice(0, 10);
+      const withoutYou = (await mapPool(elsewhere, 6, async x => ({ url: x.url, where: x.where, page: await check(x.url) })))
+        .filter((x): x is BeatRival['withoutYou'][number] => x.page !== 'names-you');
+      return { name: r.name, named: r.named, ...(site ? { site } : {}), ownPages, withoutYou };
+    }));
+    const board = [...buyer, ...questions.filter(q => q.kind === 'comparison')].map(q => {
+      const qa = of(q.id);
+      const you = qa.filter(a => a.named).map(a => a.engineId);
+      const byRival = Object.fromEntries(rivals.map(r => [r.name, qa.filter(a => a.competitors.includes(r.name)).map(a => a.engineId)]));
+      const counts: Array<[string, number]> = [[brand, you.length], ...rivals.map(r => [r.name, byRival[r.name].length] as [string, number])];
+      const most = Math.max(...counts.map(c => c[1]));
+      return { questionId: q.id, answers: qa.length, you, rivals: byRival, winners: most > 0 ? counts.filter(c => c[1] === most).map(c => c[0]) : [] };
+    });
+    beat = { rivals, board };
+  }
+
   return {
     brand,
     domain,
@@ -612,5 +676,6 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     files: buildFiles(input, technical, siteTypes, lost),
     siteTypes,
     technical,
+    ...(beat ? { beat } : {}),
   };
 }

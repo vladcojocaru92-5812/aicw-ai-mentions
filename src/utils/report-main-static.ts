@@ -1196,7 +1196,8 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     // links and domains tables, cut from the template below). The raw data is in "Every answer, in full".
     const scoreHtml = repair ? '' : safeSection('visibility score', () => generateScoreHtml(data.score, bots));
     const solutionHtml = repair ? safeSection('repair report', () => generateRepairHtml(repair)) : '';
-    const battlecardsHtml = tier === 'beat'
+    // A repair report carries its own Beat Them section (report-repair.ts): the older battlecards show percentages and positions.
+    const battlecardsHtml = tier === 'beat' && !repair
       ? safeSection('battlecards', () => generateBattlecardsHtml(solutionContext))
       : '';
 
