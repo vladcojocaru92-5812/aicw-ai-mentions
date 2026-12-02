@@ -16,14 +16,20 @@ const answer = [
   ['Butterfield Cakes', 'butterfield.example'],
 ];
 
-// The example score as a honeycomb of 100 hexagons, one per point, lit in reading order (pointy-top, odd rows shifted half a cell).
-const score = 41;
-const R = 10, W = Math.sqrt(3) * R;
-const hexes = Array.from({ length: 100 }, (_, i) => {
-  const row = Math.floor(i / 10), cx = W / 2 + (i % 10) * W + (row % 2) * W / 2, cy = R + row * 1.5 * R;
-  const points = [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k - Math.PI / 2; return `${(cx + 0.9 * R * Math.cos(a)).toFixed(1)},${(cy + 0.9 * R * Math.sin(a)).toFixed(1)}`; }).join(' ');
-  return { points, on: i < score, i };
-});
+// Each # is one point. The 41 lit cells also draw the example's two digits.
+const scoreRows = [
+  '..........',
+  '..#.#..##.',
+  '.##.#.###.',
+  '.#.##..##.',
+  '#..##..##.',
+  '#####..##.',
+  '...##..##.',
+  '...##..##.',
+  '...##.####',
+  '..........',
+];
+const score = scoreRows.join('').replaceAll('.', '').length;
 
 // The models the scan asks, with their marks (Lobe Icons, MIT: src/assets/ai/LICENSE).
 const logos = import.meta.glob<{ default: any }>('../assets/ai/*.svg', { eager: true });
@@ -38,11 +44,11 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
   <main>
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <h1 id="headline" class="display">When buyers ask AI for a recommendation, <span class="h-2">does your brand come up?</span></h1>
-        <p class="lead">Check your brand’s AI visibility for free. Get a score based on what the models actually said. If you want to know what to change on your website, get the repair report for $9.</p>
+        <h1 id="headline" class="display">Does your brand show up <span class="hero-line">in <span class="h-2">AI recommendations?</span></span></h1>
+        <p class="lead">See how often ChatGPT and Gemini mention your business and which brands they recommend alongside yours.</p>
 
         <form id="check" class="paper slip" method="post" action="/api/request">
-          <p class="slip-title label" id="slip-title">Free check request</p>
+          <p class="slip-title label" id="slip-title" hidden></p>
           <label>Your website
             <input name="domain" required maxlength="253" pattern=".*\..*" placeholder="yourbrand.com" inputmode="url" autocomplete="url" title="A website address, like yourbrand.com" />
           </label>
@@ -52,21 +58,24 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
           <input type="hidden" name="plan" value="free" />
           <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div class="slip-send">
-            <button class="btn" type="submit">Check my visibility for free</button>
-            <p class="muted">We’ll email you a link to your score within a few hours. No account or credit card needed.</p>
+            <button class="btn" type="submit">Get my free score</button>
+            <p class="muted">We’ll email your score within a few hours.</p>
           </div>
         </form>
       </div>
 
       <div class="placard-wrap">
-        <figure class="score" aria-label="Example score card for an illustrative bakery">
-          <svg class="honey" viewBox="0 0 182 155" aria-hidden="true">
-            {hexes.map(({ points, on, i }) => <polygon points={points} class={on ? 'on' : undefined} style={on ? `--i:${i}` : undefined} />)}
+        <figure class="score" aria-label="Example AI visibility score for Maple &amp; Main">
+          <svg class="honey" viewBox="0 0 160 160" aria-hidden="true">
+            <defs><path id="score-pixel" d="M8 .5 15 4.4v7.2L8 15.5 1 11.6V4.4Z" /></defs>
+            {scoreRows.map((row, y) => Array.from(row, (pixel, x) => (
+              <use href="#score-pixel" x={x * 16} y={y * 16} class={pixel === '#' ? 'on' : undefined}
+                style={`--delay:${x * 65 + y * 32}ms`} />
+            )))}
           </svg>
           <div class="score-info">
             <div class="score-head"><span>AI visibility</span><span>Maple &amp; Main</span></div>
-            <p class="score-num"><span class="grade" data-count={score}>{score}</span><small>/100</small></p>
-            <p class="verdict">Weak</p>
+            <p class="verdict">Weak <small>{score}/100</small></p>
             <dl class="engines">
               <dt>GPT-5.4 Nano</dt><dd>34</dd>
               <dt>Gemini 3 Flash</dt><dd>48</dd>
@@ -83,7 +92,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
         <div>
           <h2 id="free" class="headline">See where you stand <span class="h-2">for free</span></h2>
           <p class="lead">We ask AI models questions a buyer might ask when looking for a business like yours. Your free score reflects how often your brand comes up, how early it appears in the answer and which sources the models cite.</p>
-          <p class="lead"><strong>The score is yours to keep. You only pay if you want a plan for improving it.</strong></p>
+          <p class="lead">Want to know what to change on your website? <a href="#repair">See what’s in the $9 repair report.</a></p>
         </div>
         <div>
           <figure class="paper printout" aria-label="Example AI answer for an illustrative bakery">
@@ -201,13 +210,15 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
   <script is:inline slot="end">
     // Price buttons label the request with the offer they came from; without JS the form still sends a free check.
-    const titles = { free: 'Free check request', repair: 'Repair report request · $9', beat: 'Beat Them request · $19' };
+    const titles = { free: '', repair: 'Repair report request · $9', beat: 'Beat Them request · $19' };
     // Other pages link here as /?plan=beat#check.
     const form = document.getElementById('check');
+    const planTitle = document.getElementById('slip-title');
     const choose = (plan) => {
       if (!Object.hasOwn(titles, plan ?? '')) return;
       form.elements.plan.value = plan;
-      document.getElementById('slip-title').textContent = titles[plan];
+      planTitle.textContent = titles[plan];
+      planTitle.hidden = plan === 'free';
     };
     choose(new URLSearchParams(location.search).get('plan'));
     for (const link of document.querySelectorAll('a[data-plan]')) link.addEventListener('click', () => choose(link.dataset.plan));
@@ -216,18 +227,15 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
     form.addEventListener('submit', () => { send.disabled = true; });
     addEventListener('pageshow', () => { send.disabled = false; });
 
-    // The numeral counts up with the hexagons (CSS lights hexagon i at 300ms + i * 30ms). Without JS or with reduced motion it simply reads 41.
-    const grade = document.querySelector('[data-count]');
-    if (grade && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const total = Number(grade.dataset.count);
-      const start = performance.now();
-      const tick = (now) => {
-        const n = Math.min(total, Math.max(0, Math.floor((now - start - 300) / 30) + 1));
-        grade.textContent = n;
-        if (n < total) requestAnimationFrame(tick);
-      };
-      grade.textContent = 0;
-      requestAnimationFrame(tick);
+    const matrix = document.querySelector('.honey');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      matrix.classList.add('scan-pending');
+      const scan = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        matrix.classList.replace('scan-pending', 'scanning');
+        scan.disconnect();
+      }, { threshold: 0.4 });
+      scan.observe(matrix);
     }
   </script>
 </Base>

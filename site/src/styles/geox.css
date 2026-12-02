@@ -106,7 +106,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .mast nav .pill:hover { color: #fff; }
 
 /* Type */
-.display, .headline, .grade, .amount { font-family: var(--display); }
+.display, .headline, .amount { font-family: var(--display); }
 .display { font-size: clamp(40px, 4vw, 58px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em; text-wrap: balance; }
 .headline { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; max-width: 22ch; text-wrap: balance; }
 .h-2 { color: var(--green-text); }
@@ -129,9 +129,13 @@ a { color: inherit; text-underline-offset: 0.22em; }
 /* Hero: the question and the form on the left, the score panel on the right. */
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 80px 96px; }
 .hero > * { min-width: 0; }
-.hero .lead { margin-top: 24px; }
+.hero .lead { margin-top: 20px; }
+#check, #repair { scroll-margin-top: 80px; }
+@media (min-width: 961px) {
+  .hero-line { display: block; }
+}
 
-.slip { margin-top: 32px; max-width: 600px; padding: 22px 24px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.slip { margin-top: 24px; max-width: 600px; padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; box-shadow: 0 1px 3px rgba(11, 15, 12, 0.06); }
 .slip-title { grid-column: 1 / -1; }
 .slip label { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 500; }
 .slip input { caret-color: var(--green-text); width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--field); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; transition: border-color 0.2s var(--ease); }
@@ -139,27 +143,30 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .slip input:hover { border-color: var(--ink-2); }
 .slip input:focus-visible { border-color: var(--green-text); outline-offset: 1px; }
 .slip input:user-invalid { border-color: var(--error); }
-/* The button and its promise share the last row; the promise drops below when the card gets narrow. */
-.slip-send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.slip-send .btn { flex: none; }
-.slip-send p { flex: 1 1 220px; font-size: 14px; line-height: 1.45; }
+.slip-send { grid-column: 1 / -1; display: grid; justify-items: start; gap: 6px; }
+.slip-send p { font-size: 14px; line-height: 1.45; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-/* The score as a honeycomb on the page itself: 100 hexagons, one per point; the lit ones are the points earned. */
-.placard-wrap { width: 100%; align-self: center; }
+/* A diagonal scan passes over 100 hex pixels, leaving the score lit. */
+.placard-wrap { width: 100%; }
 .score { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: center; }
-.honey { width: 100%; height: auto; overflow: visible; }
-.honey polygon { fill: var(--line); }
-.honey .on { fill: var(--green); transform-box: fill-box; transform-origin: center; animation: hex-on 0.36s var(--ease) calc(300ms + var(--i) * 30ms) backwards; }
-/* Waiting hexagons look exactly like unlit ones, so the honeycomb never gives the score away before it is counted. */
-@keyframes hex-on { from { fill: var(--line); } 45% { fill: var(--px-on); transform: scale(1.18); } }
+.honey { --idle-pixel: #d3dfd7; width: 100%; height: auto; }
+.honey use { --pixel: var(--idle-pixel); fill: var(--pixel); }
+.honey .on { --pixel: var(--green-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .honey.scan-pending use { fill: var(--idle-pixel); }
+  .honey.scanning use { animation: score-scan 430ms ease-out var(--delay) backwards; }
+  @keyframes score-scan {
+    0% { fill: var(--idle-pixel); }
+    35% { fill: var(--px-on); }
+    100% { fill: var(--pixel); }
+  }
+}
 .score-info { display: grid; gap: 14px; }
 .score-head { display: grid; gap: 2px; font-size: 15px; font-weight: 500; }
 .score-head span:first-child { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-text); }
-.score-num { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
-.grade { font-size: 72px; font-weight: 500; line-height: 0.9; letter-spacing: -0.05em; }
-.score-num small { font-size: 20px; color: var(--ink-2); }
-.verdict { margin-top: -6px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font: 500 clamp(26px, 2.4vw, 36px)/1.1 var(--display); letter-spacing: -0.035em; }
+.verdict small { color: var(--ink-2); font: 400 14px/1.5 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .engines { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
 .engines dt { color: var(--ink-2); }
 .engines dd { font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -334,19 +341,18 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .mast nav .pill { white-space: nowrap; }
   .wordmark { font-size: 18px; gap: 8px; }
   .mast nav .pill { padding: 0 12px; font-size: 14px; }
-  /* Phones: headline, the score as a compact strip, then the form, so the action starts on the first screen. */
+  /* Stack the introduction and form above the example on phones. */
   .hero { padding-block: 28px 64px; gap: 0; }
   .hero-copy, .placard-wrap { display: contents; }
   .display { order: 1; font-size: 34px; letter-spacing: -0.035em; }
-  .score { order: 2; margin-top: 24px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+  .score { order: 4; margin-top: 24px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
   .score-info { gap: 10px; }
   .score-head { font-size: 14px; }
-  .grade { font-size: 52px; }
   .score .engines { display: none; }
   .score .stamp { font-size: 12px; }
   .hero .slip { order: 3; margin-top: 16px; padding: 18px; gap: 12px; grid-template-columns: 1fr; }
-  .slip-send .btn { flex: 1 1 100%; }
-  .hero .lead { order: 4; margin-top: 20px; }
+  .slip-send { justify-items: stretch; }
+  .hero .lead { order: 2; margin-top: 14px; }
   .placard-note { order: 5; margin-top: 12px; }
   .headline { font-size: 30px; }
   .lead { font-size: 16px; }
@@ -365,7 +371,4 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .prose { padding-top: 28px; font-size: 17px; }
   .prose h2 { font-size: 24px; }
   .prose blockquote { font-size: 17px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .honey .on { animation: none; }
 }

@@ -82,13 +82,13 @@ const blogCurrent = path === '/blog/' ? 'page' : path.startsWith('/blog/') ? 'tr
           cells = [];
           // Tiles stay out from under text: every text block clears its own patch of floor.
           const box = canvas.getBoundingClientRect();
-          const holes = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dl, summary, .btn, .honey)')].map((e) => e.getBoundingClientRect())
+          const holes = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dl, summary, .btn, .honey, .score-head)')].map((e) => e.getBoundingClientRect())
             .filter((b) => b.bottom > box.top && b.top < box.bottom)
             .map((b) => [b.left - box.left, b.top - box.top, b.right - box.left, b.bottom - box.top]);
           // Distance from a tile to the nearest text block: tiles thin out over 28px and stop 10px short of it.
           const gap = (x, y) => Math.min(Infinity, ...holes.map(([a, b, c, e]) => Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - y, 0, y - e))));
           // The floor under the footer is laid fuller than the one under the first screen, where the text is.
-          const tones = mode === 'footer' ? ['#a3d9b3', '#c2e6cc', '#dcf0e1'] : ['#cfe8d6', '#dfeee3', '#ebf3ed'];
+          const tones = mode === 'footer' ? ['#a3d9b3', '#c2e6cc', '#dcf0e1'] : ['#b2d8be', '#cbe4d2', '#deede2'];
           for (let row = 0, y = h; y > -R; row++, y -= DY) {
             for (let col = 0, x = w - (row % 2) * DX / 2; x > -R; col++, x -= DX) {
               const d = (mode === 'corner' ? Math.hypot(w - x, h - y) : h - y) / reach;
