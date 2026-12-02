@@ -1,14 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import EntryList from '../../components/EntryList.astro';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '../../lib/seo.ts';
 
 const comparisons = await getCollection('compare');
+const sorted = [...comparisons].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.id.localeCompare(b.id));
+const description = 'Compare our $9 AI visibility repair report with five tools and a manual check. See a sample edit and decide whether free options cover what you need.';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Comparisons', path: '/compare/' },
+];
+const schemas = [
+  buildCollectionSchema({
+    name: 'AI Visibility Tools Compared for Small Businesses',
+    description,
+    pathname: '/compare/',
+    items: sorted.map((c) => ({ title: c.data.title, path: `/compare/${c.id}/` })),
+    site: Astro.site,
+  }),
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
 ---
 
-<Base title="AI Visibility Tools Compared for Small Businesses | GEOX" description="Compare our $9 AI visibility repair report with five tools and a manual check. See a sample edit and decide whether the free options cover what you need.">
+<Base title="AI Visibility Tools Compared for Small Businesses | GEOX" description={description} schemas={schemas}>
   <main class="wrap reading">
     <header class="post-head">
+      <Breadcrumbs items={breadcrumbs} />
       <h1 class="headline">AI visibility tools <span class="h-2">compared</span></h1>
       <p class="lead">Several tools can tell you for free whether AI mentions your business. Our $9 repair report takes the buyer questions you missed and shows you which page to edit first.</p>
     </header>

@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { absoluteUrl, buildBreadcrumbSchema } from '../../lib/seo.ts';
 
 // ponytail: copied from buildBattlecard() in src/utils/report-battlecards.ts, run on a made-up scan
 // (Maple & Main vs Sugar Street, 2 engines, 6 bakery questions). Regenerate if that file's wording changes.
@@ -28,17 +30,36 @@ const sources = [
   ['rivertonfoodie.example', ['https://rivertonfoodie.example/best-birthday-cakes', 'https://rivertonfoodie.example/nut-free-treats']],
   ['citymenus.example', ['https://citymenus.example/riverton/bakeries']],
 ] as const;
+
+const description = 'One illustrative competitor card from the $19 Beat Them report: side-by-side metrics, why the rival wins, a battle plan and third-party sources.';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Beat Them sample', path: '/sample/beat-them/' },
+];
+const pageUrl = absoluteUrl('/sample/beat-them/', Astro.site);
+const schemas = [
+  {
+    '@type': 'WebPage',
+    name: 'Sample: Beat Them Competitor Report ($19)',
+    description,
+    inLanguage: 'en',
+    ...(pageUrl && { url: pageUrl }),
+  },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
 ---
 
-<Base title="Sample: Beat Them Competitor Report ($19) | GEOX" description="One competitor card from the $19 Beat Them report, filled in for a made-up bakery: the side-by-side numbers, why they win, the battle plan and the sources to win.">
+<Base title="Sample: Beat Them Competitor Report ($19) | GEOX" description={description} schemas={schemas}>
   <main class="wrap reading">
-    <header class="post-head">
-      <h1 class="headline">A sample page from <span class="h-2">the Beat Them report</span></h1>
-      <p class="lead">The $19 report has a card like this for each of up to three competitors the models named in your scan. Here it is for a made-up bakery.</p>
-      <p class="fine">Maple &amp; Main, Sugar Street, the sites and the numbers are invented. The wording is what the report prints for these numbers.</p>
-    </header>
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">A sample page from <span class="h-2">the Beat Them report</span></h1>
+        <p class="lead">The $19 report has a card like this for each of up to three competitors the models named in your scan. Here it is for a made-up bakery.</p>
+        <p class="fine">Maple &amp; Main, Sugar Street, the sites and the numbers are invented. The wording is what the report prints for these numbers.</p>
+      </header>
 
-    <article class="prose">
+      <div class="prose">
       <h2>Maple &amp; Main Bakery vs {rival}</h2>
       <table>
         <thead><tr><th>Metric</th><th>You</th><th>{rival}</th></tr></thead>
@@ -65,6 +86,7 @@ const sources = [
         <a class="btn" href="/?plan=beat#check">Get Beat Them for $19</a>
         <a class="btn ghost" href="/#check">Start with the free check</a>
       </p>
+      </div>
     </article>
   </main>
 </Base>

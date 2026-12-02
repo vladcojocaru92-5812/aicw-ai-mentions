@@ -2,6 +2,11 @@
 title: How to Read Your ChatGPT Business Hub Insights
 description: What mentions, website clicks and discovery topics in ChatGPT's Business Hub show over the past 28 days, and how to turn a topic into buyer questions.
 published: 2026-11-30
+verified: 2026-11-30
+related:
+  - /blog/chatgpt-prompts-to-test-local-business-visibility/
+  - /blog/ai-brand-mentions-vs-citations/
+  - /blog/chatgpt-recommends-my-competitor/
 ---
 
 ChatGPT's Business Hub lets you claim your business in ChatGPT and see Insights: how often it came up over the past 28 days, how many people clicked through to your website, and which topics those answers were about. This guide explains what each of those counts, what they can't show you, and how to use a topic to run your own check.

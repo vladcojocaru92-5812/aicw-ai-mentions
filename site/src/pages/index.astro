@@ -1,11 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { buildFaqSchema, buildSoftwareSchema } from '../lib/seo.ts';
 
 const faqs = [
   ['Can I just check my score?', 'Yes. The visibility check is free. You decide whether to buy the repair report after you see your score.'],
   ['What if AI already recommends my brand?', 'Check where you appear and who gets the citation. A recommendation that links to a directory and one that links to your own product page give buyers different places to go. The report lets you see that difference.'],
   ['Will you make the changes for me?', 'You or your developer apply the edits. If you use an AI editor, the report includes a prompt with your brand’s findings and instructions for showing exactly what it changed.'],
   ['Will these edits get me recommended?', 'AI answers vary by question, model and date. The report gives you changes grounded in the answers we collected and a way to check what happens next. The scan uses model APIs, so a buyer’s chat may show a different answer.'],
+];
+
+const schemas = [
+  buildSoftwareSchema(Astro.site),
+  buildFaqSchema(faqs.map(([q, a]) => ({ q, a }))),
 ];
 
 // ponytail: illustrative example on purpose (the owner asked not to show a real client); .example domains are reserved and resolve nowhere.
@@ -40,7 +46,11 @@ const models = [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude'
 const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 ---
 
-<Base title="Free AI Visibility Checker for Small Businesses | GEOX" description="Free AI visibility checker for small businesses. We ask GPT and Gemini the questions your buyers ask and show your 0–100 score and report options on the page.">
+<Base
+  title="Free AI Visibility Checker for Small Businesses | GEOX"
+  description="Free AI visibility checker for small businesses. We ask GPT and Gemini buyer questions and show your 0 to 100 score and report options on the page."
+  schemas={schemas}
+>
   <main>
     <section class="wrap hero" aria-labelledby="headline">
       <div class="hero-copy">

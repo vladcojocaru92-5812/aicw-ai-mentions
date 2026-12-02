@@ -1,7 +1,12 @@
 ---
 title: 15 ChatGPT Prompts to Test Your Local Business Visibility
+seoTitle: "15 ChatGPT Prompts to Test Local Business Visibility"
 description: Fifteen buyer questions to copy into ChatGPT across five buying situations, written for different local businesses, plus a sheet to record the answers.
 published: 2026-11-30
+related:
+  - /blog/how-to-check-if-chatgpt-recommends-your-business/
+  - /blog/how-to-read-chatgpt-business-hub-insights/
+  - /compare/manual-ai-visibility-check/
 ---
 
 A buyer who doesn't know you yet can't type your business name. They describe a need: a service in their town, something urgent, a budget, a special requirement, or two options they are weighing. The fifteen questions below cover those five situations, three examples each, written for different kinds of local business.

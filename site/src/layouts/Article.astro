@@ -1,53 +1,198 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { isoDate, printDate } from '../lib/dates.ts';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  countWords,
+  estimateReadingMinutes,
+} from '../lib/seo.ts';
 
 interface Props {
   entry: CollectionEntry<'blog'> | CollectionEntry<'compare'>;
 }
 
 const { entry } = Astro.props;
-const { title, description, published, updated } = entry.data;
+const {
+  title,
+  description,
+  seoTitle,
+  seoDescription,
+  published,
+  updated,
+  verified,
+  ogImage,
+  competitor,
+  faq = [],
+  related = [],
+} = entry.data;
+
 // Two-tone title: the second tone starts after the first colon or full stop ("vs." does not count).
 const split = title.match(/^(.+?(?::|[a-z]{3}\.))\s+(.+)$/);
 const [first, second] = split ? [split[1], split[2]] : [title, ''];
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const isComparison = entry.collection === 'compare';
+const currentPath = isComparison ? `/compare/${entry.id}/` : `/blog/${entry.id}/`;
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: title,
-  description,
-  datePublished: isoDate(published),
-  dateModified: isoDate(updated ?? published),
-  author: { '@type': 'Organization', name: 'GEOX' },
-  publisher: { '@type': 'Organization', name: 'GEOX' },
-  ...(Astro.site && { mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }),
-};
+const wordCount = countWords(entry.body);
+const readMinutes = estimateReadingMinutes(wordCount);
+const toc = headings.filter((h) => h.depth === 2);
+
+const pageTitle = seoTitle
+  ? seoTitle.includes('| GEOX')
+    ? seoTitle
+    : `${seoTitle} | GEOX`
+  : `${title} | GEOX`;
+const metaDescription = seoDescription ?? description;
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  isComparison ? { name: 'Comparisons', path: '/compare/' } : { name: 'Blog', path: '/blog/' },
+  { name: title, path: currentPath },
+];
+
+const schemas = [
+  buildArticleSchema({
+    title,
+    description: metaDescription,
+    published,
+    updated,
+    pathname: currentPath,
+    wordCount,
+    isComparison,
+    site: Astro.site,
+    ogImage,
+    competitor,
+  }),
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildFaqSchema(faq),
+];
+
+// Resolve curated related links from collections, with a smart same-section fallback so no article is a dead end.
+const [allBlog, allCompare] = await Promise.all([getCollection('blog'), getCollection('compare')]);
+type RelatedCard = { href: string; title: string; description: string; kind: string };
+
+const catalog = new Map<string, RelatedCard>();
+for (const item of allBlog) {
+  catalog.set(`/blog/${item.id}/`, {
+    href: `/blog/${item.id}/`,
+    title: item.data.title,
+    description: item.data.description,
+    kind: 'Guide',
+  });
+}
+for (const item of allCompare) {
+  catalog.set(`/compare/${item.id}/`, {
+    href: `/compare/${item.id}/`,
+    title: item.data.title,
+    description: item.data.description,
+    kind: 'Comparison',
+  });
+}
+catalog.set('/sample/beat-them/', {
+  href: '/sample/beat-them/',
+  title: 'Sample: Beat Them Competitor Report ($19)',
+  description: 'One competitor card from the $19 Beat Them report: side-by-side numbers, why they win, battle plan and sources.',
+  kind: 'Sample',
+});
+catalog.set('/compare/', {
+  href: '/compare/',
+  title: 'AI Visibility Tools Compared for Small Businesses',
+  description: 'Compare GEOX with five AI visibility tools and a manual check.',
+  kind: 'Hub',
+});
+
+let relatedCards: RelatedCard[] = related
+  .filter((href) => href !== currentPath)
+  .map((href) => catalog.get(href))
+  .filter((card): card is RelatedCard => Boolean(card));
+
+if (relatedCards.length === 0) {
+  const samePool = isComparison ? allCompare : allBlog;
+  relatedCards = samePool
+    .filter((item) => item.id !== entry.id)
+    .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.id.localeCompare(b.id))
+    .slice(0, 3)
+    .map((item) => catalog.get(isComparison ? `/compare/${item.id}/` : `/blog/${item.id}/`)!)
+    .filter(Boolean);
+}
 ---
 
-<Base title={`${title} | GEOX`} description={description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Base
+  title={pageTitle}
+  description={metaDescription}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={title}
+  publishedTime={isoDate(published)}
+  modifiedTime={isoDate(updated ?? published)}
+  schemas={schemas}
+>
   <main class="wrap reading">
-    <header class="post-head">
-      {isComparison && <p class="compare-back"><a href="/compare/">All comparisons</a></p>}
-      <h1 class="headline">{first} {second && <span class="h-2">{second}</span>}</h1>
-      <p class="lead">{description}</p>
-      <p class="fine">
-        Published <time datetime={isoDate(published)}>{printDate(published)}</time>
-        {updated && <>· Updated <time datetime={isoDate(updated)}>{printDate(updated)}</time></>}
-      </p>
-    </header>
+    <article>
+      <header class="post-head">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="headline">{first} {second && <span class="h-2">{second}</span>}</h1>
+        <p class="lead">{description}</p>
+        <p class="fine">
+          Published <time datetime={isoDate(published)}>{printDate(published)}</time>
+          {updated && <> · Updated <time datetime={isoDate(updated)}>{printDate(updated)}</time></>}
+          {verified && <> · Details checked <time datetime={isoDate(verified)}>{printDate(verified)}</time></>}
+          {' '}· {readMinutes} min read
+        </p>
+      </header>
 
-    <article class="prose">
-      <Content />
-      {isComparison && (
-        <p><a href="/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit">See a sample finding from the $9 repair report</a></p>
+      {toc.length >= 4 && (
+        <nav class="toc" aria-label="On this page">
+          <p class="label">On this page</p>
+          <ol>
+            {toc.map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      <div class="prose">
+        <Content />
+        {isComparison && (
+          <p><a href="/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit">See a sample finding from the $9 repair report</a></p>
+        )}
+      </div>
+
+      {faq.length > 0 && (
+        <section class="article-faq" aria-labelledby="article-faq-head">
+          <h2 id="article-faq-head">Frequently asked questions</h2>
+          <div class="faq-list">
+            {faq.map(({ q, a }) => (
+              <details>
+                <summary>{q}<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       )}
     </article>
+
+    {relatedCards.length > 0 && (
+      <aside class="related" aria-labelledby="related-head">
+        <h2 id="related-head" class="list-head">{isComparison ? 'Related comparisons and guides' : 'Keep reading'}</h2>
+        <ul class="post-list">
+          {relatedCards.map((card) => (
+            <li>
+              <span class="label">{card.kind}</span>
+              <h3><a href={card.href}>{card.title}</a></h3>
+              <p>{card.description}</p>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
   </main>
 
   <script is:inline slot="end">

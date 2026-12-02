@@ -1,7 +1,12 @@
 ---
 title: How to Check If ChatGPT Recommends Your Business
 description: Two kinds of questions show what ChatGPT knows about your business and whether it names you to buyers. Five questions to adapt, plus a table for logging the answers.
+seoDescription: "Check if ChatGPT recommends your business using two prompt types, five templates you can adapt, and a copyable table to log answers and links."
 published: 2026-11-30
+related:
+  - /blog/chatgpt-prompts-to-test-local-business-visibility/
+  - /blog/chatgpt-recommends-my-competitor/
+  - /compare/manual-ai-visibility-check/
 ---
 
 When people want a bakery, a plumber or an accountant, some of them now ask ChatGPT instead of searching. You can see what it tells them. All you need is ChatGPT, a handful of questions and somewhere to write down the answers.

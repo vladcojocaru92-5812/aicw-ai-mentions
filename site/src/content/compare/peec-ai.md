@@ -1,7 +1,16 @@
 ---
 title: "Peec AI vs. our repair report for a single website"
+seoTitle: "Peec AI vs. GEOX: Daily Tracking vs. $9 Audit"
 description: "Peec offers a free brand snapshot and daily tracking for teams. Our $9 report gives the person editing one site a brief they can use that week."
 published: 2026-12-02
+verified: 2026-12-02
+competitor:
+  name: Peec AI
+  url: https://peec.ai
+related:
+  - /compare/otterlyai-vs-geox/
+  - /compare/semrush-ai-visibility/
+  - /blog/chatgpt-recommends-my-competitor/
 ---
 
 ## What you can already get for free

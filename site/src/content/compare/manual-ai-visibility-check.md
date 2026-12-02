@@ -1,7 +1,13 @@
 ---
 title: "Checking ChatGPT and Gemini yourself vs. paying $9 for a report"
+seoTitle: "Manual ChatGPT & Gemini Check vs. $9 GEOX Report"
 description: "You can test a buyer question yourself in a few minutes. The paid report organizes answers across questions and gives your editor a concrete place to start."
+seoDescription: "Test ChatGPT and Gemini yourself in minutes, or use GEOX's $9 report to organize buyer answers, cited pages and prioritized edits for one site."
 published: 2026-12-02
+related:
+  - /blog/how-to-check-if-chatgpt-recommends-your-business/
+  - /blog/chatgpt-prompts-to-test-local-business-visibility/
+  - /compare/hubspot-ai-search-grader/
 ---
 
 ## Try one buyer question yourself

@@ -1,7 +1,13 @@
 ---
 title: ChatGPT Recommends My Competitor. Which Pages Is It Citing?
+seoTitle: "ChatGPT Recommends a Competitor? Check Cited Pages"
 description: When ChatGPT names a competitor, open each page it cites. What to check on their site, in a directory listing and in an independent article, and the edit to make.
+seoDescription: "When ChatGPT names a competitor, inspect each cited page. Learn what to check on their site, local directories and articles, and what to edit first."
 published: 2026-11-30
+related:
+  - /blog/ai-brand-mentions-vs-citations/
+  - /blog/how-to-check-if-chatgpt-recommends-your-business/
+  - /sample/beat-them/
 ---
 
 You asked ChatGPT the question your customers ask, and it named a competitor instead of you. When ChatGPT searches the web for an answer, it links the pages it used. Those pages are the best place to look for the reason.

@@ -1,7 +1,16 @@
 ---
 title: "Semrush AI Visibility Toolkit vs. our $9 website report"
+seoTitle: "Semrush AI Visibility Toolkit vs. GEOX ($9 Audit)"
 description: "Semrush connects technical checks with prompt tracking. Our report helps an owner use a specific buyer answer to decide what to publish next."
 published: 2026-12-02
+verified: 2026-12-02
+competitor:
+  name: Semrush AI Visibility Toolkit
+  url: https://www.semrush.com/kb/1493-ai-visibility-toolkit
+related:
+  - /compare/ahrefs-ai-visibility-checker/
+  - /compare/otterlyai-vs-geox/
+  - /blog/ai-brand-mentions-vs-citations/
 ---
 
 ## If you already use Semrush

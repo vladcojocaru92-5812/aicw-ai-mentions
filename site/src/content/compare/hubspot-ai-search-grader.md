@@ -1,7 +1,17 @@
 ---
 title: "HubSpot AI Search Grader vs. our one-time visibility check"
+seoTitle: "HubSpot AI Search Grader vs. GEOX: Free Check"
 description: "HubSpot grades how AI describes a named brand. Our scan starts with what a buyer would ask before they know your name."
+seoDescription: "HubSpot AI Search Grader checks how AI describes your brand name. GEOX tests buyer questions without your name and offers a $9 repair report."
 published: 2026-12-02
+verified: 2026-12-02
+competitor:
+  name: HubSpot AI Search Grader
+  url: https://www.hubspot.com/ai-search-grader
+related:
+  - /compare/ahrefs-ai-visibility-checker/
+  - /compare/manual-ai-visibility-check/
+  - /blog/how-to-check-if-chatgpt-recommends-your-business/
 ---
 
 A bakery owner might ask two questions. “What do you know about Maple & Main Bakery?” tests whether AI recognizes the name. “Where can I order a custom birthday cake in Riverton?” tests whether the bakery earns a place on the list. An accurate answer to the first question can coexist with complete silence on the second.

@@ -1,7 +1,12 @@
 ---
 title: "AI Brand Mentions vs. Citations: Three Examples Side by Side"
+seoTitle: "AI Brand Mentions vs. Citations: 3 Examples"
 description: "Three annotated AI answers: named and linked, named but linked to a directory, cited but not named. What each tells the owner and which page to check."
 published: 2026-11-30
+related:
+  - /blog/chatgpt-recommends-my-competitor/
+  - /blog/how-to-check-if-chatgpt-recommends-your-business/
+  - /compare/semrush-ai-visibility/
 ---
 
 An AI answer can do two different things with your business. It can **mention** you, which means writing your name in the answer. It can **cite** you, which means linking a page of yours as a source. The two often come apart: you can be named while the link goes to someone else, or linked while your name never appears.
