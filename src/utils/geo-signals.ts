@@ -177,6 +177,28 @@ export function robotsBlocksAll(txt: string, userAgent: string): boolean {
     (g.agents.includes('*') || g.agents.some(a => ua.includes(a))) && g.rules.includes('D/'));
 }
 
+/**
+ * Whether robots.txt lets `userAgent` fetch `path` (RFC 9309): the groups that name it, else the "*" groups; the
+ * longest matching rule wins, Allow on a tie; "*" matches anything and a final "$" ends the path.
+ */
+export function robotsAllows(txt: string, userAgent: string, path: string): boolean {
+  const ua = userAgent.toLowerCase();
+  const groups = parseRobotsGroups(txt);
+  const named = groups.filter(g => g.agents.some(a => a !== '*' && ua.includes(a)));
+  const rules = (named.length ? named : groups.filter(g => g.agents.includes('*'))).flatMap(g => g.rules);
+  let best: { len: number; allow: boolean } | null = null;
+  for (const rule of rules) {
+    const pattern = rule.slice(1);
+    // "Disallow:" with nothing after it allows everything.
+    if (!pattern) continue;
+    const re = new RegExp('^' + pattern.replace(/[.+?^{}()|[\]\\$]/g, (c, i) => (c === '$' && i === pattern.length - 1 ? '$' : `\\${c}`)).replace(/\*/g, '.*'));
+    if (!re.test(path)) continue;
+    const allow = rule[0] === 'A';
+    if (!best || pattern.length > best.len || (pattern.length === best.len && allow)) best = { len: pattern.length, allow };
+  }
+  return best?.allow ?? true;
+}
+
 /** llms.txt (llmstxt.org): H1 title, optional blockquote summary, H2 sections of links. */
 export function parseLlmsTxt(txt: string): LlmsFacts {
   const lines = txt.split(/\r?\n/);

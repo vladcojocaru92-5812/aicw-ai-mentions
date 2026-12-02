@@ -175,6 +175,11 @@ const pathOf = (p: string) => p.toLowerCase().replace(/^https?:\/\/[^/]+/, '').s
 const BLOG = /^\/(blog|news|articles?|stiri|noutati)\//;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
+/** The answer's own words: citation markers ("[[1]](url)", OpenAI's "([host](url?utm_source=openai))") taken out. */
+const ownWords = (s: string) => s.replace(/\[\[\d+\]\]\([^)]*\)/g, '').replace(/\(\[[^\]]*\]\([^)]*utm_source=[^)]*\)\)/g, '');
+/** Hosts where a business has no listing to create or complete. */
+const PLATFORMS = /(^|\.)(reddit\.com|facebook\.com|youtube\.com|quora\.com|wikipedia\.org|medium\.com|linkedin\.com|instagram\.com|tiktok\.com|twitter\.com|x\.com)$/;
+
 const plainMarkdown = (s: string) => s
   .replace(/\[\[\d+\]\]\([^)]*\)/g, '')
   .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -388,7 +393,8 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
 
   const answers: ScoredAnswer[] = input.answers.map(a => ({
     ...a,
-    named: namesYou(a.text),
+    // Named in its own words: a citation of the site alone is "cites your site", not a name.
+    named: namesYou(plainMarkdown(ownWords(a.text))),
     siteCited: a.citations.some(ownHost),
     competitors: (input.perQuestion[a.questionId]?.brands ?? [])
       .filter((b: any) => Number(b?.mentionsByModel?.[a.engineId]) > 0 && b?.value && !isSubject(String(b.value)) && !BARE_DOMAIN.test(String(b.value)))
@@ -436,7 +442,7 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   // Only from the rows and items that name it and no other business: a phone next to a rival's name is the rival's.
   const raw: Array<{ topic: ContactTopic; said: string; key: string; where: Where }> = [];
   for (const a of answers.filter(x => x.named)) {
-    for (const block of blocksNaming(a.text, namesYou).filter(b => !a.competitors.some(c => contains(b, c)))) {
+    for (const block of blocksNaming(ownWords(a.text), l => namesYou(plainMarkdown(l))).filter(b => !a.competitors.some(c => contains(b, c)))) {
       const rest = block.replace(URL_RE, ' ');
       for (const p of rest.match(PHONE) ?? []) if (p.replace(/\D/g, '').length >= 9) raw.push({ topic: 'phone', said: p.trim(), key: digits(p), where: where(a) });
       for (const e of rest.match(EMAIL) ?? []) raw.push({ topic: 'email', said: e.toLowerCase(), key: e.toLowerCase(), where: where(a) });
@@ -539,7 +545,7 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   }
   const label = (h: string) => h.split('.').sort((x, y) => y.length - x.length)[0];
   const listings = [...hosts]
-    .filter(([h, x]) => x.competitors.size >= 2 && ![...x.competitors].some(c => fold(c).replace(/[^a-z0-9]/g, '') === label(h)))
+    .filter(([h, x]) => x.competitors.size >= 2 && !PLATFORMS.test(h) && ![...x.competitors].some(c => fold(c).replace(/[^a-z0-9]/g, '') === label(h)))
     .sort((a, b) => new Set(b[1].hits.map(x => said(x.w))).size - new Set(a[1].hits.map(x => said(x.w))).size || b[1].competitors.size - a[1].competitors.size)
     .slice(0, 3);
   for (const [h, x] of listings) {

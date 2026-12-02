@@ -1,3 +1,4 @@
+import { robotsAllows } from './geo-signals.js';
 import { lookup } from 'dns/promises';
 
 /**
@@ -138,15 +139,34 @@ function hoursOf(n: any): string[] {
 }
 
 const titleOf = (html: string) => decodeHtml(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '');
+// One robots.txt per host and run: null when the host's robots.txt could not be read (a server error, a timeout).
+const robotsCache = new Map<string, Promise<string | null>>();
+const robotsOf = (origin: string, host: string) => {
+  if (!robotsCache.has(origin)) {
+    robotsCache.set(origin, fetchPublic(`${origin}/robots.txt`, host, { signal: AbortSignal.timeout(10_000), headers: { 'User-Agent': UA } })
+      // RFC 9309: no robots.txt (4xx) allows everything; a server error disallows everything until it can be read.
+      .then(async res => (res.status >= 500 ? null : res.ok && !/html/i.test(res.headers.get('content-type') ?? '') ? (await res.text()).slice(0, MAX_PAGE_CHARS) : ''))
+      .catch(() => null));
+  }
+  return robotsCache.get(origin)!;
+};
+
 /**
- * The visible text of a page on any public site (a source an answer cited), or null when it cannot be read.
- * Same limits as the site's own pages: public address, same-site redirects, 10 s, 500 KB.
+ * The visible text of a page on any public site (a source an answer cited), with the addresses it links to, or
+ * null when it cannot be read or its robots.txt does not let us. Same limits as the site's own pages: public
+ * address, same-site redirects, 10 s, 500 KB.
  */
 export async function readPage(url: string): Promise<string | null> {
-  let host: string;
-  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
+  let u: URL;
+  try { u = new URL(url); } catch { return null; }
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  const robots = await robotsOf(u.origin, host);
+  if (robots === null || !robotsAllows(robots, UA, u.pathname + u.search)) return null;
   const html = await getPage(url, host);
-  return html === null ? null : `${titleOf(html)} ${visibleText(html)}`;
+  if (html === null) return null;
+  // A listing can name the business only by a link to its site.
+  const hrefs = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]).join(' ');
+  return `${titleOf(html)} ${visibleText(html)} ${hrefs}`;
 }
 
 /**
