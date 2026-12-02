@@ -10,6 +10,9 @@ interface Props {
 
 const { entry } = Astro.props;
 const { title, description, published, updated } = entry.data;
+// Two-tone title: the second tone starts after the first colon or full stop ("vs." does not count).
+const split = title.match(/^(.+?(?::|[a-z]{3}\.))\s+(.+)$/);
+const [first, second] = split ? [split[1], split[2]] : [title, ''];
 const { Content } = await render(entry);
 
 const schema = {
@@ -29,7 +32,7 @@ const schema = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main class="wrap reading">
     <header class="post-head">
-      <h1 class="vinyl-h2">{title}</h1>
+      <h1 class="headline">{first} {second && <span class="h-2">{second}</span>}</h1>
       <p class="lead">{description}</p>
       <p class="fine">
         Published <time datetime={isoDate(published)}>{printDate(published)}</time>
@@ -37,8 +40,7 @@ const schema = {
       </p>
     </header>
 
-    <article class="paper sheet prose">
-      <span class="tape post-t" aria-hidden="true"></span>
+    <article class="prose">
       <Content />
     </article>
   </main>

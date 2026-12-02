@@ -10,12 +10,11 @@ const comparisons = await getCollection('compare');
 <Base title="Guides: Check What AI Says About Your Business | GEOX" description="Plain how-tos for small business owners: what to ask ChatGPT and Gemini, how to read the answer, and which page on your site to fix.">
   <main class="wrap reading">
     <header class="post-head">
-      <h1 class="vinyl-h2">Guides for checking what AI says about your business</h1>
+      <h1 class="headline">Guides for checking <span class="h-2">what AI says about your business</span></h1>
       <p class="lead">What to ask ChatGPT and Gemini, how to read the answer, and which page to fix. The examples use made-up businesses.</p>
     </header>
 
-    <div class="paper sheet index-sheet">
-      <span class="tape index-t" aria-hidden="true"></span>
+    <div class="index-list">
       <EntryList heading="Articles" base="/blog/" entries={posts} />
       {comparisons.length > 0 && <EntryList heading="Tool comparisons" id="comparisons" base="/compare/" entries={comparisons} />}
     </div>

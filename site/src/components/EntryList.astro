@@ -13,11 +13,11 @@ const { heading, id, base, entries } = Astro.props;
 const sorted = [...entries].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.id.localeCompare(b.id));
 ---
 
-<p class="printed-head" id={id}>{heading}</p>
+<h2 class="list-head" id={id}>{heading}</h2>
 <ul class="post-list">
   {sorted.map((entry) => (
     <li>
-      <h2><a href={`${base}${entry.id}/`}>{entry.data.title}</a></h2>
+      <h3><a href={`${base}${entry.id}/`}>{entry.data.title}</a></h3>
       <p>{entry.data.description}</p>
       <time class="muted" datetime={isoDate(entry.data.published)}>{printDate(entry.data.published)}</time>
     </li>

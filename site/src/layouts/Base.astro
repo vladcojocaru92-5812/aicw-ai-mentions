@@ -18,36 +18,114 @@ const blogCurrent = path === '/blog/' ? 'page' : path.startsWith('/blog/') ? 'tr
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#08151f" />
+  <meta name="theme-color" content="#ffffff" />
   {noindex && <meta name="robots" content="noindex" />}
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
   {canonical && <link rel="canonical" href={canonical} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <slot name="head" />
 </head>
 <body>
   <div class="window">
-    <header class="wrap mast">
-      <a class="wordmark" href="/">GEOX</a>
-      <nav aria-label="Main navigation">
-        <a href="/blog/" aria-current={blogCurrent}>Blog</a>
-        <a href="/#pricing">Pricing</a>
-        <a class="pill" href="/#check" data-plan="free">Free check</a>
-      </nav>
-    </header>
+    <div class="mast-bar ruled">
+      <header class="wrap mast">
+        <a class="wordmark" href="/">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1" fill="#0b8043" /><rect x="9" width="7" height="7" rx="1" fill="#0b8043" /><rect y="9" width="7" height="7" rx="1" fill="#0b8043" /><rect x="9" y="9" width="7" height="7" rx="1" fill="#86efac" /></svg>
+          GEOX
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/blog/" aria-current={blogCurrent}>Blog</a>
+          <a href="/#pricing">Pricing</a>
+          <a class="btn pill" href="/#check" data-plan="free">Free check</a>
+        </nav>
+      </header>
+    </div>
 
     <slot />
 
-    <footer class="wrap decal">
-      <nav aria-label="Footer"><a href="/#check">Free check</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a><a href="/compare/">Comparisons</a></nav>
-      <span>GEOX · AI visibility reports</span>
-      <span>One brand per report</span>
-      <span>No subscription</span>
-      <span>Scored with GPT-5.4 Nano and Gemini 3 Flash</span>
-    </footer>
+    <div class="foot-bar">
+      <footer class="wrap foot">
+        <nav aria-label="Footer"><a href="/#check">Free check</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a><a href="/compare/">Comparisons</a></nav>
+        <span>GEOX · AI visibility reports</span>
+        <span>One brand per report</span>
+        <span>No subscription</span>
+        <span>Scored with GPT-5.4 Nano and Gemini 3 Flash</span>
+      </footer>
+    </div>
   </div>
   <slot name="end" />
+  <script is:inline>
+    // Hex tile field: tiny hexagons laid outwards from one edge and thinning as they go, like a floor being tiled.
+    // One field on the first screen, laid from its bottom-right corner on load; one rising from the footer when it comes into view.
+    (() => {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const R = 3.4, DX = Math.sqrt(3) * R, DY = 1.5 * R;
+      // Seeded random, so a resize lays the same tiles again.
+      const rand = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+      const hex = (ctx, x, y) => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; ctx.lineTo(x + R * 0.86 * Math.cos(a), y + R * 0.86 * Math.sin(a)); } ctx.fill(); };
+      const field = (mode) => {
+        const canvas = document.createElement('canvas');
+        canvas.className = `hex-field hex-${mode}`;
+        canvas.setAttribute('aria-hidden', 'true');
+        document.querySelector('.window').append(canvas);
+        const ctx = canvas.getContext('2d');
+        let cells = [];
+        const layout = () => {
+          // The footer field stands on the footer's top edge, however many lines the footer wraps to.
+          if (mode === 'footer') canvas.style.bottom = `${document.querySelector('.foot-bar').offsetHeight}px`;
+          const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+          canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const reach = mode === 'corner' ? Math.hypot(w, h) * 0.7 : h;
+          cells = [];
+          // Tiles stay out from under text: every text block clears its own patch of floor.
+          const box = canvas.getBoundingClientRect();
+          const holes = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dl, summary, .btn, .honey)')].map((e) => e.getBoundingClientRect())
+            .filter((b) => b.bottom > box.top && b.top < box.bottom)
+            .map((b) => [b.left - box.left, b.top - box.top, b.right - box.left, b.bottom - box.top]);
+          // Distance from a tile to the nearest text block: tiles thin out over 28px and stop 10px short of it.
+          const gap = (x, y) => Math.min(Infinity, ...holes.map(([a, b, c, e]) => Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - y, 0, y - e))));
+          // The floor under the footer is laid fuller than the one under the first screen, where the text is.
+          const tones = mode === 'footer' ? ['#a3d9b3', '#c2e6cc', '#dcf0e1'] : ['#cfe8d6', '#dfeee3', '#ebf3ed'];
+          for (let row = 0, y = h; y > -R; row++, y -= DY) {
+            for (let col = 0, x = w - (row % 2) * DX / 2; x > -R; col++, x -= DX) {
+              const d = (mode === 'corner' ? Math.hypot(w - x, h - y) : h - y) / reach;
+              const r = rand(row * 997 + col);
+              if (d >= 1 || r > (1 - d) ** 1.8) continue;
+              const g = gap(x, y);
+              if (g < 10 || (g < 38 && rand(row * 13 + col * 17) > (g - 10) / 28)) continue;
+              const spark = rand(row * 31 + col * 7) < 0.025 && d < 0.55;
+              cells.push({ x, y, delay: d * 1800 + r * 260, color: spark ? (mode === 'footer' ? '#4ade80' : '#86efac') : tones[d < 0.3 ? 0 : d < 0.6 ? 1 : 2] });
+            }
+          }
+          cells.sort((p, q) => p.delay - q.delay);
+        };
+        // Tiles only ever appear, so each frame draws just the ones that came due since the last.
+        const lay = () => {
+          let next = 0;
+          const start = performance.now();
+          const frame = (now) => {
+            const t = still ? Infinity : now - start;
+            for (; next < cells.length && cells[next].delay <= t; next++) { ctx.fillStyle = cells[next].color; hex(ctx, cells[next].x, cells[next].y); }
+            if (next < cells.length) requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        };
+        layout();
+        if (mode === 'corner' || still) lay();
+        else new IntersectionObserver((entries, io) => { if (entries[0].isIntersecting) { io.disconnect(); lay(); } }).observe(canvas);
+        let timer;
+        addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { layout(); for (const c of cells) { ctx.fillStyle = c.color; hex(ctx, c.x, c.y); } }, 150); });
+      };
+      // Reading pages keep the tiles out from under the text, and short pages would stack both fields: there, only the footer field.
+      // The holes follow the text, so wait for the fonts that set it.
+      document.fonts.ready.then(() => {
+        if (!document.querySelector('.reading') && document.documentElement.scrollHeight > innerHeight * 1.8) field('corner');
+        field('footer');
+      });
+    })();
+  </script>
 </body>
 </html>
