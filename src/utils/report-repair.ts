@@ -147,14 +147,14 @@ export function generateRepairHtml(repair: RepairData): string {
 
   // ---- contact details the answers give, against the site ----
   const verdict = (c: RepairData['claims'][number]) => c.verdict === 'confirmed'
-    ? pill(c.topic === 'website' ? 'Yours' : 'On your site', GREEN)
+    ? pill(c.topic === 'website' ? 'Yours' : c.topic === 'listing' ? 'Linked from your site' : 'On your site', GREEN)
     : c.verdict === 'wrong'
       ? `${pill('Wrong', RED)} <span class="text-xs text-gray-600 dark:text-gray-400">your site shows ${esc(c.site ?? '')}</span>`
-      : pill(c.topic === 'website' ? 'Not linked from your site' : 'Not on your site', AMBER);
+      : pill(c.topic === 'website' || c.topic === 'listing' ? 'Not linked from your site' : 'Not on your site', AMBER);
   const order = { wrong: 0, unconfirmed: 1, confirmed: 2 } as const;
   const claims = [...repair.claims].sort((a, b) => order[a.verdict] - order[b.verdict]);
   const contact = section('repair-contact', 'fa-address-card', 'Your contact details in the answers', claims.length ? `
-            ${muted('Phones, emails and websites the answers gave next to your name, compared with your site. Wrong ones come first.')}
+            ${muted('Phones, emails, websites and listings the answers gave next to your name, compared with your site. A listing is a directory page that names other businesses too. Wrong ones come first.')}
             ${table(['About', 'What the answers say', 'Where', 'Against your site'], claims.map(c => tr([
               `<span class="text-gray-600 dark:text-gray-400">${esc(c.topic)}</span>`,
               `<span class="text-gray-900 dark:text-white break-all">${esc(c.said)}</span>`,

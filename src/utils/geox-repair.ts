@@ -77,7 +77,8 @@ export interface ScoredAnswer extends RepairAnswer {
 
 export interface Where { questionId: string; engineId: string }
 
-export type ContactTopic = 'phone' | 'email' | 'website';
+/** "listing": a website the answers gave next to the name that is a directory page of other businesses too. */
+export type ContactTopic = 'phone' | 'email' | 'website' | 'listing';
 export interface Claim {
   topic: ContactTopic;
   said: string;
@@ -334,6 +335,43 @@ export async function loadRepairInput(project: string, site: SiteFacts): Promise
   };
 }
 
+/** A host's name: its longest label ("mental-training" for mental-training.ro). */
+const label = (h: string) => h.split('.').sort((x, y) => y.length - x.length)[0];
+
+/** A name's words in every order, for up to 3 words: "Pitei Diana" is "Diana Pitei". */
+const orders = (w: string[]): string[][] => (w.length <= 1 || w.length > 3 ? [w] : w.flatMap((x, i) => orders([...w.slice(0, i), ...w.slice(i + 1)]).map(r => [x, ...r])));
+const mentions = (text: string, name: string) => {
+  const t = words(text);
+  return orders(words(name).trim().split(' ')).some(o => t.includes(` ${o.join(' ')} `));
+};
+
+/**
+ * One name per person (probe 4: "Gordan Ana Camelia" and "Camelia Gordan"): a person's name whose words, 2 or more,
+ * are all in one wider name (or are the same words in another order) goes with it; a name inside two different ones
+ * ("Ana Maria" in "Ana Maria Pop" and "Ana Maria Ionescu") stays apart. Each group shows the name the most answers
+ * use (count), then the longer one. Returns the names to rename.
+ */
+export function samePeople(persons: string[], count: (name: string) => number = () => 0): Map<string, string> {
+  const set = (n: string) => new Set(words(n).trim().split(' '));
+  const sub = (a: Set<string>, b: Set<string>) => [...a].every(w => b.has(w));
+  const wider = (a: Set<string>, b: Set<string>) => sub(a, b) && !sub(b, a);
+  const key = (n: string) => [...set(n)].sort().join(' ');
+  const groups = new Map<string, string[]>();
+  for (const n of persons) {
+    const w = set(n);
+    const top = w.size < 2 ? [] : persons.filter(m => wider(w, set(m)) && !persons.some(k => wider(set(m), set(k))));
+    if (new Set(top.map(key)).size > 1) continue;
+    const k = top.length ? key(top[0]) : key(n);
+    groups.set(k, [...(groups.get(k) ?? []), n]);
+  }
+  const map = new Map<string, string>();
+  for (const members of groups.values()) {
+    const shown = [...members].sort((a, b) => count(b) - count(a) || b.length - a.length || a.localeCompare(b))[0];
+    for (const m of members) if (m !== shown) map.set(m, shown);
+  }
+  return map;
+}
+
 /** Competitors by the number of answers to the buyer questions that name them, most named first. */
 export function rankRivals(repair: Pick<RepairData, 'answers' | 'questions'>): Array<{ name: string; named: number; questionIds: string[] }> {
   const buyer = new Set(repair.questions.filter(q => q.kind !== 'comparison').map(q => q.id));
@@ -436,6 +474,16 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   const questions: RepairQuestion[] = input.questions.map(q => ({ ...q, page: q.kind === 'comparison' ? undefined : pageFor(q) }));
   const buyer = questions.filter(q => q.kind !== 'comparison');
 
+  // One name per person across questions and engines.
+  const people = [...new Set(Object.values(input.perQuestion).flatMap((d: any) => (d?.brands ?? [])
+    .filter((b: any) => b?.value && /person/i.test(String(b.type ?? '')) && !isSubject(String(b.value))).map((b: any) => String(b.value))))];
+  const answersNaming = (n: string) => Object.values(input.perQuestion).reduce((sum: number, d: any) =>
+    sum + Object.values((d?.brands ?? []).find((b: any) => String(b?.value) === n)?.mentionsByModel ?? {}).filter(v => Number(v) > 0).length, 0);
+  const merged = samePeople(people, answersNaming);
+  const canon = (n: string) => merged.get(n) ?? n;
+  /** The names a competitor goes by: its own and the ones merged into it. */
+  const namesOf = (n: string) => [n, ...[...merged].filter(([, to]) => to === n).map(([from]) => from)];
+
   const answers: ScoredAnswer[] = input.answers.map(a => ({
     ...a,
     // Named in its own words: a citation of the site alone is "cites your site", not a name.
@@ -443,7 +491,8 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     siteCited: a.citations.some(ownHost) || linksYou(a.text),
     competitors: (input.perQuestion[a.questionId]?.brands ?? [])
       .filter((b: any) => Number(b?.mentionsByModel?.[a.engineId]) > 0 && b?.value && isBusiness(b) && !isSubject(String(b.value)) && !BARE_DOMAIN.test(String(b.value)))
-      .map((b: any) => String(b.value)),
+      .map((b: any) => canon(String(b.value)))
+      .filter((c: string, i: number, all: string[]) => all.indexOf(c) === i),
   }));
   const of = (qid: string) => answers.filter(a => a.questionId === qid);
 
@@ -463,7 +512,7 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
       if (!v || !isBusiness(b) || isSubject(v) || BARE_DOMAIN.test(v)) continue;
       for (const s of b?.sources ?? []) {
         const k = keyOf(String(s?.url ?? ''));
-        if (k) extracted.set(k, (extracted.get(k) ?? new Set()).add(v));
+        if (k) extracted.set(k, (extracted.get(k) ?? new Set()).add(canon(v)));
       }
     }
   }
@@ -479,10 +528,14 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   }
   const ranked = [...cited.values()].sort((a, b) => b.where.length - a.where.length || b.competitors.length - a.competitors.length);
   // Each cited page is read once, for the sources table and for Beat Them.
-  const checks = new Map<string, Promise<PageCheck>>();
-  const check = (url: string) => {
-    if (!checks.has(url)) checks.set(url, readPage(url).then(text => (text === null ? 'unreadable' : namesYou(text) ? 'names-you' : 'does-not')));
-    return checks.get(url)!;
+  const texts = new Map<string, Promise<string | null>>();
+  const textOf = (url: string) => {
+    if (!texts.has(url)) texts.set(url, readPage(url));
+    return texts.get(url)!;
+  };
+  const check = async (url: string): Promise<PageCheck> => {
+    const text = await textOf(url);
+    return text === null ? 'unreadable' : namesYou(text) ? 'names-you' : 'does-not';
   };
   const sources: Source[] = await mapPool(ranked.slice(0, MAX_SOURCES), 6, async s => ({ ...s, page: await check(s.url) }));
 
@@ -490,13 +543,20 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   // Only from the rows and items that name it and no other business: a phone next to a rival's name is the rival's.
   const raw: Array<{ topic: ContactTopic; said: string; key: string; where: Where }> = [];
   for (const a of answers.filter(x => x.named)) {
-    for (const block of blocksNaming(ownWords(a.text), l => namesYou(plainMarkdown(l))).filter(b => !a.competitors.some(c => contains(b, c)))) {
+    for (const block of blocksNaming(ownWords(a.text), l => namesYou(plainMarkdown(l))).filter(b => !a.competitors.some(c => namesOf(c).some(n => contains(b, n))))) {
       const rest = block.replace(URL_RE, ' ');
       for (const p of rest.match(PHONE) ?? []) if (p.replace(/\D/g, '').length >= 9) raw.push({ topic: 'phone', said: p.trim(), key: digits(p), where: where(a) });
       for (const e of rest.match(EMAIL) ?? []) raw.push({ topic: 'email', said: e.toLowerCase(), key: e.toLowerCase(), where: where(a) });
       for (const h of new Set((block.match(URL_RE) ?? []).map(host).filter(Boolean))) raw.push({ topic: 'website', said: h, key: h, where: where(a) });
     }
   }
+  // A website that is a directory page of other businesses too is a listing, not a site (probe 4: psihologi-cluj.ro):
+  // the listing actions' rule, on every cited page of the host.
+  const byHost = new Map<string, Set<string>>();
+  for (const s of cited.values()) for (const c of s.competitors) byHost.set(s.host, (byHost.get(s.host) ?? new Set()).add(c));
+  const owns = (c: string, h: string) => fold(c).replace(/[^a-z0-9]/g, '') === label(h);
+  const isListing = (h: string) => !PLATFORMS.test(h) && [...(byHost.get(h) ?? [])].some(c => !owns(c, h));
+  for (const c of raw) if (c.topic === 'website' && !ownHost(`https://${c.key}`) && isListing(c.key)) c.topic = 'listing';
   const claims: Claim[] = [];
   const claimKeys = new Map<Claim, string>();
   for (const c of raw) {
@@ -591,9 +651,8 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     if (page) h.pages.push(page);
     hosts.set(s.host, h);
   }
-  const label = (h: string) => h.split('.').sort((x, y) => y.length - x.length)[0];
   const listings = [...hosts]
-    .filter(([h, x]) => x.competitors.size >= 2 && !PLATFORMS.test(h) && ![...x.competitors].some(c => fold(c).replace(/[^a-z0-9]/g, '') === label(h)))
+    .filter(([h, x]) => x.competitors.size >= 2 && !PLATFORMS.test(h) && ![...x.competitors].some(c => owns(c, h)))
     .sort((a, b) => new Set(b[1].hits.map(x => said(x.w))).size - new Set(a[1].hits.map(x => said(x.w))).size || b[1].competitors.size - a[1].competitors.size)
     .slice(0, 3);
   for (const [h, x] of listings) {
@@ -643,11 +702,17 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
     const rivals: BeatRival[] = await Promise.all(top.map(async r => {
       // Its own site: a cited host whose name holds its whole name run together ("mental-training.ro" for "Mental
       // Training", "psihologdianapitei.ro" for "Diana Pitei"); not "psihologie.ro" for "Cabinet de Psihologie X".
-      const site = ranked.map(x => x.host).find(h => compact(r.name).length >= 5 && compact(label(h)).includes(compact(r.name)));
+      const site = ranked.map(x => x.host).find(h => namesOf(r.name).some(n => compact(n).length >= 5 && compact(label(h)).includes(compact(n))));
       const ownPages = ranked.filter(x => x.host === site).map(x => ({ url: x.url, where: x.where }));
+      // A page counts for them only if its text names them (the extraction ties every page of an answer to every
+      // business in it: probe 4 gave Diana Pitei's profile to another psychologist); one we cannot read, only if its
+      // address names them. And it must not name you.
       const elsewhere = ranked.filter(x => x.host !== site && x.competitors.includes(r.name)).slice(0, 10);
-      const withoutYou = (await mapPool(elsewhere, 6, async x => ({ url: x.url, where: x.where, page: await check(x.url) })))
-        .filter((x): x is BeatRival['withoutYou'][number] => x.page !== 'names-you');
+      const withoutYou = (await mapPool(elsewhere, 6, async x => {
+        const text = await textOf(x.url);
+        const theirs = namesOf(r.name).some(n => mentions(text ?? x.url, n));
+        return theirs && !(text !== null && namesYou(text)) ? { url: x.url, where: x.where, page: (text === null ? 'unreadable' : 'does-not') as Exclude<PageCheck, 'names-you'> } : null;
+      })).filter((x): x is BeatRival['withoutYou'][number] => x !== null);
       return { name: r.name, named: r.named, ...(site ? { site } : {}), ownPages, withoutYou };
     }));
     const board = [...buyer, ...questions.filter(q => q.kind === 'comparison')].map(q => {

@@ -170,6 +170,16 @@ async function processWithConcurrency<T, R>(
 }
 
 
+/** answer.json holds the model's text (not an error, not empty). */
+async function hasAnswerText(answerFile: string): Promise<boolean> {
+  try {
+    const json = JSON.parse(await fs.readFile(answerFile.replace(/\.md$/, '.json'), 'utf-8'));
+    return !json?.error && String(json?.choices?.[0]?.message?.content ?? '').trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
 async function answerAlreadyExists(answerFile: string): Promise<{ exists: boolean; size?: number }> {
   try {
     const stats = await fs.stat(answerFile);
@@ -408,6 +418,11 @@ async function main(): Promise<void> {
     try {
       const answerFile = path.join(botFolder, 'answer.md');
       const answerCheck = await answerAlreadyExists(answerFile);
+      // Completing a date (geox-repair-report): an answer the model gave is kept even when short, so a later run
+      // (Beat Them, a rerun) neither pays for it again nor changes the report; only an empty one is fetched again.
+      if (!answerCheck.exists && answerCheck.size !== undefined && process.env.AICW_ANSWERS_DATE && await hasAnswerText(answerFile)) {
+        answerCheck.exists = true;
+      }
       
       if (answerCheck.exists) {
         tracker.update(operationCount, `${colorize(q.folder, 'dim')} / ${colorize(cfg.id, 'cyan')} - Already exists (${formatFileSize(answerCheck.size || 0)})`);
