@@ -140,7 +140,7 @@ const partsOf = (name: string) => name.split(/\s*[·|–—]\s*|\s+-\s+|:\s+|,\s
 
 /**
  * The business's names (geox.md 2.0.3, probe 3): the names it is found by in answers, and the one the report shows.
- * Found by its JSON-LD business name and people, each name also split at title separators; only when the JSON-LD
+ * Found by its JSON-LD business name and people, each name also by its first part that is a name; only when the JSON-LD
  * names none, by the question writer's brand and the extra names. Also by its domain's label. A name whose words
  * are all words of the questions is a category and a city ("Psiholog Cluj-Napoca"), not a name: left out, as a part
  * without a capital ("psihoterapeut").
@@ -155,7 +155,9 @@ export function businessNames(site: Pick<SiteFacts, 'domain' | 'businessNames' |
   const generic = (w: string) => asked.filter(q => q.some(g => like(g, w))).length >= inQuestions;
   // A name has a capitalized word that is not a category word: "Bianca Iuga", "Dentavis"; not "psihoterapeut".
   const proper = (n: string) => n.split(/[^\p{L}\p{N}]+/u).some(w => w.length >= 3 && /^[\p{Lu}\p{N}]/u.test(w) && !generic(words(w).trim()));
-  const withParts = (list: string[]) => list.flatMap(n => [...partsOf(n), n]).filter(proper);
+  // Of a name's parts only the first that is a name: "Cabinet Individual de Psihologie", the legal form of every
+  // psychologist's practice, is not this one's ("Psihoterapeut Bianca Iuga - Cabinet Individual de Psihologie").
+  const withParts = (list: string[]) => list.flatMap(n => [partsOf(n).find(proper), n]).filter((n): n is string => Boolean(n) && proper(n!));
   const people = site.people.filter(n => n.trim().length >= 3);
   const own = [...withParts(site.businessNames), ...people];
   const label = site.domain.split('.').sort((a, b) => b.length - a.length)[0] ?? '';
