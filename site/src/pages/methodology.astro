@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: 'Why can a manual ChatGPT check show a different result than my GEOX score?',
-    a: 'GEOX queries model APIs (GPT-5.4 Nano and Gemini 3 Flash with web search) with no personal chat history. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
+    a: 'GEOX queries model APIs with web search and no personal chat history: GPT-5.4 Nano and Perplexity Sonar for the free score, plus Gemini 3 Flash in paid reports. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
   },
 ];
 
@@ -234,7 +234,7 @@ const schemas = [
         </ul>
 
         <h2 id="how-scans-run-and-limits">How scans run and their limits</h2>
-        <p>GEOX currently queries two models through their APIs with web search enabled: <strong>GPT-5.4 Nano</strong> and <strong>Gemini 3 Flash</strong>. Every finding in the $9 repair report and every rival card in the <a href="/sample/beat-them/">$19 Beat Them report</a> is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
+        <p>GEOX queries models through their APIs with web search enabled. The free score asks <strong>GPT-5.4 Nano</strong> and <strong>Perplexity Sonar</strong>; paid reports add <strong>Gemini 3 Flash</strong>. Every finding in the $9 repair report and every rival card in the <a href="/sample/beat-them/">$19 Beat Them report</a> is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
         <p>Keep two limits in mind when reading any AI visibility score:</p>
         <ul>
           <li><strong>APIs differ from consumer chats.</strong> A signed-in buyer’s ChatGPT or Gemini app reflects their location, chat history and wording, so it can return a different shortlist than an API scan.</li>

@@ -184,6 +184,10 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .parts td { font-weight: 500; }
 .parts td:nth-child(2) { font-weight: 400; color: var(--ink-2); }
 .parts-note { margin-top: 12px; }
+/* The buyer questions the engines were asked, ruled like the parts table below them. */
+.asked { margin-top: 32px; max-width: 54ch; }
+.asked ol { margin: 10px 0 0; padding: 0; list-style: none; }
+.asked li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .again { margin-top: 28px; }
 /* While the engine scans, a slow diagonal wave keeps crossing the idle pixels; nothing is lit until the score is in. */
 @media (prefers-reduced-motion: no-preference) {
@@ -440,7 +444,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .result-copy, .result-figure { display: contents; }
   .result .display { order: 1; }
   .result .score { order: 2; margin-top: 32px; max-width: 460px; }
-  .result :is(.lead, .again, .parts, .parts-note) { order: 3; }
+  .result :is(.lead, .again, .asked, .parts, .parts-note) { order: 3; }
   .result .lead { margin-top: 32px; }
   .prices.order { grid-template-columns: 1fr; }
 }

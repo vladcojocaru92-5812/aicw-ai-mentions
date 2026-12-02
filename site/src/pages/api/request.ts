@@ -13,5 +13,5 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     const { brand, domain, email, plan, checkId } = parsed.value;
     await env.DB.prepare('INSERT INTO requests (brand, domain, email, plan, check_id) VALUES (?, ?, ?, ?, ?)').bind(brand, domain, email, plan, checkId).run();
   }
-  return redirect('/thanks', 303);
+  return redirect('/thanks/', 303);
 };

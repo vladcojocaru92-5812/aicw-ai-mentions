@@ -15,7 +15,7 @@ const labels = domain.split('.');
 const score = result?.overall ?? 0;
 // One pixel per point, lit in reading order, so the score can be counted in rows of ten.
 const pixels = Array.from({ length: 100 }, (_, i) => ({ x: i % 10, y: Math.floor(i / 10), on: status === 'done' && i < score }));
-const engines: [string, number | null][] = result ? Object.entries(result.perEngine) : [['GPT-5.4 Nano', null], ['Gemini 3 Flash', null]];
+const engines: [string, number | null][] = result ? Object.entries(result.perEngine) : [['GPT-5.4 Nano', null], ['Perplexity Sonar', null]];
 const percent = (weight: number) => `${Math.round(weight * 100)}%`;
 
 // The offer the visitor clicked on the landing leads; the repair report otherwise.
@@ -33,13 +33,13 @@ const offers = [
         <h1 id="headline" class="display"><span class="result-domain">{labels.map((label, i) => <>{i > 0 && <>.<wbr /></>}{label}</>)}</span> <span class="hero-line">in <span class="h-2">AI recommendations</span></span></h1>
 
         {status === 'running' && (
-          <p class="lead" role="status">We’re asking GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
+          <p class="lead" role="status">We’re asking GPT-5.4 Nano and Perplexity Sonar the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
         )}
 
         {status === 'failed' && (
           <>
             <p class="lead" role="alert">We couldn’t finish the check for {domain}. Try again in a minute.</p>
-            <form class="again" method="post" action="/api/check">
+            <form class="again" method="post" action="/api/check/">
               <input type="hidden" name="domain" value={domain} />
               <button class="btn" type="submit">Check again</button>
             </form>
@@ -48,7 +48,13 @@ const offers = [
 
         {result && (
           <>
-            <p class="lead">We asked GPT-5.4 Nano and Gemini 3 Flash the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
+            <p class="lead">We asked GPT-5.4 Nano and Perplexity Sonar the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
+            {!!result.questions?.length && (
+              <div class="asked">
+                <p class="label" id="asked">The questions we asked</p>
+                <ol aria-labelledby="asked">{result.questions.map((question) => <li>{question}</li>)}</ol>
+              </div>
+            )}
             <table class="parts">
               <caption class="label">What makes up your score</caption>
               <thead><tr><th scope="col">Part</th><th scope="col">Weight</th><th scope="col">Score</th></tr></thead>
@@ -92,7 +98,7 @@ const offers = [
           <h2 id="report" class="headline">The answers behind <span class="h-2">your {score}</span></h2>
           <p class="lead">Your free score counts what the models said. A report shows it: the questions, the answers, the pages they cited and the first edit worth making on your website.</p>
 
-          <form class="paper prices order" method="post" action="/api/request">
+          <form class="paper prices order" method="post" action="/api/request/">
             <label class="order-email">Email for your report
               <input name="email" type="email" required maxlength="254" placeholder="you@yourbrand.com" autocomplete="email" />
             </label>
@@ -118,7 +124,7 @@ const offers = [
     if (status === 'running') {
       const poll = async () => {
         try {
-          const res = await fetch(`/api/check/${id}`, { cache: 'no-store' });
+          const res = await fetch(`/api/check/${id}/`, { cache: 'no-store' });
           if ((await res.json()).status !== 'running') return location.reload();
         } catch {}
         setTimeout(poll, 3000);

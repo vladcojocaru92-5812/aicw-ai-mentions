@@ -21,7 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
     '- Repair report ($9 once, no subscription): collected questions, answers, and cited pages behind the score, prioritized findings, one editing brief for a developer or AI editor, and paste-ready files matched to the findings (llms.txt, robots.txt rules for AI crawlers, FAQ JSON-LD markup, meta titles and descriptions).',
     '- Beat Them report ($19 once, no subscription): everything in the repair report plus side-by-side cards for up to three competitors the models named, their cited pages and domains, third-party sources to win, and a closing plan.',
     '- Scoring weights (deterministic, no LLM judge, no sentiment score): mentions vs top brand 35%, appearance position 25%, engine coverage 20%, cited sources vs top brand 20%.',
-    '- Current scan APIs: GPT-5.4 Nano and Gemini 3 Flash with web search. Because scans use model APIs, a signed-in buyer chat can show a different answer.',
+    '- Current scan APIs, all with web search: the free score asks GPT-5.4 Nano and Perplexity Sonar; paid reports add Gemini 3 Flash. Because scans use model APIs, a signed-in buyer chat can show a different answer.',
     '',
     '## Core pages',
     '',

@@ -48,7 +48,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
 <Base
   title="Free AI Visibility Checker for Small Businesses | GEOX"
-  description="Free AI visibility checker for small businesses. We ask GPT and Gemini buyer questions and show your 0 to 100 score and report options on the page."
+  description="Free AI visibility checker for small businesses. We ask GPT and Perplexity buyer questions and show your 0 to 100 score and report options on the page."
   schemas={schemas}
 >
   <main>
@@ -57,7 +57,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
         <h1 id="headline" class="display">Does your brand show up <span class="hero-line">in <span class="h-2">AI recommendations?</span></span></h1>
         <p class="lead">See how often ChatGPT and Gemini mention your business and which brands they recommend alongside yours.</p>
 
-        <form id="check" class="paper slip" method="post" action="/api/check">
+        <form id="check" class="paper slip" method="post" action="/api/check/">
           <p class="slip-title label" id="slip-title" hidden></p>
           <label>Your website
             <input name="domain" required maxlength="253" pattern=".*\..*" placeholder="yourbrand.com" inputmode="url" autocomplete="url" title="A website address, like yourbrand.com" />
@@ -85,7 +85,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
             <p class="verdict">Weak <small>{score}/100</small></p>
             <dl class="engines">
               <dt>GPT-5.4 Nano</dt><dd>34</dd>
-              <dt>Gemini 3 Flash</dt><dd>48</dd>
+              <dt>Perplexity Sonar</dt><dd>48</dd>
             </dl>
             <p class="stamp">Example · illustrative bakery and numbers</p>
           </div>

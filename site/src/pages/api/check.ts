@@ -18,5 +18,5 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   await env.DB.prepare('INSERT INTO checks (id, domain) VALUES (?, ?)').bind(id, domain).run();
   // The offer the visitor clicked on the landing leads the offers on their score page.
   const plan = form.get('plan');
-  return redirect(`/score/${id}${plan === 'beat' ? '?plan=beat' : ''}`, 303);
+  return redirect(`/score/${id}/${plan === 'beat' ? '?plan=beat' : ''}`, 303);
 };

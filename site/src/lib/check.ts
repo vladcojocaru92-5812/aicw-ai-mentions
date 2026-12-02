@@ -1,7 +1,8 @@
 // A free check: created by POST /api/check, shown on /score/<id>, filled in by the engine.
 export type Part = { key: string; label: string; value: number; weight: number };
-// Same shape as VisibilityScore in src/utils/visibility-score.ts, with engines keyed by display name.
-export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[] };
+// The AICW_GEOX_RESULT line of src/actions/geox-free-check.ts: VisibilityScore with engines keyed by display name,
+// plus the buyer questions the engines were asked.
+export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[] };
 export type Check = { id: string; domain: string; status: 'running' | 'done' | 'failed'; result: Score | null; created_at: string };
 
 // 128 random bits: the id is the only key to a score page, so it must not be guessable.
@@ -53,5 +54,9 @@ export function stubScore(domain: string): Score {
   const overall = Math.round(breakdown.reduce((sum, p) => sum + p.value * p.weight, 0));
   const spread = pick(20) - 10;
   const clamp = (n: number) => Math.max(0, Math.min(100, n));
-  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Gemini 3 Flash': clamp(overall + spread) }, breakdown };
+  const questions = [
+    'Which businesses would you recommend for what this website offers? Please include names and links.',
+    'What are the best options near me for this kind of service, and where can I read reviews of them?',
+  ];
+  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions };
 }
