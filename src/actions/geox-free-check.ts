@@ -6,7 +6,7 @@
  * Reads the site's title and description, has GPT-5.4 Nano (no web search) name the brand and
  * write two buyer questions, scans them with the geox_free preset and prints one line on stdout:
  *
- *   AICW_GEOX_RESULT:{"domain","brand","questions","overall","perEngine","breakdown"}
+ *   AICW_GEOX_RESULT:{"domain","brand","questions","overall","perEngine","breakdown","technical"}
  *
  * perEngine is keyed by the names the score page shows. Scan logs go to stderr. When the check
  * cannot run, it exits 1 with the reason on stderr.
@@ -18,6 +18,7 @@ import { fileURLToPath } from 'url';
 import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs } from '../utils/project-utils.js';
+import { technicalSummary } from '../utils/geo-signals.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PRESET = 'geox_free';
@@ -134,11 +135,14 @@ async function main(): Promise<void> {
   if (built.status !== 0) fail(`The scan failed for ${domain}`);
 
   const file = await getLatestCompiledFile(project, AGGREGATED_DIR_NAME, await getTargetDateFromProjectOrEnvironment(project));
-  const score = file ? (await loadDataJs(file)).data.score : null;
+  const data = file ? (await loadDataJs(file)).data : null;
+  const score = data?.score;
   if (!score) fail(`The scan gave no score for ${domain}`);
 
   const perEngine = Object.fromEntries(Object.entries(score.perEngine).map(([id, value]) => [ENGINE_NAMES[id] ?? id, value]));
-  console.log(`AICW_GEOX_RESULT:${JSON.stringify({ domain, brand, questions, overall: score.overall, perEngine, breakdown: score.breakdown })}`);
+  // AI bots, llms.txt, sitemap and homepage schema from fetch-geo-signals (no model call): the free page shows them.
+  const technical = technicalSummary(data?.geoSignals);
+  console.log(`AICW_GEOX_RESULT:${JSON.stringify({ domain, brand, questions, overall: score.overall, perEngine, breakdown: score.breakdown, technical })}`);
 }
 
 main().catch(error => fail(error?.message ?? String(error)));

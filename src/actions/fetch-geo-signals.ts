@@ -123,9 +123,10 @@ async function main(): Promise<void> {
   }
   const targetDate = await getTargetDateFromProjectOrEnvironment(project);
 
-  const url = resolveTargetUrl(argv, process.env);
+  // Without --url or AICW_GEO_SIGNALS_URL, the site is the project's domain (set by the GEOX checks).
+  const url = resolveTargetUrl(argv, process.env) ?? (projectConfig.domain ? `https://${projectConfig.domain}` : null);
   if (!url) {
-    logger.warn('No target URL configured. Pass --url https://brand-site or set AICW_GEO_SIGNALS_URL. Skipping GEO signals.');
+    logger.warn('No target URL configured. Pass --url https://brand-site, set AICW_GEO_SIGNALS_URL or add domain to project.json. Skipping GEO signals.');
     await logger.showSummary();
     return;
   }

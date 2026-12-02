@@ -427,3 +427,32 @@ export function resolveTargetUrl(argv: string[], env: Record<string, string | un
   }
   return env.AICW_GEO_SIGNALS_URL ?? null;
 }
+
+/** The free score page's technical check (geox.md 2.0.2). null means it could not be checked. */
+export interface TechnicalSummary {
+  blockedBots: string[] | null;
+  llmsTxt: boolean | null;
+  sitemapUrls: number | null;
+  schemaTypes: string[] | null;
+}
+
+// Value types that only live inside another type; the page lists what the homepage declares itself to be.
+// ponytail: a fixed list; a nested type it misses only adds a name to the row.
+const NESTED_TYPES = new Set(['PostalAddress', 'GeoCoordinates', 'OpeningHoursSpecification', 'City', 'AdministrativeArea', 'Country', 'State', 'Place',
+  'Question', 'Answer', 'ListItem', 'ImageObject', 'ContactPoint', 'PropertyValue', 'Offer', 'EntryPoint', 'SearchAction', 'ReadAction', 'GeoShape', 'Rating']);
+
+export function technicalSummary(geo?: GeoSignalsData | null): TechnicalSummary {
+  const obs = geo?.observations ?? [];
+  const robots = obs.find(o => o.data?.robots)?.data.robots as RobotsFacts | undefined;
+  const llms = obs.find(o => o.url?.endsWith('/llms.txt') && typeof o.data?.present === 'boolean');
+  const homepage = obs.find(o => o.data?.homepage)?.data.homepage as HomepageFacts | undefined;
+  const sitemapRun = geo?.runs.find(r => r.source === 'sitemap');
+  const sitemap = obs.find(o => o.data?.analysis)?.data.analysis as SitemapAnalysis | undefined;
+  return {
+    blockedBots: robots ? AI_BOTS.filter(b => robots.aiBots[b] === 'blocked') : null,
+    llmsTxt: llms ? Boolean(llms.data.present) : null,
+    // A sitemap run that only met 404s found none (0); one that hit errors could not tell (null).
+    sitemapUrls: !sitemapRun || sitemapRun.status === 'error' ? null : sitemap?.totalUrls ?? 0,
+    schemaTypes: homepage ? homepage.jsonLdTypes.filter(t => !NESTED_TYPES.has(t)) : null,
+  };
+}

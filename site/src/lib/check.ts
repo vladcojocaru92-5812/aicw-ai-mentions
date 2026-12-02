@@ -2,7 +2,9 @@
 export type Part = { key: string; label: string; value: number; weight: number };
 // The AICW_GEOX_RESULT line of src/actions/geox-free-check.ts: VisibilityScore with engines keyed by display name,
 // plus the buyer questions the engines were asked.
-export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[] };
+// technicalSummary() in src/utils/geo-signals.ts; null means the engine could not check it.
+export type Technical = { blockedBots: string[] | null; llmsTxt: boolean | null; sitemapUrls: number | null; schemaTypes: string[] | null };
+export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[]; technical?: Technical };
 export type Check = { id: string; domain: string; status: 'running' | 'done' | 'failed'; result: Score | null; created_at: string };
 
 // 128 random bits: the id is the only key to a score page, so it must not be guessable.
@@ -58,5 +60,6 @@ export function stubScore(domain: string): Score {
     'Which businesses would you recommend for what this website offers? Please include names and links.',
     'What are the best options near me for this kind of service, and where can I read reviews of them?',
   ];
-  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions };
+  const technical: Technical = { blockedBots: pick(1) ? [] : ['GPTBot', 'CCBot'], llmsTxt: Boolean(pick(1)), sitemapUrls: pick(60), schemaTypes: pick(1) ? ['WebSite'] : [] };
+  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions, technical };
 }

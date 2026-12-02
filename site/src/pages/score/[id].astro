@@ -17,6 +17,15 @@ const score = result?.overall ?? 0;
 const pixels = Array.from({ length: 100 }, (_, i) => ({ x: i % 10, y: Math.floor(i / 10), on: status === 'done' && i < score }));
 const engines: [string, number | null][] = result ? Object.entries(result.perEngine) : [['GPT-5.4 Nano', null], ['Perplexity Sonar', null]];
 const percent = (weight: number) => `${Math.round(weight * 100)}%`;
+// The technical check (no model call): what a crawler finds on the site. null = could not check.
+const tech = result?.technical;
+const unknown = 'Could not check';
+const techRows: [string, string][] = tech ? [
+  ['AI crawlers blocked in robots.txt', tech.blockedBots === null ? unknown : tech.blockedBots.length ? tech.blockedBots.join(', ') : 'None'],
+  ['Sitemap', tech.sitemapUrls === null ? unknown : tech.sitemapUrls ? `${tech.sitemapUrls} pages` : 'Not found'],
+  ['Structured data on your homepage', tech.schemaTypes === null ? unknown : tech.schemaTypes.length ? tech.schemaTypes.join(', ') : 'None'],
+  ['llms.txt (optional)', tech.llmsTxt === null ? unknown : tech.llmsTxt ? 'Found' : 'Not found'],
+] : [];
 
 // The offer the visitor clicked on the landing leads; the repair report otherwise.
 const lead = Astro.url.searchParams.get('plan') === 'beat' ? 'beat' : 'repair';
@@ -65,6 +74,14 @@ const offers = [
               </tbody>
             </table>
             <p class="fine parts-note">Each part is scored from 0 to 100. Weighted together, they make your {score}.</p>
+            {techRows.length > 0 && (
+              <table class="parts">
+                <caption class="label">Technical check</caption>
+                <tbody>
+                  {techRows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+                </tbody>
+              </table>
+            )}
           </>
         )}
       </div>
