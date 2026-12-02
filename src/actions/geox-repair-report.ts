@@ -28,7 +28,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { DATE_FOLDER_NAME_PATTERN_REGEX, GET_ANSWERS_DIR_FOR_QUESTION, OUTPUT_DIR, QUESTIONS_DIR } from '../config/paths.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, loadDataJs, saveDataJs } from '../utils/project-utils.js';
-import { normalizeDomain, readPage, readSiteFacts } from '../utils/geox-site.js';
+import { businessNames, normalizeDomain, readPage, readSiteFacts } from '../utils/geox-site.js';
 import { analyzeRepair, loadRepairInput, QuestionMeta, REPAIR_ENGINES } from '../utils/geox-repair.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -91,9 +91,9 @@ async function main(): Promise<void> {
     const dates = first ? (await fs.readdir(GET_ANSWERS_DIR_FOR_QUESTION(project, first)).catch(() => [])).filter(d => DATE_FOLDER_NAME_PATTERN_REGEX.test(d)) : [];
     answersDate = dates.sort().at(-1) ?? '';
   } else {
-    const brand = args.brand.trim();
     const questions = parseQuestions(args.questions);
-    if (!brand || !questions.length) fail('Give --brand and --questions (the free check\'s brand and report_questions), or --project');
+    if (!args.brand.trim() || !questions.length) fail('Give --brand and --questions (the free check\'s brand and report_questions), or --project');
+    const brand = businessNames(site, oneLine(args.brand), questions.flatMap(q => [q.question, q.service ?? ''])).display;
 
     const created = spawnSync(process.execPath, [path.join(HERE, 'project-new.js'), `${brand} repair`, '--template-text', questions.map(q => q.question).join('\n')], {
       encoding: 'utf8',

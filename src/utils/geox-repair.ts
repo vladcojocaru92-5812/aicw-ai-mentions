@@ -17,7 +17,7 @@ import { CAPTURE_DIR } from '../config/paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs, readQuestions, validateAndLoadProject } from './project-utils.js';
 import { calculateVisibilityScore } from './visibility-score.js';
 import { GeoSignalsData, sitemapPaths, technicalSummary, TechnicalSummary } from './geo-signals.js';
-import { SiteFacts, fold } from './geox-site.js';
+import { BUSINESS_TYPE, businessNames, SiteFacts, fold, words } from './geox-site.js';
 
 // Keep in step with the geox_repair preset.
 export const REPAIR_ENGINES = [
@@ -156,7 +156,6 @@ export type ReadPage = (url: string) => Promise<string | null>;
 // ---------- text helpers ----------
 
 /** Words only, one space each, padded: " cabinet psihologie cluj napoca ". */
-const words = (s: string) => ` ${fold(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 const contains = (text: string, name: string) => name.trim().length >= 3 && words(text).includes(words(name));
 const host = (url: string) => {
   try { return new URL(/^https?:\/\//i.test(url) ? url : `https://${url}`).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
@@ -267,7 +266,7 @@ export async function readRepairAnswers(project: string, date: string, questions
         questionId: q.id,
         engineId: engine.id,
         date: Number.isFinite(created) && created > 0 ? new Date(created * 1000).toISOString().slice(0, 10) : date,
-        // Answers the engine found through web search carry url_citation annotations; the others come from memory.
+        // Answers that cite pages carry url_citation annotations; the report labels the others "No sources cited".
         source: urls.length ? 'web' : 'memory',
         text: md.split(CITATION_HEADER)[0].trim(),
         citations: [...new Set<string>(urls)],
@@ -311,8 +310,6 @@ export async function loadRepairInput(project: string, site: SiteFacts): Promise
 
 // ---------- files ----------
 
-// What the business declares itself to be; "Service" alone is something it offers, not what it is.
-const BUSINESS_TYPE = /(Organization|Business|Store|Restaurant|Clinic|Physician|Dentist|Attorney|ProfessionalService|FinancialService|Office|Agency|Hotel|School|Practice)$/;
 
 function buildFiles(input: RepairInput, technical: TechnicalSummary, siteTypes: string[], lost: RepairQuestion[]): RepairFile[] {
   const { site, brand, domain } = input;
@@ -363,16 +360,29 @@ function buildFiles(input: RepairInput, technical: TechnicalSummary, siteTypes: 
 // ---------- the analysis ----------
 
 export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Promise<RepairData> {
-  const { brand, domain, site } = input;
+  const { domain, site } = input;
 
   // The business under every name the score would find it by (visibility-score.ts), plus names the extraction
   // took from the site's own pages ("Bianca Iuga" for cabinetpsihologiecluj.ro).
-  const score = calculateVisibilityScore(input.aggregated, brand, domain);
+  const score = calculateVisibilityScore(input.aggregated, input.brand, domain);
   const onSite = (input.aggregated?.brands ?? []).filter((b: any) => (b.sources ?? []).some((s: any) => host(s?.url ?? '') === domain)).map((b: any) => String(b.value));
-  const names = [...new Set([brand, ...(score?.matched ? [score.subject] : []), ...onSite].filter(n => n && n.trim().length >= 3))];
-  const isSubject = (name: string) => names.some(n => contains(name, n) || contains(n, name)) || fold(name).includes(domain);
-  const namesYou = (text: string) => names.some(n => contains(text, n)) || fold(text).includes(domain);
+  // Its names: JSON-LD, people, brand, the score's subject and the entities taken from its own site, minus a category
+  // and a city ("Psiholog Cluj-Napoca"). Those entities are still it, not a competitor.
+  const known = businessNames(site, input.brand, input.questions.flatMap(q => [q.text, q.service ?? '']), [...(score?.matched ? [score.subject] : []), ...onSite]);
+  const names = known.aliases;
+  // The report names it by its short name, also for a project saved with a page title as its brand.
+  const brand = known.display;
+  // The domain as a whole name: "psiholog.ro" is not in "la-psiholog.ro" (review of 5b6d43e).
+  const domainRe = new RegExp(`(^|[^\\p{L}\\p{N}-])${domain.replace(/\./g, '\\.')}(?![\\p{L}\\p{N}-])`, 'u');
+  const hasDomain = (text: string) => domainRe.test(fold(text));
+  const isSubject = (name: string) => onSite.includes(name) || names.some(n => contains(name, n) || contains(n, name)) || hasDomain(name);
+  // Businesses and people: not the methods, tools and sites the extraction types "product" alone (Gottman Method, CBT).
+  const isBusiness = (b: any) => !b?.type || /person|organization/i.test(String(b.type));
+  const namesYou = (text: string) => names.some(n => contains(text, n)) || hasDomain(text);
   const ownHost = (url: string) => { const h = host(url); return h === domain || h.endsWith(`.${domain}`); };
+  // A link with words to its site names it by those words: "[Cabinet Psihologie Cluj](https://cabinetpsihologiecluj.ro)",
+  // as Gemini links its sources, without url_citation. Citation markers ("[[1]](url)", "([host](url))") do not.
+  const linksYou = (text: string) => [...ownWords(text).matchAll(/\[([^\]]*\p{L}[^\]]*)\]\((https?:\/\/[^)\s]+)\)/gu)].some(m => ownHost(m[2]));
   const where = (a: RepairAnswer): Where => ({ questionId: a.questionId, engineId: a.engineId });
   const said = (w: Where) => `${w.questionId}|${w.engineId}`;
 
@@ -394,10 +404,10 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   const answers: ScoredAnswer[] = input.answers.map(a => ({
     ...a,
     // Named in its own words: a citation of the site alone is "cites your site", not a name.
-    named: namesYou(plainMarkdown(ownWords(a.text))),
-    siteCited: a.citations.some(ownHost),
+    named: namesYou(plainMarkdown(ownWords(a.text))) || linksYou(a.text),
+    siteCited: a.citations.some(ownHost) || linksYou(a.text),
     competitors: (input.perQuestion[a.questionId]?.brands ?? [])
-      .filter((b: any) => Number(b?.mentionsByModel?.[a.engineId]) > 0 && b?.value && !isSubject(String(b.value)) && !BARE_DOMAIN.test(String(b.value)))
+      .filter((b: any) => Number(b?.mentionsByModel?.[a.engineId]) > 0 && b?.value && isBusiness(b) && !isSubject(String(b.value)) && !BARE_DOMAIN.test(String(b.value)))
       .map((b: any) => String(b.value)),
   }));
   const of = (qid: string) => answers.filter(a => a.questionId === qid);
@@ -415,7 +425,7 @@ export async function analyzeRepair(input: RepairInput, readPage: ReadPage): Pro
   for (const data of Object.values(input.perQuestion)) {
     for (const b of data?.brands ?? []) {
       const v = String(b?.value ?? '');
-      if (!v || isSubject(v) || BARE_DOMAIN.test(v)) continue;
+      if (!v || !isBusiness(b) || isSubject(v) || BARE_DOMAIN.test(v)) continue;
       for (const s of b?.sources ?? []) {
         const k = keyOf(String(s?.url ?? ''));
         if (k) extracted.set(k, (extracted.get(k) ?? new Set()).add(v));

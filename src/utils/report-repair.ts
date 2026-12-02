@@ -67,7 +67,7 @@ export function generateRepairHtml(repair: RepairData): string {
   const summary = section('repair-summary', 'fa-clipboard-check', 'Your AI visibility repair report', `
             <p class="text-gray-800 dark:text-gray-200">We asked ${plural(engines.length, 'AI assistant')} ${plural(repair.questions.length, 'question')} a buyer would ask before knowing you: ${expected} answers, collected on ${esc(repair.scanDate)} for <strong>${esc(repair.brand)}</strong> (${esc(repair.domain)}).${repair.answers.length < expected ? ` ${repair.answers.length} of ${expected} answers came back; the others are marked "No answer".` : ''}</p>
             <p class="mt-3 text-gray-800 dark:text-gray-200">You were <strong>named in ${named} of ${repair.answers.length} answers</strong>; ${cited} of the ${repair.answers.length} cited your site. ${lost ? `You were named in fewer than half of the answers to ${lost} of the ${plural(repair.questions.length, 'question')}: the actions below start there.` : 'You were named in at least half of the answers to every question.'}</p>
-            ${muted(`Engines: ${engines.map(e => esc(e.name)).join(', ')}. Every answer is in full at the end of this report, dated and labelled "From web search" or "From the model's memory".`)}`);
+            ${muted(`Engines: ${engines.map(e => esc(e.name)).join(', ')}. Every answer is in full at the end of this report, dated, with the pages it cited.`)}`);
 
   // ---- results: question x engine ----
   const cell = (qid: string, engineId: string) => {
@@ -196,7 +196,7 @@ export function generateRepairHtml(repair: RepairData): string {
                   if (!a) return `<div id="${anchor(q.id, e.id)}" class="mt-4 text-sm text-gray-500">${head}: No answer (the engine did not answer).</div>`;
                   return `
                     <div id="${anchor(q.id, e.id)}" class="mt-4 border-t border-gray-100 dark:border-gray-700 pt-3">
-                        <div class="flex flex-wrap items-center gap-2 text-sm text-gray-800 dark:text-gray-200"><span>${head} · ${esc(a.date)} · ${a.source === 'web' ? 'From web search' : "From the model's memory"}</span> ${a.named ? pill('Named', GREEN) : pill('Absent', GRAY)}${a.siteCited ? ` ${pill('Cites your site', GREEN)}` : ''}</div>
+                        <div class="flex flex-wrap items-center gap-2 text-sm text-gray-800 dark:text-gray-200"><span>${head} · ${esc(a.date)} · ${a.source === 'web' ? 'From web search' : 'No sources cited'}</span> ${a.named ? pill('Named', GREEN) : pill('Absent', GRAY)}${a.siteCited ? ` ${pill('Cites your site', GREEN)}` : ''}</div>
                         <div class="mt-2 text-sm leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">${answerHtml(a.text)}</div>${a.citations.length ? `
                         <div class="mt-2 text-xs text-gray-600 dark:text-gray-400">Sources cited: ${a.citations.map(u => link(u)).join(' ')}</div>` : ''}
                     </div>`;

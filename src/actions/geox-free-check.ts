@@ -3,9 +3,10 @@
  *
  *   node dist/actions/geox-free-check.js <domain>
  *
- * Reads the site (homepage and up to 3 pages it links to), has GPT-5.4 Nano (no web search) name the brand
- * and write 6 buyer questions, each about a service the site offers, scans the first 2 with the geox_free
- * preset and prints one line on stdout:
+ * Reads the site (homepage and up to 3 pages it links to), has GPT-5.4 Nano (no web search) write 6 buyer
+ * questions to an AI assistant, each asking who offers a service the site offers, scans the first 2 with the
+ * geox_free preset and prints one line on stdout. brand is the short business name: the site's JSON-LD name
+ * first, then its people, then the brand Nano read, without the page title's tagline (businessNames):
  *
  *   AICW_GEOX_RESULT:{"domain","brand","questions","report_questions","overall","perEngine","breakdown","technical"}
  *
@@ -21,7 +22,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs } from '../utils/project-utils.js';
 import { technicalSummary } from '../utils/geo-signals.js';
-import { askJson, fold, normalizeDomain, readSiteFacts, SiteFacts } from '../utils/geox-site.js';
+import { askJson, businessNames, fold, normalizeDomain, readSiteFacts, SiteFacts, words } from '../utils/geox-site.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PRESET = 'geox_free';
@@ -42,7 +43,6 @@ function fail(reason: string): never {
 
 // One line each (the template splits on newlines) and no long dashes: the score page shows them.
 const oneLine = (q: unknown) => String(q ?? '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().slice(0, 300);
-const words = (s: string) => ` ${fold(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 const stems = (s: string) => fold(s).match(/\p{L}{4,}/gu) ?? [];
 
 interface WrittenQuestion { question: string; service: string; page: string }
@@ -63,7 +63,10 @@ ${site.text.slice(0, 5000)}
 
 Answer with JSON only: {"brand": "...", "questions": [{"question": "...", "service": "...", "page": "..."}]}
 - brand: the business, or the person behind it, as the website names itself.
-- questions: ${WRITTEN} questions a potential customer would type into an AI assistant (ChatGPT, Perplexity, Gemini) when looking for this kind of business, before they know it exists. Each is about one service the site offers; together they cover the site's different services. "service" is that service's name, copied word for word from <site_text>; "page" is its page from <site_pages> ("/services/x/"), or "" when it has none. Mix these types: category (the best options for a need), comparison (which of two kinds of option fits a situation), alternatives (alternatives to a well-known option), problem (a problem and who can help with it). Write them in the website's language, with the city or region if the business is local, asking for concrete recommendations with names and links. Do not name the business or its people; no long dashes.`;
+- questions: ${WRITTEN} questions a potential customer types into an AI assistant (ChatGPT, Perplexity, Gemini) to find who offers a service like this one, before they know this business exists. Each asks the assistant to recommend providers (businesses or specialists) of one service the site offers, with their names and links; together they cover the site's different services. "service" is that service's name, copied word for word from <site_text>; "page" is its page from <site_pages> ("/services/x/"), or "" when it has none.
+- Each question is the customer speaking to the assistant, never to this business: not "what approach do you use", "on your site", "do you offer". It asks who to go to, not how a method works.
+- Write them in the website's language, with the city or region if the business is local. Do not name the business or its people; no long dashes.
+Example for a dental clinic in Iasi, written in the website's language: {"question": "I need a dental implant in Iasi. Which clinics or dentists do you recommend? Please give their names and links.", "service": "dental implants", "page": "/services/implants/"}`;
 
   const pages = new Set(site.links.map(l => l.replace(/\/?$/, '/')));
   const pathOf = (p: string) => p.toLowerCase().replace(/^https?:\/\/[^/]+/, '').replace(/\/?$/, '/');
@@ -78,8 +81,10 @@ Answer with JSON only: {"brand": "...", "questions": [{"question": "...", "servi
   for (let attempt = 0; attempt < 3 && out.length < WRITTEN; attempt++) {
     const { data } = await askJson(apiKey, QUESTION_MODEL, prompt, 2000);
     brand ||= oneLine(data?.brand);
-    const names = [brand, domain].filter(Boolean).map(words);
-    for (const q of Array.isArray(data?.questions) ? data.questions : []) {
+    const list: any[] = Array.isArray(data?.questions) ? data.questions : [];
+    // Its JSON-LD names, people and brand; a category and a city ("Psiholog Cluj-Napoca") may be in a question.
+    const names = [...businessNames(site, brand, list.flatMap(q => [oneLine(q?.question), oneLine(q?.service)])).aliases, domain].map(words);
+    for (const q of list) {
       const question = oneLine(q?.question);
       const service = oneLine(q?.service);
       // A page of the site other than the homepage ("" would read as "/").
@@ -90,8 +95,9 @@ Answer with JSON only: {"brand": "...", "questions": [{"question": "...", "servi
       if (fine && out.length < WRITTEN) out.push({ question, service, page });
     }
   }
-  if (!brand || out.length < ASKED) fail('The question writer did not return a brand and 2 questions about services the site lists');
-  return { brand, questions: out };
+  if (out.length < ASKED) fail('The question writer did not return 2 questions about services the site lists');
+  // The short business name: JSON-LD first, then its people, then the brand without the page title's tagline.
+  return { brand: businessNames(site, brand, out.flatMap(q => [q.question, q.service])).display, questions: out };
 }
 
 async function main(): Promise<void> {

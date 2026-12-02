@@ -41,6 +41,10 @@ export interface SiteFacts {
   address: string | null;
   hours: string[];
   jsonLdTypes: string[];
+  /** The business's names in JSON-LD (Organization, LocalBusiness, MedicalBusiness...), in page order. */
+  businessNames: string[];
+  /** People the JSON-LD names at the top or as the business's founder, employee or member; not review authors. */
+  people: string[];
   /** The homepage's language from <html lang>, "ro" for "ro-RO"; "" when it does not say. */
   lang: string;
   /** Same-site page paths the pages read link to ("/servicii/anxietate/"), first 150. */
@@ -101,6 +105,55 @@ async function getPage(url: string, domain: string): Promise<string | null> {
   }
 }
 
+const LD_JSON = /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+/** A JSON-LD type that is the business itself; "Service" alone is something it offers, not what it is. */
+export const BUSINESS_TYPE = /(Organization|Business|Store|Restaurant|Clinic|Physician|Dentist|Attorney|ProfessionalService|FinancialService|Office|Agency|Hotel|School|Practice)$/;
+/** Text as its folded words between spaces, for whole-word matching (" cluj napoca "). */
+export const words = (s: string) => ` ${fold(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+
+// The business's and its people's names: top-level nodes and @graph items only, so a review's author is not one.
+function jsonLdNames(html: string): { business: string[]; people: string[] } {
+  const business: string[] = [];
+  const people: string[] = [];
+  const typed = (n: any, re: RegExp) => strings(n?.['@type']).some(t => re.test(t));
+  const names = (n: any) => strings(n?.name).map(decodeHtml);
+  for (const m of html.matchAll(LD_JSON)) {
+    let root: any;
+    try { root = JSON.parse(m[1]); } catch { continue; }
+    for (const n of [root].flat().flatMap((x: any) => [x, ...[x?.['@graph'] ?? []].flat()])) {
+      if (typed(n, BUSINESS_TYPE)) {
+        business.push(...names(n));
+        for (const p of ['founder', 'employee', 'member'].flatMap(k => [n[k] ?? []].flat())) if (typed(p, /^Person$/)) people.push(...names(p));
+      } else if (typed(n, /^Person$/)) people.push(...names(n));
+    }
+  }
+  return { business, people };
+}
+
+/** A name split at title separators: "Psiholog Cluj-Napoca · Bianca Iuga, psihoterapeut"; a hyphen only between spaces. */
+const partsOf = (name: string) => name.split(/\s*[·|–—]\s*|\s+-\s+|:\s+|,\s+/).map(s => s.trim()).filter(Boolean);
+
+/**
+ * The business's names (geox.md 2.0.3, probe 3): the names it is found by in answers, and the one the report shows.
+ * Found by its JSON-LD business name and people, each name also split at title separators; only when the JSON-LD
+ * names none, by the question writer's brand and the extra names. Also by its domain's label. A name whose words
+ * all begin like words of the questions is a category and a city ("Psiholog Cluj-Napoca"), not a name: left out.
+ * People the JSON-LD names always count. display: the short business name, then a person, then the brand.
+ */
+export function businessNames(site: Pick<SiteFacts, 'domain' | 'businessNames' | 'people'>, brand: string, questions: string[], extra: string[] = []): { display: string; aliases: string[] } {
+  // ponytail: 5-letter word starts, as the service check; a brand made only of category words ("Psihomed Cluj") is
+  // then found only by its domain and its people.
+  const stem = (w: string) => w.slice(0, 5);
+  const generic = new Set(questions.flatMap(q => words(q).trim().split(' ').map(stem)));
+  const proper = (n: string) => n.trim().length >= 3 && words(n).trim().split(' ').some(w => w.length >= 3 && !generic.has(stem(w)));
+  const withParts = (list: string[]) => list.flatMap(n => [...partsOf(n), n]).filter(proper);
+  const people = site.people.filter(n => n.trim().length >= 3);
+  const own = [...withParts(site.businessNames), ...people];
+  const label = site.domain.split('.').sort((a, b) => b.length - a.length)[0] ?? '';
+  const display = [...site.businessNames.flatMap(partsOf).filter(proper), ...people, ...partsOf(brand).filter(proper)][0] ?? (brand.trim() || site.domain);
+  return { display, aliases: [...new Set([...(own.length ? own : withParts([brand, ...extra])), ...[label].filter(proper)])] };
+}
+
 function jsonLdNodes(html: string): any[] {
   const nodes: any[] = [];
   const walk = (n: any, depth = 0) => {
@@ -109,7 +162,7 @@ function jsonLdNodes(html: string): any[] {
     nodes.push(n);
     Object.values(n).forEach(v => walk(v, depth + 1));
   };
-  for (const m of html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const m of html.matchAll(LD_JSON)) {
     try { walk(JSON.parse(m[1])); } catch { /* a broken block adds nothing */ }
   }
   return nodes;
@@ -204,11 +257,16 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
   const sameAs = new Set<string>();
   const hours: string[] = [];
   const types = new Set<string>();
+  const businessNames = new Set<string>();
+  const people = new Set<string>();
   let address: string | null = null;
   for (const { html } of pages) {
     for (const m of html.matchAll(/href\s*=\s*["']tel:([^"']+)["']/gi)) phones.add(decodeURIComponent(m[1]).replace(/\s+/g, ' ').trim());
     for (const m of html.matchAll(/href\s*=\s*["']mailto:([^"'?]+)/gi)) emails.add(decodeURIComponent(m[1]).trim().toLowerCase());
     for (const m of html.matchAll(/href\s*=\s*["'](https?:\/\/[^"']+)["']/gi)) if (SOCIAL.test(m[1])) sameAs.add(m[1]);
+    const named = jsonLdNames(html);
+    named.business.forEach(n => businessNames.add(n));
+    named.people.forEach(n => people.add(n));
     for (const n of jsonLdNodes(html)) {
       for (const t of strings(n['@type'])) types.add(t);
       for (const t of strings(n.telephone)) phones.add(t);
@@ -246,6 +304,8 @@ export async function readSiteFacts(domain: string): Promise<SiteFacts> {
     address,
     hours,
     jsonLdTypes: [...types],
+    businessNames: [...businessNames],
+    people: [...people],
     lang: homeHtml.match(/<html\b[^>]*\blang\s*=\s*["']?([a-z]{2})/i)?.[1].toLowerCase() ?? '',
     links: [...paths].slice(0, 150),
   };
