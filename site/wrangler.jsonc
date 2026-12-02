@@ -18,6 +18,11 @@
 			"migrations_dir": "migrations"
 		}
 	],
+	// The free checks everyone together can start in 24 hours (each one costs up to $0.08 in model calls). Required:
+	// without it no check runs.
+	"vars": {
+		"FREE_CHECKS_PER_DAY": "50"
+	},
 	"observability": {
 		"enabled": true
 	}

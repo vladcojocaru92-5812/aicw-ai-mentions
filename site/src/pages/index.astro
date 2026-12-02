@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Turnstile from '../components/Turnstile.astro';
 import { buildFaqSchema, buildSoftwareSchema } from '../lib/seo.ts';
 
 const faqs = [
@@ -64,6 +65,7 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
           </label>
           <input type="hidden" name="plan" value="free" />
           <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <Turnstile />
           <div class="slip-send">
             <button class="btn" type="submit">Get my free score</button>
             <p class="muted" role="status">See your score here. No email or account needed.</p>

@@ -1,6 +1,7 @@
 ---
 import { env } from 'cloudflare:workers';
 import Base from '../../layouts/Base.astro';
+import Turnstile from '../../components/Turnstile.astro';
 import { readCheck, verdict } from '../../lib/check.ts';
 
 export const prerender = false;
@@ -50,6 +51,7 @@ const offers = [
             <p class="lead" role="alert">We couldn’t finish the check for {domain}. Try again in a minute.</p>
             <form class="again" method="post" action="/api/check/">
               <input type="hidden" name="domain" value={domain} />
+              <Turnstile />
               <button class="btn" type="submit">Check again</button>
             </form>
           </>

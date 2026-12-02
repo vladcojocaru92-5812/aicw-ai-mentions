@@ -1,0 +1,4 @@
+# Local dev only: Cloudflare's Turnstile test secret (passes the test site key's tokens) and a throwaway key.
+# Copy to .dev.vars. Production values go in with `npx wrangler secret put` (README.md).
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+IP_HASH_KEY=dev-only-not-a-secret

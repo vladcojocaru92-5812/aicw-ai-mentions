@@ -4,7 +4,9 @@ export type Part = { key: string; label: string; value: number; weight: number }
 // plus the buyer questions the engines were asked.
 // technicalSummary() in src/utils/geo-signals.ts; null means the engine could not check it.
 export type Technical = { blockedBots: string[] | null; llmsTxt: boolean | null; sitemapUrls: number | null; schemaTypes: string[] | null };
-export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[]; technical?: Technical };
+// report_questions: all 6 the engine wrote, each {question, service, page}; the paid report asks them again.
+export type ReportQuestion = { question: string; service?: string; page?: string };
+export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[]; technical?: Technical; brand?: string; report_questions?: ReportQuestion[] };
 export type Check = { id: string; domain: string; status: 'running' | 'done' | 'failed'; result: Score | null; created_at: string };
 
 // 128 random bits: the id is the only key to a score page, so it must not be guessable.
@@ -32,14 +34,17 @@ export async function readCheck(db: D1Database, id: string, dev: boolean): Promi
   if (check.status !== 'running') return check;
 
   const age = Date.now() - Date.parse(`${check.created_at.replace(' ', 'T')}Z`);
-  if (dev && age > STUB_AFTER_MS) return finish(db, check, 'done', stubScore(check.domain));
-  if (age > GIVE_UP_AFTER_MS) return finish(db, check, 'failed', null);
+  if (dev && age > STUB_AFTER_MS) return (await finish(db, check, 'done', stubScore(check.domain))) ?? readCheck(db, id, dev);
+  if (age > GIVE_UP_AFTER_MS) return (await finish(db, check, 'failed', null)) ?? readCheck(db, id, dev);
   return check;
 }
 
-async function finish(db: D1Database, check: Check, status: Check['status'], result: Score | null): Promise<Check> {
-  await db.prepare('UPDATE checks SET status = ?, result = ? WHERE id = ?').bind(status, result && JSON.stringify(result), check.id).run();
-  return { ...check, status, result };
+// Only a running check ends, and only once: a second result does not overwrite the first. The brand and the questions
+// get their own columns: the paid order reads them from there.
+export async function finish(db: D1Database, check: Pick<Check, 'id'> & Partial<Check>, status: Check['status'], result: Score | null): Promise<Check | null> {
+  const done = await db.prepare("UPDATE checks SET status = ?, result = ?, brand = ?, report_questions = ? WHERE id = ? AND status = 'running'")
+    .bind(status, result && JSON.stringify(result), result?.brand ?? null, result?.report_questions ? JSON.stringify(result.report_questions) : null, check.id).run();
+  return done.meta.changes === 1 ? ({ ...check, status, result } as Check) : null;
 }
 
 // Dev only: the same domain always gets the same made-up score, built like the engine's (weighted parts).
@@ -61,5 +66,6 @@ export function stubScore(domain: string): Score {
     'What are the best options near me for this kind of service, and where can I read reviews of them?',
   ];
   const technical: Technical = { blockedBots: pick(1) ? [] : ['GPTBot', 'CCBot'], llmsTxt: Boolean(pick(1)), sitemapUrls: pick(60), schemaTypes: pick(1) ? ['WebSite'] : [] };
-  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions, technical };
+  const report_questions = [...questions, 'Who do people trust for this service?', 'Which provider is best for a small budget?', 'Who offers this service online?', 'Who has the best reviews for this service?'].map((question) => ({ question }));
+  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions, technical, brand: domain.split('.')[0], report_questions };
 }
