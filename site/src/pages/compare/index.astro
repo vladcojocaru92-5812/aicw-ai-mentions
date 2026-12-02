@@ -3,15 +3,91 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import EntryList from '../../components/EntryList.astro';
-import { buildBreadcrumbSchema, buildCollectionSchema } from '../../lib/seo.ts';
+import { buildBreadcrumbSchema, buildCollectionSchema, buildFaqSchema } from '../../lib/seo.ts';
 
 const comparisons = await getCollection('compare');
 const sorted = [...comparisons].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.id.localeCompare(b.id));
-const description = 'Compare our $9 AI visibility repair report with five tools and a manual check. See a sample edit and decide whether free options cover what you need.';
+const description = 'Compare GEOX ($9 one-time repair report) with HubSpot, Ahrefs, OtterlyAI, Peec AI, Semrush and a manual check. Dated pricing, models and who each suits.';
+
+const overview = [
+  {
+    name: 'GEOX',
+    href: '/#check',
+    free: '0 to 100 score, no email',
+    paid: '$9 or $19 once',
+    cadence: 'One-time scan',
+    bestFor: 'Small business wanting concrete page edits this week',
+  },
+  {
+    name: 'HubSpot AI Search Grader',
+    href: '/compare/hubspot-ai-search-grader/',
+    free: 'Full one-time grade',
+    paid: 'Separate paid HubSpot plans',
+    cadence: 'One-time snapshot',
+    bestFor: 'Checking brand perception and sentiment on ChatGPT, Perplexity and Gemini',
+  },
+  {
+    name: 'Ahrefs Free Checker',
+    href: '/compare/ahrefs-ai-visibility-checker/',
+    free: 'Mentions, 5 topics, citations',
+    paid: 'Paid Brand Radar plans',
+    cadence: 'Pre-indexed database',
+    bestFor: 'Instant lookup of brands that already appear in search-derived prompts',
+  },
+  {
+    name: 'Manual check (DIY)',
+    href: '/compare/manual-ai-visibility-check/',
+    free: 'Free in ChatGPT and Gemini',
+    paid: '$0',
+    cadence: 'Whenever you run it',
+    bestFor: 'Spot-checking exact buyer wording inside consumer chat apps',
+  },
+  {
+    name: 'OtterlyAI',
+    href: '/compare/otterlyai-vs-geox/',
+    free: 'Free trial after sign-up',
+    paid: 'From EUR 29/mo (Nov 30, 2026)',
+    cadence: 'Daily or weekly',
+    bestFor: 'Marketers tracking 20 to 1,000+ prompts and sentiment across 7 engines',
+  },
+  {
+    name: 'Peec AI',
+    href: '/compare/peec-ai/',
+    free: 'Free GEO report with email',
+    paid: 'From $95/mo (Dec 2, 2026)',
+    cadence: 'Daily tracking',
+    bestFor: 'Content teams publishing weekly who want daily tracking and Actions briefs',
+  },
+  {
+    name: 'Semrush AI Visibility',
+    href: '/compare/semrush-ai-visibility/',
+    free: 'Score + AI readiness audit',
+    paid: 'From $99/mo (Dec 2, 2026)',
+    cadence: 'Daily tracking + crawl',
+    bestFor: 'Existing Semrush users combining technical audits with prompt tracking',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Which free AI visibility checker should a small business try first?',
+    a: 'Start with two quick free checks: run HubSpot AI Search Grader or Ahrefs Free AI Visibility Checker to see how your brand name is described or indexed today, then run GEOX to see how often GPT-5.4 Nano and Gemini 3 Flash name you on unbranded buyer questions.',
+  },
+  {
+    q: 'Do I need a monthly AI visibility subscription for a small business?',
+    a: 'Usually no. Monthly trackers like OtterlyAI, Peec AI and Semrush make sense when a team publishes content every week and needs daily trend charts. If you update one website a few times a year, a one-time audit plus a concrete list of edits is usually enough.',
+  },
+  {
+    q: 'Why do different AI visibility checkers return different scores?',
+    a: 'Each tool asks different questions, queries different AI models or APIs, and weights different signals. HubSpot puts 40 of 100 points on sentiment, Ahrefs relies on pre-indexed search-derived prompts, and GEOX calculates a deterministic score from live category buyer questions without sentiment.',
+  },
+];
+
 const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Comparisons', path: '/compare/' },
 ];
+
 const schemas = [
   buildCollectionSchema({
     name: 'AI Visibility Tools Compared for Small Businesses',
@@ -21,6 +97,7 @@ const schemas = [
     site: Astro.site,
   }),
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildFaqSchema(faqs),
 ];
 ---
 
@@ -32,10 +109,43 @@ const schemas = [
       <p class="lead">Several tools can tell you for free whether AI mentions your business. Our $9 repair report takes the buyer questions you missed and shows you which page to edit first.</p>
     </header>
 
+    <section class="prose compare-overview" aria-labelledby="at-a-glance">
+      <h2 id="at-a-glance">All options at a glance</h2>
+      <figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="AI visibility tools compared at a glance">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">Free check</th>
+                <th scope="col">Paid price</th>
+                <th scope="col">Cadence</th>
+                <th scope="col">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {overview.map((row) => (
+                <tr>
+                  <td><a href={row.href}>{row.name}</a></td>
+                  <td>{row.free}</td>
+                  <td>{row.paid}</td>
+                  <td>{row.cadence}</td>
+                  <td>{row.bestFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Vendor prices and features from each provider’s public pages, checked November 30 to December 2, 2026.</figcaption>
+      </figure>
+    </section>
+
     <div class="index-list">
-      <EntryList heading="Which check fits your business?" base="/compare/" entries={comparisons} />
+      <EntryList heading="Full side-by-side comparisons" base="/compare/" entries={comparisons} />
     </div>
-    <p class="comparison-link">We make the repair report. The tool comparisons use the vendors’ published descriptions and prices. Each article links to its sources.</p>
+
+    <p class="comparison-link">We make GEOX and the $9 repair report. Every comparison uses the vendor’s published descriptions and dated prices, links directly to its sources, and states where the other tool is the better fit.</p>
+
     <div class="compare-offer">
       <div class="compare-actions">
         <a class="btn" href="/?plan=repair#check">See my score and report options</a>
@@ -43,5 +153,17 @@ const schemas = [
       </div>
       <p class="fine">See your free score first, then choose your report on the results page.</p>
     </div>
+
+    <section class="article-faq" aria-labelledby="compare-faq-head">
+      <h2 id="compare-faq-head">Frequently asked questions</h2>
+      <div class="faq-list">
+        {faqs.map(({ q, a }) => (
+          <details>
+            <summary>{q}<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   </main>
 </Base>

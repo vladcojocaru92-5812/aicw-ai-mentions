@@ -329,6 +329,8 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .compare-back { margin-bottom: 16px; }
 .comparison-link { margin-top: 24px; }
 .compare-offer { display: grid; justify-items: start; gap: 8px; margin-top: 24px; }
+.compare-overview { max-width: none; }
+.compare-overview > h2:first-child { margin-top: 0; }
 
 /* Breadcrumbs, on-page contents, article FAQs and related links. */
 .crumbs { margin-bottom: 18px; font-size: 14px; color: var(--ink-2); }

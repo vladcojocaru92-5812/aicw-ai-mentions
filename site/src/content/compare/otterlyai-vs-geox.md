@@ -7,6 +7,15 @@ verified: 2026-11-30
 competitor:
   name: OtterlyAI
   url: https://otterly.ai
+faq:
+  - q: "How much does OtterlyAI cost compared to GEOX?"
+    a: "On November 30, 2026, OtterlyAI's Lite plan started at EUR 29 a month (EUR 25 a month on the annual option, excluding tax) for 20 daily prompts. GEOX gives you a free 0 to 100 score, then charges $9 once for the repair report or $19 once for the Beat Them report, with no subscription."
+  - q: "Which AI assistants does OtterlyAI track that GEOX does not?"
+    a: "OtterlyAI lists seven AI engines: ChatGPT, Google AI Overviews, Perplexity, Microsoft Copilot, Google AI Mode, Google Gemini and Claude (plans are sized for three of seven engines and additional engines use more credits). GEOX currently scans two models through their APIs: GPT-5.4 Nano and Gemini 3 Flash."
+  - q: "Does GEOX have daily tracking or a dashboard like OtterlyAI?"
+    a: "No. GEOX is a one-time scan with no dashboard, no history and no sentiment score. If you want daily tracking across many prompts, multiple brands or countries, OtterlyAI is the right fit."
+  - q: "Can a small business start with GEOX before paying for a monthly tracker?"
+    a: "Yes. Start with the free GEOX score and a one-time $9 repair report to fix obvious page and directory gaps first. Only move to a monthly tracker like OtterlyAI if you publish regularly and need ongoing monitoring."
 related:
   - /compare/peec-ai/
   - /compare/semrush-ai-visibility/
