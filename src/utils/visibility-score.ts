@@ -15,6 +15,8 @@
  * breakdown labels document what is and isn't measured.
  */
 
+import { mergeRuns } from './merge-runs.js';
+
 export interface ScoreComponent {
   key: string;
   label: string;
@@ -73,6 +75,8 @@ function weighted(parts: { mentions: number; position: number; coverage: number;
  * site the models cite without naming the brand still earns its citations.
  */
 export function calculateVisibilityScore(data: any, subjectName: string, domain?: string): VisibilityScore | null {
+  // A repair scan asks each engine twice (*_run2 bots): score 4 engines over both runs, not 8.
+  data = mergeRuns(data);
   const brands: any[] = Array.isArray(data?.brands) ? data.brands : [];
   const bots: any[] = Array.isArray(data?.bots) ? data.bots : [];
   const linkDomains: any[] = Array.isArray(data?.linkDomains) ? data.linkDomains : [];

@@ -18,6 +18,7 @@ import { generateScoreHtml } from './report-score.js';
 import { generateSolutionHtml, resolveReportTier, SolutionContext } from './report-solution.js';
 import { generateBattlecardsHtml } from './report-battlecards.js';
 import { generateFreeReportHtml } from './report-free.js';
+import { mergeRuns } from './merge-runs.js';
 
 const MAX_LINKS_IN_REPORT = 100;
 const DISPLAY_LINK_MAX_LENGTH = 56;
@@ -997,7 +998,8 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       logger.warn(`No data found in ${enrichedDataFile}`);
       return false;
     }
-    const data = loadResult.data;
+    // Run-2 bots of a repair scan fold into their engine, so tables show 4 engines, not 8.
+    const data = mergeRuns(loadResult.data);
 
     // Extract data arrays
     const brands = (data.brands || []) as Array<Record<string, unknown>>;

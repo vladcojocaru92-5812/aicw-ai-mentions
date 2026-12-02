@@ -1,6 +1,30 @@
 {
   "aliases": [
     {
+      "id": "or_openai_gpt_5_4_nano_run2",
+      "display_name": "OpenAI GPT-5.4 Nano, run 2",
+      "targetModelId": "or_openai_gpt_5_4_nano",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "id": "or_perplexity_sonar_with_search_run2",
+      "display_name": "Perplexity Sonar (with search), run 2",
+      "targetModelId": "or_perplexity_sonar_with_search",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "id": "or_google_gemini_flash_3_run2",
+      "display_name": "Google Gemini Flash 3 Preview, run 2",
+      "targetModelId": "or_google_gemini_flash_3",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "id": "or_openai_gpt_5_4_nano_no_search_run2",
+      "display_name": "OpenAI GPT-5.4 Nano (no search), run 2",
+      "targetModelId": "or_openai_gpt_5_4_nano_no_search",
+      "updated_at": "2026-12-02"
+    },
+    {
       "id": "anthropic_claude_with_search_latest",
       "display_name": "Anthropic Claude Sonnet Latest",
       "targetModelId": "or_anthropic_claude_sonnet_latest",
@@ -690,6 +714,23 @@
       },
       "created_at": "2026-11-17",
       "updated_at": "2026-11-17"
+    },
+    {
+      "id": "or_openai_gpt_5_4_nano_no_search",
+      "model": "openai/gpt-5.4-nano",
+      "display_name": "OpenAI GPT-5.4 Nano (no search)",
+      "url": "https://platform.openai.com/docs/models",
+      "api_url": "https://openrouter.ai/api/v1/",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "extra_body": {
+        "provider": {
+          "only": [
+            "OpenAI"
+          ]
+        }
+      },
+      "created_at": "2026-12-02",
+      "updated_at": "2026-12-02"
     }
   ]
 }

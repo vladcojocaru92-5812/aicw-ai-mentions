@@ -1,0 +1,19 @@
+{
+  "name": "GEOX repair report",
+  "description": "Paid repair report (geox.md 2.0.2): GPT-5.4 Nano with search, Perplexity Sonar, Gemini 3 Flash with search and GPT-5.4 Nano without search, each run twice. The second run uses the *_run2 aliases, so its answers get their own folders. Entity extraction on gpt-4o-mini.",
+  "models": {
+    "get_answer": [
+      "or_openai_gpt_5_4_nano",
+      "or_perplexity_sonar_with_search",
+      "or_google_gemini_flash_3",
+      "or_openai_gpt_5_4_nano_no_search",
+      "or_openai_gpt_5_4_nano_run2",
+      "or_perplexity_sonar_with_search_run2",
+      "or_google_gemini_flash_3_run2",
+      "or_openai_gpt_5_4_nano_no_search_run2"
+    ],
+    "extract_entities": [
+      "or_openai_gpt_4o_mini"
+    ]
+  }
+}
