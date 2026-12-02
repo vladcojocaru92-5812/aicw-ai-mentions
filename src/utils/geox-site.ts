@@ -138,32 +138,16 @@ function hoursOf(n: any): string[] {
 }
 
 const titleOf = (html: string) => decodeHtml(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '');
-const pathKey = (url: URL) => url.pathname.toLowerCase().replace(/\/?$/, '/');
-
 /**
- * The same facts with more of the site's pages read: up to `max` of `urls` (same site, not read yet), in
- * the order given. The repair report checks claims against them.
+ * The visible text of a page on any public site (a source an answer cited), or null when it cannot be read.
+ * Same limits as the site's own pages: public address, same-site redirects, 10 s, 500 KB.
  */
-export async function readMorePages(site: SiteFacts, urls: string[], max = 12): Promise<SiteFacts> {
-  const seen = new Set(site.pages.map(p => pathKey(new URL(p.url))));
-  const pages = [...site.pages];
-  let tries = 0;
-  for (const raw of urls) {
-    if (pages.length - site.pages.length >= max || tries >= max * 2) break;
-    let u: URL;
-    try { u = new URL(raw, `https://${site.domain}/`); } catch { continue; }
-    if (!sameSite(u, site.domain) || seen.has(pathKey(u))) continue;
-    seen.add(pathKey(u));
-    tries++;
-    const html = await getPage(u.origin + u.pathname, site.domain);
-    if (html !== null) pages.push({ url: u.origin + u.pathname, title: titleOf(html), text: visibleText(html).slice(0, MAX_PAGE_TEXT) });
-  }
-  return { ...site, pages, text: pages.map(p => p.text).join('\n') };
+export async function readPage(url: string): Promise<string | null> {
+  let host: string;
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
+  const html = await getPage(url, host);
+  return html === null ? null : `${titleOf(html)} ${visibleText(html)}`;
 }
-
-/** The pages' text for a prompt, each under its URL, capped in total. */
-export const pagesText = (site: SiteFacts, max: number): string =>
-  site.pages.map(p => `[${p.url}]\n${p.text}`).join('\n\n').slice(0, max);
 
 /**
  * Reads the homepage and up to 3 pages it links to on the same site (contact, about, services),

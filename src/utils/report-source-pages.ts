@@ -9,7 +9,6 @@ import { slugify } from './slug-utils.js';
 import { replaceMacrosInTemplate, writeFileAtomic, loadCustomFooterCode } from './misc-utils.js';
 import { logger } from './compact-logger.js';
 import { loadDataJs, readQuestions } from './project-utils.js';
-import { mergeRuns } from './merge-runs.js';
 import { getCurrentVersion } from './update-checker.js';
 
 /**
@@ -917,8 +916,8 @@ export interface SourcePageConfig {
 export async function generateSourcePages(config: SourcePageConfig): Promise<number> {
   const { project, questionId, targetDate, outputDir, templateDir, enrichedDataFile, baseUrl } = config;
 
-  // Load data from the enriched data file; repair-report runs (`_run2` bots) are grouped under their engine.
-  const data = mergeRuns((await loadDataJs(enrichedDataFile)).data);
+  // Load data from the enriched data file
+  const { data } = await loadDataJs(enrichedDataFile);
 
   // Get linkDomains array
   const linkDomains = data.linkDomains;

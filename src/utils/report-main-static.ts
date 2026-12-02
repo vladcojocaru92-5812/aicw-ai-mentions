@@ -19,7 +19,6 @@ import { resolveReportTier, SolutionContext } from './report-solution.js';
 import { generateRepairHtml } from './report-repair.js';
 import { generateBattlecardsHtml } from './report-battlecards.js';
 import { generateFreeReportHtml } from './report-free.js';
-import { mergeRuns } from './merge-runs.js';
 
 const MAX_LINKS_IN_REPORT = 100;
 const DISPLAY_LINK_MAX_LENGTH = 56;
@@ -999,8 +998,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       logger.warn(`No data found in ${enrichedDataFile}`);
       return false;
     }
-    // Run-2 bots of a repair scan fold into their engine, so tables show 4 engines, not 8.
-    const data = mergeRuns(loadResult.data);
+    const data = loadResult.data;
 
     // Extract data arrays
     const brands = (data.brands || []) as Array<Record<string, unknown>>;
@@ -1241,7 +1239,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     let html = template;
     if (repair) {
       // The template's mentions report wording, head descriptions included, becomes the repair report's.
-      const description = escapeHtml(`${repair.brand}: where AI assistants recommend you, what they say about you and what to change first.`);
+      const description = escapeHtml(`${repair.brand}: where AI assistants name you, who they name instead and what to change first.`);
       html = html
         .replace(/<!-- GEOX:RAW_TABLES[\s\S]*?<!-- \/GEOX:RAW_TABLES -->\n?/, '')
         .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, `$1${description}`)
