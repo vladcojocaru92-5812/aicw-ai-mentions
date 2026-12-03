@@ -7,18 +7,18 @@ related_targets: []
 
 # MentionTally paid reports (site/src/pages/reports.astro)
 
-Mode: Persuade. Visitor: a small business owner weighing a one-time report against a monthly AI visibility tracker. Action: start the free check, or order the $9 report. Proof: the report contents as the engine produces them, the arithmetic of one run against a year of daily prompts, and the dated prices on the comparison pages. No customers, ratings or testimonials exist; none are shown. Structure and copy were chosen by the builder from the owner's outline (what you get, why it is cheap, report versus SaaS, when a subscription is worth it) without a variants round.
+Mode: Persuade. Visitor: a small business owner weighing a one-time report against a monthly AI visibility tracker. Action: start the free check, or order the $9 report. Proof: the report contents as the engine produces them, the arithmetic of one run against a year of daily prompts, and the dated prices on the comparison pages. No customers, ratings or testimonials exist; none are shown.
 
 ## Direction contract
 
-THESIS: Ask once, pay once. The price is explained by counting: six squares beside 9,125. Refuses the SaaS pricing-page grammar of three plan cards and a feature checklist.
+THESIS: Ask once, pay once. The price is explained by counting: six squares beside 9,125, shown as a product card. Refuses the SaaS pricing-page grammar of three plan cards and a feature checklist.
 
-OWN-WORLD: the landing's world unchanged: white page in hairlines, one committed green, Funnel Display two-tone headlines, tickets with a price stub, the year figure, hex tiles on the floor.
+OWN-WORLD: the landing's redesigned world (2026-12-03): warm light-gray ground in hairlines, white product cards fading into the ground, near-black ink with a gray second headline tone, green only on actions, Funnel Sans, near-black closing band with the footer.
 
-STORY: the visitor sees why a report costs less, reads what each report contains, compares it with a tracker row by row, and is told plainly when to buy a subscription instead.
+STORY: the visitor sees why a report costs less, reads what each report contains as two report cards, compares it with a tracker row by row, and is told plainly when to buy a subscription instead.
 
-FIRST VIEWPORT: left, "Ask once. Pay once." with the lead and two buttons; right, the tally card: 6 squares, then 9,125 filling in as the number counts up.
+FIRST VIEWPORT: centered "Ask once. Pay once." with the lead and two buttons; below, the wide tally card: 6 squares, then 9,125 filling in as the number counts up.
 
-FORM: a tally of small squares, one per question asked on one day; seed: none (pinned) by the owner's request for "a bar about the paid reports, with nice animations".
+FORM: a tally of small squares, one per question asked on one day; seed: none (pinned) "peec.AI", "doar ca noi folosim verde pe actiuni", "Tot site-ul, pagină cu pagină".
 
-FINISH: reviewed in desktop and phone captures by the builder; no separate finish review was run.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

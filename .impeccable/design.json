@@ -1,349 +1,593 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T07:50:01.000Z",
+  "generatedAt": "2026-12-03T08:33:29.000Z",
   "title": "Design System: MentionTally",
   "extensions": {
     "colorMeta": {
-      "bg": {
-        "role": "neutral",
-        "displayName": "Page White",
-        "canonical": "oklch(100.0% 0.000 89.9)",
-        "hex": "#ffffff",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#7d7d7d",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Green-Black Ink",
-        "canonical": "oklch(16.3% 0.009 152.9)",
-        "hex": "#0b0f0c",
-        "tonalRamp": [
-          "#080c09",
-          "#212522",
-          "#3c413d",
-          "#5a5f5b",
-          "#797f7b",
-          "#9aa09c",
-          "#c0c6c1",
-          "#eaf0ec"
-        ]
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Sage Gray",
-        "canonical": "oklch(48.8% 0.012 154.8)",
-        "hex": "#5b625d",
-        "tonalRamp": [
-          "#070d09",
-          "#202622",
-          "#3b423d",
-          "#59605b",
-          "#787f7a",
-          "#99a19b",
-          "#bec6c1",
-          "#e9f1eb"
-        ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "oklch(92.5% 0.005 145.5)",
-        "hex": "#e4e7e4",
-        "tonalRamp": [
-          "#0a0c0a",
-          "#222522",
-          "#3e403e",
-          "#5c5e5c",
-          "#7b7e7b",
-          "#9c9f9c",
-          "#c2c5c2",
-          "#ecefec"
-        ]
-      },
-      "line-strong": {
-        "role": "neutral",
-        "displayName": "Outline Gray",
-        "canonical": "oklch(84.8% 0.010 145.5)",
-        "hex": "#c9cfc9",
-        "tonalRamp": [
-          "#080c09",
-          "#212521",
-          "#3c413c",
-          "#5a5f5a",
-          "#797f79",
-          "#9aa09a",
-          "#c0c6c0",
-          "#eaf0ea"
-        ]
-      },
-      "field": {
-        "role": "neutral",
-        "displayName": "Field Stroke",
-        "canonical": "oklch(65.8% 0.013 153.5)",
-        "hex": "#8c948e",
-        "tonalRamp": [
-          "#070d09",
-          "#1f2621",
-          "#3b423d",
-          "#58605a",
-          "#78807a",
-          "#99a19b",
-          "#bec7c0",
-          "#e8f1eb"
-        ]
-      },
       "green": {
         "role": "primary",
-        "displayName": "Committed Green",
-        "canonical": "oklch(52.7% 0.133 152.7)",
-        "hex": "#0b8043",
+        "displayName": "Action Green",
+        "canonical": "#0b8043",
+        "oklch": "oklch(52.7% 0.133 152.7)",
         "tonalRamp": [
-          "#001201",
-          "#002e0f",
-          "#004e24",
-          "#0b703a",
-          "#349257",
-          "#68b27e",
-          "#9ad4aa",
-          "#d1fbdb"
+          "#001004",
+          "#022e14",
+          "#055028",
+          "#0b743d",
+          "#2e9958",
+          "#6fb885",
+          "#a5d8b2",
+          "#daf7e1"
         ]
       },
       "green-hover": {
         "role": "primary",
         "displayName": "Pressed Green",
-        "canonical": "oklch(47.3% 0.118 153.1)",
-        "hex": "#096e3a",
+        "canonical": "#096e3a",
+        "oklch": "oklch(47.3% 0.118 153.1)",
         "tonalRamp": [
-          "#001102",
-          "#002d12",
-          "#0a4d28",
-          "#1f6e40",
-          "#40905d",
-          "#6fb083",
-          "#9fd3ae",
-          "#d4fade"
+          "#000f05",
+          "#022e15",
+          "#065029",
+          "#0e743e",
+          "#3d975e",
+          "#76b689",
+          "#a9d6b5",
+          "#ddf6e3"
         ]
       },
       "green-text": {
         "role": "primary",
-        "displayName": "Text Green",
-        "canonical": "oklch(46.5% 0.114 153.7)",
-        "hex": "#0b6b3a",
+        "displayName": "Link Green",
+        "canonical": "#0b6b3a",
+        "oklch": "oklch(46.5% 0.114 153.7)",
         "tonalRamp": [
-          "#001102",
-          "#002d13",
-          "#0d4c2a",
-          "#226e42",
-          "#43905f",
-          "#70af84",
-          "#a0d2af",
-          "#d5f9df"
+          "#010f05",
+          "#042e16",
+          "#0b4f2b",
+          "#147441",
+          "#409661",
+          "#77b68b",
+          "#aad6b7",
+          "#ddf6e4"
         ]
       },
-      "green-tint": {
-        "role": "primary",
-        "displayName": "Green Wash",
-        "canonical": "oklch(97.0% 0.009 150.7)",
-        "hex": "#f1f7f2",
+      "tag-amber": {
+        "role": "tertiary",
+        "displayName": "Directory Amber",
+        "canonical": "#faf0dd",
+        "oklch": "oklch(95.8% 0.027 83.5)",
         "tonalRamp": [
-          "#080c09",
-          "#212522",
-          "#3c413d",
-          "#5a5f5b",
-          "#7a7f7a",
-          "#9ba09b",
-          "#c0c6c1",
-          "#eaf0eb"
+          "#0d0b07",
+          "#29251d",
+          "#484135",
+          "#69604f",
+          "#8a8170",
+          "#aca496",
+          "#cec8be",
+          "#f1eee8"
         ]
       },
-      "on-green-2": {
-        "role": "secondary",
-        "displayName": "On-Green Mist",
-        "canonical": "oklch(96.5% 0.021 158.6)",
-        "hex": "#e8f8ee",
+      "tag-amber-ink": {
+        "role": "tertiary",
+        "displayName": "Directory Amber Ink",
+        "canonical": "#7d520a",
+        "oklch": "oklch(47.5% 0.097 72.7)",
         "tonalRamp": [
-          "#080c0a",
-          "#1f2622",
-          "#39423d",
-          "#55615a",
-          "#748179",
-          "#96a29a",
-          "#bdc7c1",
-          "#e9f1ec"
+          "#130900",
+          "#352002",
+          "#5b3a06",
+          "#83570d",
+          "#a77837",
+          "#c39e6f",
+          "#dfc4a3",
+          "#fcecd9"
         ]
       },
-      "px-on": {
-        "role": "secondary",
-        "displayName": "Spark Mint",
-        "canonical": "oklch(87.1% 0.136 154.4)",
-        "hex": "#86efac",
+      "tag-violet": {
+        "role": "tertiary",
+        "displayName": "Competitor Violet",
+        "canonical": "#efebfb",
+        "oklch": "oklch(94.8% 0.022 297.4)",
         "tonalRamp": [
-          "#001201",
-          "#002f10",
-          "#004f25",
-          "#00713c",
-          "#2b9359",
-          "#63b280",
-          "#98d5ab",
-          "#cffbdc"
+          "#0b0b0e",
+          "#26242a",
+          "#43404a",
+          "#625f6d",
+          "#83808e",
+          "#a6a3af",
+          "#cac8d0",
+          "#efeef3"
         ]
       },
-      "idle-pixel": {
+      "tag-violet-ink": {
+        "role": "tertiary",
+        "displayName": "Competitor Violet Ink",
+        "canonical": "#573c9e",
+        "oklch": "oklch(44.1% 0.152 291.6)",
+        "tonalRamp": [
+          "#0c061d",
+          "#271b4a",
+          "#45327b",
+          "#654ab1",
+          "#856dd7",
+          "#a697ea",
+          "#c9c0fc",
+          "#eeecff"
+        ]
+      },
+      "tag-blue": {
+        "role": "tertiary",
+        "displayName": "Category Blue",
+        "canonical": "#e9effb",
+        "oklch": "oklch(95.1% 0.017 264.5)",
+        "tonalRamp": [
+          "#080b13",
+          "#21252e",
+          "#3d424c",
+          "#5c616b",
+          "#7d828d",
+          "#a0a5b0",
+          "#c3c9d5",
+          "#e9effb"
+        ],
+        "note": "Declared with the other category tags; no shipped page uses it yet."
+      },
+      "tag-blue-ink": {
+        "role": "tertiary",
+        "displayName": "Category Blue Ink",
+        "canonical": "#2d4f97",
+        "oklch": "oklch(44.2% 0.125 263.2)",
+        "tonalRamp": [
+          "#040a1b",
+          "#132346",
+          "#253f76",
+          "#395ea9",
+          "#5980cf",
+          "#85a5e3",
+          "#b2caf7",
+          "#e6efff"
+        ]
+      },
+      "ground": {
         "role": "neutral",
-        "displayName": "Idle Pixel",
-        "canonical": "oklch(89.2% 0.017 156.9)",
-        "hex": "#d3dfd7",
+        "displayName": "Warm Gray Ground",
+        "canonical": "#f6f6f5",
+        "oklch": "oklch(97.3% 0.001 106.4)",
         "tonalRamp": [
-          "#060d08",
-          "#1d2721",
-          "#39433c",
-          "#56615a",
-          "#768079",
-          "#96a29a",
-          "#bcc8c0",
-          "#e6f2ea"
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Tint",
+        "canonical": "#fbfbfa",
+        "oklch": "oklch(98.8% 0.001 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ],
+        "note": "Written as a literal (#fbfbfa) in the stylesheet, not a custom property."
+      },
+      "sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Gray",
+        "canonical": "#efefed",
+        "oklch": "oklch(95.2% 0.003 106.4)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#616160",
+          "#828281",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near-Black Ink",
+        "canonical": "#141414",
+        "oklch": "oklch(19.1% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "prose-ink": {
+        "role": "neutral",
+        "displayName": "Reading Ink",
+        "canonical": "#262625",
+        "oklch": "oklch(26.8% 0.002 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second-Tone Gray",
+        "canonical": "#646462",
+        "oklch": "oklch(50.3% 0.003 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#efefec"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Quiet Gray",
+        "canonical": "#a3a3a0",
+        "oklch": "oklch(71.5% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#efefeb"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e6e6e3",
+        "oklch": "oklch(92.4% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#efefec"
+        ]
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#d4d4d0",
+        "oklch": "oklch(86.9% 0.005 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423f",
+          "#61615e",
+          "#82827f",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefeb"
+        ]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Closing Black",
+        "canonical": "#161616",
+        "oklch": "oklch(20.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "dark-2": {
+        "role": "neutral",
+        "displayName": "Band Raised",
+        "canonical": "#202020",
+        "oklch": "oklch(24.4% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Band Hairline",
+        "canonical": "#2e2e2d",
+        "oklch": "oklch(30.1% 0.002 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "Band Ink",
+        "canonical": "#f6f6f5",
+        "oklch": "oklch(97.3% 0.001 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "on-dark-2": {
+        "role": "neutral",
+        "displayName": "Band Gray",
+        "canonical": "#a8a8a4",
+        "oklch": "oklch(73.0% 0.006 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423f",
+          "#61615e",
+          "#83837f",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefea"
         ]
       },
       "error": {
-        "role": "error",
-        "displayName": "Invalid Red",
-        "canonical": "oklch(50.0% 0.182 29.5)",
-        "hex": "#b42318",
+        "role": "functional",
+        "displayName": "Field Red",
+        "canonical": "#b42318",
+        "oklch": "oklch(50.0% 0.182 29.5)",
         "tonalRamp": [
-          "#240000",
-          "#4c0000",
-          "#78110a",
-          "#a7281d",
-          "#d04a3b",
-          "#ea7868",
-          "#ffa798",
-          "#ffdace"
+          "#1e0100",
+          "#4b0503",
+          "#7d0f08",
+          "#b31a10",
+          "#dc4738",
+          "#f27f6e",
+          "#ffb3a7",
+          "#fee9e5"
         ]
+      },
+      "mark-mint": {
+        "role": "accent",
+        "displayName": "Mark Mint",
+        "canonical": "#86efac",
+        "oklch": "oklch(87.1% 0.136 154.4)",
+        "tonalRamp": [
+          "#001005",
+          "#012e16",
+          "#04502a",
+          "#087441",
+          "#229a5b",
+          "#6bb986",
+          "#a3d8b3",
+          "#d9f8e2"
+        ],
+        "note": "Only the fourth square of the wordmark and favicon; inline SVG fill, not a custom property."
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The landing h1 only. 34px, -0.035em on phones."
+        "purpose": "Page h1 on the landing, reports and score pages; 38px on phones."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section h2s and the h1 of reading pages; two tones, max 22ch. 30px on phones."
+        "purpose": "Section h2s and index/article h1s, two-tone, max 22ch (articles 30ch); 32px on phones."
       },
       "numeral": {
         "displayName": "Numeral",
-        "purpose": "The $9 on the repair ticket stub (56px when the stub becomes a band); price-list amounts at 52px. Always tabular."
+        "purpose": "The score, beside its 17px verdict and \"out of 100\"."
       },
-      "verdict": {
-        "displayName": "Verdict",
-        "purpose": "The score's one-word verdict in ink, with 41/100 beside it in 14px Funnel Sans, Sage Gray, tabular. The score has no large numeral."
+      "price": {
+        "displayName": "Price",
+        "purpose": "Plan amounts with \"once\"; 44px in report heads, 48px on phones."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h3s in cards and articles."
+        "purpose": "Card headings and reasons; relatives 17px to 30px listed in DESIGN.md."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "The paragraph under a headline, Sage Gray, max 54ch."
+        "purpose": "Paragraph under a headline, Second-Tone Gray, max 56ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Interface text, FAQ answers, card copy."
+        "purpose": "Interface text; ss01 on for the whole page."
       },
       "prose": {
         "displayName": "Prose",
-        "purpose": "Article bodies at 68ch; 17px on phones."
+        "purpose": "Article bodies in Reading Ink at 68ch; 17px on phones."
       },
       "fine": {
         "displayName": "Fine",
-        "purpose": "Notes under figures, captions, the form's promise, dates."
+        "purpose": "Notes under figures, captions, datelines."
       },
       "label": {
-        "displayName": "Card Label",
-        "purpose": "Uppercase name of a card or figure with no heading of its own. Never above a section headline."
+        "displayName": "Label",
+        "purpose": "Names a figure, list, column or fragment; sentence case, never an eyebrow."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tags, table column heads, the \"You\" marker."
       },
       "code": {
-        "displayName": "Code",
-        "purpose": "Pasteable files in articles; the only monospace."
+        "displayName": "Mono",
+        "purpose": "Files to paste and code only (13px in article code blocks)."
       }
     },
     "shadows": [
       {
         "name": "lift",
-        "value": "0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18)",
-        "purpose": "The one shadow for cards and figures: landing answer card, year figure, repair ticket, price list, model grid."
+        "value": "0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12)",
+        "purpose": "Every card, the check bar, article answer cards, blockquotes, table containers, the phone menu, index rows on hover. CSS: --lift."
       },
       {
-        "name": "slip",
-        "value": "0 1px 3px rgba(11, 15, 12, 0.06)",
-        "purpose": "The request form only, in place of the Lift."
+        "name": "raise",
+        "value": "0 1px 2px rgba(20, 20, 20, 0.05), 0 32px 64px -32px rgba(20, 20, 20, 0.22)",
+        "purpose": "The hero answer window and the featured plan only. CSS: --raise."
       },
       {
-        "name": "ghost-outline",
-        "value": "inset 0 0 0 1px #c9cfc9",
-        "purpose": "Secondary button border, drawn inside; #8c948e on hover."
+        "name": "fragment",
+        "value": "0 -1px 0 rgba(20, 20, 20, 0.02), 0 12px 32px -16px rgba(20, 20, 20, 0.14)",
+        "purpose": "A product fragment inside a card."
+      },
+      {
+        "name": "button",
+        "value": "inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25)",
+        "purpose": "Primary button edge."
+      },
+      {
+        "name": "button-pressed",
+        "value": "inset 0 1px 2px rgba(0, 0, 0, 0.2)",
+        "purpose": "Primary button :active."
+      },
+      {
+        "name": "ring",
+        "value": "inset 0 0 0 1px #d4d4d0, 0 1px 2px rgba(20, 20, 20, 0.04)",
+        "purpose": "Ghost button outline; chips and the current question use the same ring in Hairline #e6e6e3."
       },
       {
         "name": "featured-ring",
-        "value": "inset 0 0 0 2px #0b8043",
-        "purpose": "The $9 column of the price list."
+        "value": "inset 0 0 0 1px #141414, 0 1px 2px rgba(20, 20, 20, 0.05), 0 32px 64px -32px rgba(20, 20, 20, 0.22)",
+        "purpose": "Featured plan, with a 1px ink border."
       },
       {
-        "name": "focus-ring",
+        "name": "first-action",
+        "value": "0 12px 24px -12px rgba(20, 20, 20, 0.5)",
+        "purpose": "Filled first row of an action list."
+      },
+      {
+        "name": "focus",
         "value": "outline: 2px solid #0b6b3a; outline-offset: 3px",
-        "purpose": "Every focusable element; 1px offset on inputs."
+        "purpose": "Every focusable element; offset 0 on the check field; Band Ink outline on the dark band."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All state transitions."
+        "purpose": "The one easing curve (--ease) for transitions and arrivals."
       },
       {
-        "name": "state-change",
-        "value": "0.2s",
-        "purpose": "Button background, outline, input border, nav link color."
+        "name": "state",
+        "value": "0.2s var(--ease)",
+        "purpose": "Colour, background, border and shadow changes on hover."
       },
       {
-        "name": "score-scan",
-        "value": "430ms ease-out, delay x × 65ms + y × 32ms",
-        "purpose": "A diagonal scan, once, when 40% of the score is in view (IntersectionObserver): every pixel goes from #d3dfd7 through #86efac at 35% to its final color, #0b6b3a if earned. About 1.3s in all. No scale, no count-up."
+        "name": "arrive",
+        "value": "0.6s var(--ease), from opacity 0, translateY(6px), blur(3px); delays 100ms to 1900ms",
+        "purpose": "The hero answer streaming in once on load."
       },
       {
-        "name": "faq-toggle",
-        "value": "0.25s rotate(45deg)",
-        "purpose": "The FAQ plus turns into an × when open."
+        "name": "bar-fill",
+        "value": "0.9s var(--ease) at 1.5s (hero); 1.1s at 0.2s (score page)",
+        "purpose": "Bars grow from the left via scaleX."
       },
       {
-        "name": "tile-lay",
-        "value": "distance × 1800ms + up to 260ms jitter",
-        "purpose": "Hex tiles appear nearest first, first screen on load, footer field when it scrolls into view. Tiles never move."
+        "name": "wait",
+        "value": "1.6s ease-in-out infinite",
+        "purpose": "A 40% ink segment sweeping each bar while a check runs."
+      },
+      {
+        "name": "tally",
+        "value": "2.6s, cubic ease-out, once 35% in view",
+        "purpose": "The tracker wall of 9,125 squares filling while its number counts up (canvas, JS)."
+      },
+      {
+        "name": "month-land",
+        "value": "0.25s var(--ease), staggered 110ms per month, once 60% in view",
+        "purpose": "The tracker charges landing on the reports page year figure."
+      },
+      {
+        "name": "disclose",
+        "value": "0.25s var(--ease)",
+        "purpose": "FAQ chevron turning 180 degrees when open."
       },
       {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "The score skips its scan and floor tiles render at once, both in their final state."
+        "purpose": "Every animated element shows its final state."
       }
     ],
     "breakpoints": [
       {
-        "name": "tablet",
-        "value": "960px",
-        "purpose": "Grids collapse to one column; sections pad 80px; column 100% - 48px."
+        "name": "phone",
+        "value": "max-width: 560px"
       },
       {
-        "name": "phone",
-        "value": "560px",
-        "purpose": "Hero reorders (headline, lead, form, score strip, note); frame 100% - 12px; column 100% - 32px."
+        "name": "two-tone-break",
+        "value": "min-width: 561px"
+      },
+      {
+        "name": "tablet",
+        "value": "max-width: 960px"
+      },
+      {
+        "name": "index-two-up",
+        "value": "min-width: 961px"
+      },
+      {
+        "name": "contents-rail",
+        "value": "min-width: 1180px"
       }
     ]
   },
@@ -352,163 +596,179 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one action color: white on Committed Green, 52px tall, 10px corners. Free check, the $9 offer, the closing call.",
-      "html": "<button class=\"ds-btn\">Check my visibility for free</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 0; border-radius: 10px; font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--green, #0b8043); color: #fff; } .ds-btn:hover { background: var(--green-hover, #096e3a); } .ds-btn:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-btn:disabled { opacity: 0.6; cursor: progress; }"
+      "description": "The one green fill: every main action, including the masthead \"Free check\" at 38px.",
+      "html": "<button class=\"ds-btn\">Get my free score</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--green-hover, #096e3a); } .ds-btn:active { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2); } .ds-btn:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-btn:disabled { opacity: 0.6; cursor: progress; }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Secondary offers and Back to home: ink on transparent with a 1px inset outline; hover fills Green Wash.",
-      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Get Beat Them for $19</a>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 0; border-radius: 10px; font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--ink, #0b0f0c); box-shadow: inset 0 0 0 1px var(--line-strong, #c9cfc9); } .ds-btn-ghost:hover { background: var(--green-tint, #f1f7f2); box-shadow: inset 0 0 0 1px var(--field, #8c948e); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; }"
+      "description": "Every secondary action and every plan that is not featured.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">See what’s in a report</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--surface, #ffffff); color: var(--ink, #141414); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line-2, #d4d4d0), 0 1px 2px rgba(20, 20, 20, 0.04); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-ghost:hover { background: var(--ground, #f6f6f5); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; }"
     },
     {
-      "name": "Request Form",
+      "name": "Check Bar",
       "kind": "input",
-      "refersTo": "input-text",
-      "description": "The white form card with the small Slip shadow: two 48px fields with 8px corners, the primary button and a one-line promise below it. No label for the free check; a paid offer shows one.",
-      "html": "<form class=\"ds-slip\" onsubmit=\"return false\"><label>Your website<input placeholder=\"yourbrand.com\" required /></label><label>Email<input type=\"email\" placeholder=\"you@yourbrand.com\" required /></label><div class=\"ds-send\"><button class=\"ds-slip-btn\" type=\"submit\">Get my free score</button><p>We’ll email your score within a few hours.</p></div></form>",
-      "css": ".ds-slip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 600px; padding: 18px 20px; background: #fff; color: var(--ink, #0b0f0c); border: 1px solid var(--line, #e4e7e4); border-radius: 12px; box-shadow: 0 1px 3px rgba(11, 15, 12, 0.06); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); } .ds-label { grid-column: 1 / -1; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-text, #0b6b3a); } .ds-slip label { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 500; } .ds-slip input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--field, #8c948e); border-radius: 8px; background: #fff; color: var(--ink, #0b0f0c); font: inherit; font-size: 16px; font-weight: 400; caret-color: var(--green-text, #0b6b3a); transition: border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-slip input::placeholder { color: #6b736d; } .ds-slip input:hover { border-color: var(--ink-2, #5b625d); } .ds-slip input:focus-visible { border-color: var(--green-text, #0b6b3a); outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 1px; } .ds-slip input:user-invalid { border-color: var(--error, #b42318); } .ds-send { grid-column: 1 / -1; display: grid; justify-items: start; gap: 6px; } .ds-send p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2, #5b625d); } .ds-slip-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 0; border-radius: 10px; font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--green, #0b8043); color: #fff; } .ds-slip-btn:hover { background: var(--green-hover, #096e3a); } .ds-slip-btn:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } @media (max-width: 560px) { .ds-slip { grid-template-columns: 1fr; padding: 18px; gap: 12px; } .ds-send { justify-items: stretch; } }"
+      "refersTo": "input-check",
+      "description": "The free check: website field and green button in one white card, a gray promise under it.",
+      "html": "<div class=\"ds-check-wrap\"><form class=\"ds-checkbar\" onsubmit=\"return false\"><label class=\"ds-field\"><span class=\"ds-sr\">Your website</span><input placeholder=\"yourbrand.com\" required pattern=\".*\\..*\" /></label><button class=\"ds-check-btn\" type=\"submit\">Get my free score</button></form><p class=\"ds-check-note\">See your score here. No email or account needed.</p></div>",
+      "css": ".ds-check-wrap { display: grid; justify-items: center; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-checkbar { width: min(100%, 560px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-radius: 14px; box-shadow: var(--lift, 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12)); } .ds-checkbar:has(input:user-invalid) { box-shadow: inset 0 0 0 1px #b42318, var(--lift, 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12)); } .ds-field { min-width: 0; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-checkbar input { width: 100%; height: 48px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink, #141414); font: inherit; font-size: 17px; caret-color: var(--green-text, #0b6b3a); } .ds-checkbar input::placeholder { color: #737370; } .ds-checkbar input:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 0; } .ds-check-btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font: inherit; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-check-btn:hover { background: var(--green-hover, #096e3a); } .ds-check-btn:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-check-note { margin: 14px 0 0; font-size: 14px; color: var(--ink-2, #646462); }"
     },
     {
       "name": "Masthead",
       "kind": "nav",
       "refersTo": "button-masthead",
-      "description": "Sticky white bar, 68px: the 2×2 pixel wordmark, two Sage Gray links, the compact green Free check button, closed by a hairline.",
-      "html": "<header class=\"ds-mast\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#86efac\"/></svg>MentionTally</a><nav><a href=\"#\" aria-current=\"page\">Blog</a><a href=\"#\">Pricing</a><a class=\"ds-pill\" href=\"#\">Free check</a></nav></header>",
-      "css": ".ds-mast { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; padding: 0 24px; background: var(--bg, #ffffff); border-bottom: 1px solid var(--line, #e4e7e4); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display, 'Funnel Display', 'Funnel Sans', system-ui, sans-serif); font-weight: 600; font-size: 20px; letter-spacing: -0.03em; color: var(--ink, #0b0f0c); text-decoration: none; } .ds-mast nav { display: flex; align-items: center; gap: 28px; font-size: 15px; } .ds-mast nav a { color: var(--ink-2, #5b625d); text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast nav a:hover, .ds-mast nav a[aria-current] { color: var(--ink, #0b0f0c); } .ds-mast nav a:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-mast nav .ds-pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font-weight: 500; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast nav .ds-pill:hover { background: var(--green-hover, #096e3a); color: #fff; }"
+      "description": "Sticky bar on the ground closed by a hairline: wordmark left, gray links and the green Free check right.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#86efac\"/></svg>MentionTally</a><nav class=\"ds-mast-nav\"><a href=\"#\">Blog</a><a href=\"#\" aria-current=\"page\">Reports</a><a href=\"#\">Compare</a><a href=\"#\">Pricing</a><a class=\"ds-pill\" href=\"#\">Free check</a></nav></header>",
+      "css": ".ds-mast { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 0 24px; background: var(--ground, #f6f6f5); border-bottom: 1px solid var(--line, #e6e6e3); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink, #141414); text-decoration: none; } .ds-mast-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; } .ds-mast-nav a { color: var(--ink-2, #646462); text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast-nav a:hover, .ds-mast-nav a[aria-current] { color: var(--ink, #141414); } .ds-mast-nav a:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-mast-nav .ds-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font-weight: 500; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast-nav .ds-pill:hover { background: var(--green-hover, #096e3a); color: #fff; }"
     },
     {
-      "name": "Score Matrix",
-      "kind": "custom",
-      "refersTo": "pixel-lit",
-      "description": "The signature, straight on the white page: 100 hex pixels ten by ten; the 41 lit in Text Green are the points and also draw the digits 41, the rest are Idle Pixel. A diagonal scan crosses it once; the build starts it when 40% is in view, this drop-in on load. Verdict and facts beside it. No card, no panel, no numeral.",
-      "html": "<figure class=\"ds-score\"><svg class=\"ds-honey\" viewBox=\"0 0 160 160\" aria-hidden=\"true\"><defs><path id=\"ds-pixel\" d=\"M8 .5 15 4.4v7.2L8 15.5 1 11.6V4.4Z\"/></defs><use href=\"#ds-pixel\" x=\"0\" y=\"0\" style=\"--delay:0ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"0\" style=\"--delay:65ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"0\" style=\"--delay:130ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"0\" style=\"--delay:195ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"0\" style=\"--delay:260ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"0\" style=\"--delay:325ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"0\" style=\"--delay:390ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"0\" style=\"--delay:455ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"0\" style=\"--delay:520ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"0\" style=\"--delay:585ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"16\" style=\"--delay:32ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"16\" style=\"--delay:97ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"16\" class=\"ds-on\" style=\"--delay:162ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"16\" style=\"--delay:227ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"16\" class=\"ds-on\" style=\"--delay:292ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"16\" style=\"--delay:357ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"16\" style=\"--delay:422ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"16\" class=\"ds-on\" style=\"--delay:487ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"16\" class=\"ds-on\" style=\"--delay:552ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"16\" style=\"--delay:617ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"32\" style=\"--delay:64ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"32\" class=\"ds-on\" style=\"--delay:129ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"32\" class=\"ds-on\" style=\"--delay:194ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"32\" style=\"--delay:259ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"32\" class=\"ds-on\" style=\"--delay:324ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"32\" style=\"--delay:389ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"32\" class=\"ds-on\" style=\"--delay:454ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"32\" class=\"ds-on\" style=\"--delay:519ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"32\" class=\"ds-on\" style=\"--delay:584ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"32\" style=\"--delay:649ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"48\" style=\"--delay:96ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"48\" class=\"ds-on\" style=\"--delay:161ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"48\" style=\"--delay:226ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"48\" class=\"ds-on\" style=\"--delay:291ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"48\" class=\"ds-on\" style=\"--delay:356ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"48\" style=\"--delay:421ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"48\" style=\"--delay:486ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"48\" class=\"ds-on\" style=\"--delay:551ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"48\" class=\"ds-on\" style=\"--delay:616ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"48\" style=\"--delay:681ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"64\" class=\"ds-on\" style=\"--delay:128ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"64\" style=\"--delay:193ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"64\" style=\"--delay:258ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"64\" class=\"ds-on\" style=\"--delay:323ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"64\" class=\"ds-on\" style=\"--delay:388ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"64\" style=\"--delay:453ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"64\" style=\"--delay:518ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"64\" class=\"ds-on\" style=\"--delay:583ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"64\" class=\"ds-on\" style=\"--delay:648ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"64\" style=\"--delay:713ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"80\" class=\"ds-on\" style=\"--delay:160ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"80\" class=\"ds-on\" style=\"--delay:225ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"80\" class=\"ds-on\" style=\"--delay:290ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"80\" class=\"ds-on\" style=\"--delay:355ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"80\" class=\"ds-on\" style=\"--delay:420ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"80\" style=\"--delay:485ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"80\" style=\"--delay:550ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"80\" class=\"ds-on\" style=\"--delay:615ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"80\" class=\"ds-on\" style=\"--delay:680ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"80\" style=\"--delay:745ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"96\" style=\"--delay:192ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"96\" style=\"--delay:257ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"96\" style=\"--delay:322ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"96\" class=\"ds-on\" style=\"--delay:387ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"96\" class=\"ds-on\" style=\"--delay:452ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"96\" style=\"--delay:517ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"96\" style=\"--delay:582ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"96\" class=\"ds-on\" style=\"--delay:647ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"96\" class=\"ds-on\" style=\"--delay:712ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"96\" style=\"--delay:777ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"112\" style=\"--delay:224ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"112\" style=\"--delay:289ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"112\" style=\"--delay:354ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"112\" class=\"ds-on\" style=\"--delay:419ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"112\" class=\"ds-on\" style=\"--delay:484ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"112\" style=\"--delay:549ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"112\" style=\"--delay:614ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"112\" class=\"ds-on\" style=\"--delay:679ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"112\" class=\"ds-on\" style=\"--delay:744ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"112\" style=\"--delay:809ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"128\" style=\"--delay:256ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"128\" style=\"--delay:321ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"128\" style=\"--delay:386ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"128\" class=\"ds-on\" style=\"--delay:451ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"128\" class=\"ds-on\" style=\"--delay:516ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"128\" style=\"--delay:581ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"128\" class=\"ds-on\" style=\"--delay:646ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"128\" class=\"ds-on\" style=\"--delay:711ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"128\" class=\"ds-on\" style=\"--delay:776ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"128\" class=\"ds-on\" style=\"--delay:841ms\"/><use href=\"#ds-pixel\" x=\"0\" y=\"144\" style=\"--delay:288ms\"/><use href=\"#ds-pixel\" x=\"16\" y=\"144\" style=\"--delay:353ms\"/><use href=\"#ds-pixel\" x=\"32\" y=\"144\" style=\"--delay:418ms\"/><use href=\"#ds-pixel\" x=\"48\" y=\"144\" style=\"--delay:483ms\"/><use href=\"#ds-pixel\" x=\"64\" y=\"144\" style=\"--delay:548ms\"/><use href=\"#ds-pixel\" x=\"80\" y=\"144\" style=\"--delay:613ms\"/><use href=\"#ds-pixel\" x=\"96\" y=\"144\" style=\"--delay:678ms\"/><use href=\"#ds-pixel\" x=\"112\" y=\"144\" style=\"--delay:743ms\"/><use href=\"#ds-pixel\" x=\"128\" y=\"144\" style=\"--delay:808ms\"/><use href=\"#ds-pixel\" x=\"144\" y=\"144\" style=\"--delay:873ms\"/></svg><div class=\"ds-info\"><div class=\"ds-head\"><span>AI visibility</span><span>Maple &amp; Main</span></div><p class=\"ds-verdict\">Weak <small>41/100</small></p><dl class=\"ds-engines\"><dt>GPT-5.4 Nano</dt><dd>34</dd><dt>Gemini 3 Flash</dt><dd>48</dd></dl><p class=\"ds-stamp\">Example · illustrative bakery and numbers</p></div></figure>",
-      "css": ".ds-score { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: center; max-width: 560px; margin: 0; background: transparent; color: var(--ink, #0b0f0c); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); } .ds-honey { --idle-pixel: #d3dfd7; width: 100%; height: auto; } .ds-honey use { --pixel: var(--idle-pixel); fill: var(--pixel); } .ds-honey .ds-on { --pixel: var(--green-text, #0b6b3a); } @media (prefers-reduced-motion: no-preference) { .ds-honey use { animation: ds-score-scan 430ms ease-out var(--delay) backwards; } @keyframes ds-score-scan { 0% { fill: var(--idle-pixel); } 35% { fill: var(--px-on, #86efac); } 100% { fill: var(--pixel); } } } .ds-info { display: grid; gap: 14px; } .ds-info p { margin: 0; } .ds-head { display: grid; gap: 2px; font-size: 15px; font-weight: 500; } .ds-head span:first-child { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-text, #0b6b3a); } .ds-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font: 500 clamp(26px, 2.4vw, 36px)/1.1 var(--display, 'Funnel Display', 'Funnel Sans', system-ui, sans-serif); letter-spacing: -0.035em; } .ds-verdict small { color: var(--ink-2, #5b625d); font: 400 14px/1.5 var(--sans, 'Funnel Sans', system-ui, sans-serif); letter-spacing: 0; font-variant-numeric: tabular-nums; } .ds-engines { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line, #e4e7e4); font-size: 14px; } .ds-engines dt { color: var(--ink-2, #5b625d); } .ds-engines dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-stamp { font-size: 13px; color: var(--ink-2, #5b625d); }"
+      "name": "Data Tags",
+      "kind": "chip",
+      "refersTo": "tag-neutral",
+      "description": "Neutral facts on Sunk Gray, categories in muted pastels, the outlined Example tag and the missing chip. Never green.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Sugar Street Bakery</span><span class=\"ds-tag ds-tag-amber\">Directory</span><span class=\"ds-tag ds-tag-violet\">Competitor</span><span class=\"ds-tag ds-tag-line\">Example</span><span class=\"ds-tag ds-tag-missing\">Maple &amp; Main not in this answer</span></div>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--sunk, #efefed); color: var(--ink-2, #646462); font-size: 12px; font-weight: 500; white-space: nowrap; } .ds-tag-amber { background: var(--tag-amber, #faf0dd); color: var(--tag-amber-ink, #7d520a); } .ds-tag-violet { background: var(--tag-violet, #efebfb); color: var(--tag-violet-ink, #573c9e); } .ds-tag-line { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2, #d4d4d0); } .ds-tag-missing { background: var(--surface, #ffffff); color: var(--ink, #141414); box-shadow: inset 0 0 0 1px var(--ink-3, #a3a3a0); }"
     },
     {
-      "name": "Answer Card",
+      "name": "Assistant Chips",
+      "kind": "chip",
+      "refersTo": "assistant-chip",
+      "description": "The assistants buyers ask, each mark in its maker’s colour; the only place those colours appear besides the band tiles.",
+      "html": "<ul class=\"ds-assistants\"><li><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-gemini-fill\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3f8ae0\"/><stop offset=\"0.45\" stop-color=\"#7b6fd0\"/><stop offset=\"0.75\" stop-color=\"#c26a92\"/><stop offset=\"1\" stop-color=\"#e0674f\"/></linearGradient></defs><path d=\"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81\" fill=\"url(#ds-gemini-fill)\"/></svg>Gemini</li><li><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z\" fill=\"#20808d\"/></svg>Perplexity</li><li><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z\" fill=\"#fa520f\"/></svg>Mistral</li></ul>",
+      "css": ".ds-assistants { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-assistants li { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 14px; border-radius: 12px; background: var(--surface, #ffffff); color: var(--ink, #141414); box-shadow: inset 0 0 0 1px var(--line, #e6e6e3), 0 1px 2px rgba(20, 20, 20, 0.04); font-size: 16px; font-weight: 500; letter-spacing: -0.01em; } .ds-assistants svg { flex: none; }"
+    },
+    {
+      "name": "Product Card with Fading Fragment",
       "kind": "card",
-      "refersTo": "answer-missing",
-      "description": "A buyer question, the brands the model named in order, and the brand it left out in a Green Wash row under a dashed rule. Never red.",
-      "html": "<figure class=\"ds-answer\"><div class=\"ds-answer-head\"><span>Buyer question</span><span>Example answer</span></div><q>Which bakeries make the best custom birthday cakes near me?</q><ol><li><b>1</b><span>Sugar Street Bakery</span><span class=\"ds-muted\">sugarstreet.example</span></li><li><b>2</b><span>The Flour Room</span><span class=\"ds-muted\">flourroom.example</span></li><li><b>3</b><span>Crumb &amp; Co.</span><span class=\"ds-muted\">crumbco.example</span></li></ol><p class=\"ds-missing\"><span>Maple &amp; Main Bakery</span><span>not mentioned</span></p></figure>",
-      "css": ".ds-answer { max-width: 520px; margin: 0; padding: 20px 24px 0; overflow: hidden; background: #fff; color: var(--ink, #0b0f0c); border: 1px solid var(--line, #e4e7e4); border-radius: 12px; box-shadow: var(--lift, 0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18)); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); line-height: 1.5; } .ds-answer-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line, #e4e7e4); font-size: 13px; color: var(--ink-2, #5b625d); } .ds-answer q { display: block; margin-top: 16px; font-size: 18px; font-weight: 500; line-height: 1.35; } .ds-answer ol { margin: 14px 0 0; padding: 0; list-style: none; } .ds-answer li { display: grid; grid-template-columns: 30px 1fr auto; align-items: baseline; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line, #e4e7e4); font-size: 16px; } .ds-answer li b { font-family: var(--display, 'Funnel Display', 'Funnel Sans', system-ui, sans-serif); font-weight: 500; font-size: 22px; line-height: 1; color: var(--green-text, #0b6b3a); font-variant-numeric: tabular-nums; } .ds-muted { font-size: 13px; color: var(--ink-2, #5b625d); } .ds-missing { display: flex; justify-content: space-between; gap: 12px; margin: 14px -24px 0; padding: 14px 24px; background: var(--green-tint, #f1f7f2); border-top: 1px dashed var(--green-text, #0b6b3a); font-weight: 600; } .ds-missing span:last-child { font-weight: 400; color: var(--green-text, #0b6b3a); }"
+      "refersTo": "card",
+      "description": "A white card with a short title and line, then a product fragment that bleeds off the card foot and fades out.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-copy\"><h3>One score from 0 to 100, and one per assistant</h3><p>Counted from the answers by fixed rules. No AI grades the AI.</p></div><div class=\"ds-frag\"><p class=\"ds-who\"><span>AI visibility · Maple &amp; Main</span><span>Example</span></p><p class=\"ds-big\"><strong>41</strong><span><b>Weak</b>out of 100</span></p><dl class=\"ds-bars\"><div><dt>AI assistant 1</dt><dd>34</dd><span class=\"ds-bar\"><i style=\"--w:34%\"></i></span></div><div><dt>AI assistant 2</dt><dd>48</dd><span class=\"ds-bar\"><i style=\"--w:48%\"></i></span></div></dl></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 28px; max-width: 640px; padding: 32px; overflow: hidden; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-radius: 14px; box-shadow: var(--lift, 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12)); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-card-copy h3 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; } .ds-card-copy p { margin: 8px 0 0; max-width: 46ch; font-size: 15px; color: var(--ink-2, #646462); } .ds-frag { display: grid; gap: 24px; margin-bottom: -33px; padding: 20px 20px 72px; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(20, 20, 20, 0.02), 0 12px 32px -16px rgba(20, 20, 20, 0.14); font-size: 14px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent); } .ds-who { display: flex; justify-content: space-between; margin: 0; font-size: 13px; color: var(--ink-2, #646462); } .ds-big { display: flex; align-items: baseline; gap: 10px; margin: 0; font-variant-numeric: tabular-nums; } .ds-big strong { font-size: 72px; line-height: 0.9; font-weight: 500; letter-spacing: -0.04em; } .ds-big span { display: grid; font-size: 14px; line-height: 1.3; color: var(--ink-2, #646462); } .ds-big b { font-size: 17px; font-weight: 500; color: var(--ink, #141414); } .ds-bars { display: grid; gap: 14px; margin: 0; } .ds-bars div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; } .ds-bars dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-bar { grid-column: 1 / -1; display: block; height: 8px; border-radius: 4px; background: var(--sunk, #efefed); overflow: hidden; } .ds-bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--ink, #141414); }"
     },
     {
-      "name": "Featured Price Column",
+      "name": "Step Card",
       "kind": "card",
-      "refersTo": "card-paper",
-      "description": "One column of the price list: Title name, 52px tabular amount, copy, button pinned low. The $9 column carries the 2px inset green ring and the only primary button.",
-      "html": "<div class=\"ds-prices\"><p class=\"ds-prices-head\">Price list</p><div class=\"ds-price\"><h3>Free check</h3><span class=\"ds-amount\">$0</span><p>Your visibility score, model by model, with the parts that make it up.</p><a class=\"ds-pbtn ds-ghost\" href=\"#\">Check my visibility for free</a></div><div class=\"ds-price ds-featured\"><h3>Your AI visibility repair report</h3><span class=\"ds-amount\">$9</span><p><strong>$9 once. One brand. No subscription.</strong></p><a class=\"ds-pbtn\" href=\"#\">Get my repair report for $9</a></div></div>",
-      "css": ".ds-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; background: #fff; color: var(--ink, #0b0f0c); border: 1px solid var(--line, #e4e7e4); border-radius: 12px; overflow: hidden; box-shadow: var(--lift, 0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18)); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); } .ds-prices-head { grid-column: 1 / -1; margin: 0; padding: 20px 28px; border-bottom: 1px solid var(--line, #e4e7e4); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-text, #0b6b3a); } .ds-price { display: flex; flex-direction: column; gap: 14px; padding: 28px; } .ds-price + .ds-price { border-left: 1px solid var(--line, #e4e7e4); } .ds-featured { box-shadow: inset 0 0 0 2px var(--green, #0b8043); } .ds-price h3 { margin: 0; font-family: var(--display, 'Funnel Display', 'Funnel Sans', system-ui, sans-serif); font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; } .ds-amount { font-family: var(--display, 'Funnel Display', 'Funnel Sans', system-ui, sans-serif); font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; } .ds-price p { margin: 0; font-size: 15px; color: var(--ink-2, #5b625d); } .ds-price p strong { color: var(--ink, #0b0f0c); font-weight: 500; } .ds-pbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 0; border-radius: 10px; font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); margin-top: auto; background: var(--green, #0b8043); color: #fff; } .ds-pbtn:hover { background: var(--green-hover, #096e3a); } .ds-pbtn.ds-ghost { background: transparent; color: var(--ink, #0b0f0c); box-shadow: inset 0 0 0 1px var(--line-strong, #c9cfc9); } .ds-pbtn.ds-ghost:hover { background: var(--green-tint, #f1f7f2); box-shadow: inset 0 0 0 1px var(--field, #8c948e); } .ds-pbtn:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; }"
+      "refersTo": "step-window",
+      "description": "A card that opens on a fixed ground-colored window cropping a report fragment at a hairline, then a short title and one line, so a row of step titles lines up.",
+      "html": "<article class=\"ds-step\"><div class=\"ds-step-copy\"><h3>Find the first change worth making</h3><p>Actions in order, from a page for a question you lost to a crawler you blocked.</p></div><div class=\"ds-step-art\"><ol class=\"ds-todo\"><li class=\"ds-first\"><div><b>Add a custom cakes page</b><span>Lost on 2 questions; a competitor’s page was cited</span></div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></li><li><div><b>Get listed on citymenus.example</b><span>Cited in 3 answers that left you out</span></div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></li><li><div><b>Let GPTBot read your site</b><span>Blocked in robots.txt</span></div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></li><li><div><b>Correct your phone number</b><span>One answer gives an old one</span></div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></li></ol></div></article>",
+      "css": ".ds-step { display: flex; flex-direction: column; max-width: 400px; overflow: hidden; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-radius: 14px; box-shadow: var(--lift, 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12)); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-step-art { order: -1; height: 272px; padding: 28px 28px 0; overflow: hidden; background: var(--ground, #f6f6f5); border-bottom: 1px solid var(--line, #e6e6e3); } .ds-step-copy { padding: 24px 28px 30px; } .ds-step-copy h3 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; } .ds-step-copy p { margin: 8px 0 0; font-size: 15px; color: var(--ink-2, #646462); } .ds-todo { display: grid; gap: 8px; height: 100%; margin: 0; padding: 0 0 20px; overflow: hidden; list-style: none; } .ds-todo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-radius: 10px; } .ds-todo b { display: block; font-size: 14px; font-weight: 500; } .ds-todo span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2, #646462); } .ds-todo li.ds-first { background: var(--ink, #141414); border-color: var(--ink, #141414); color: #fff; box-shadow: 0 12px 24px -12px rgba(20, 20, 20, 0.5); } .ds-todo li.ds-first span { color: #c9c9c5; } .ds-todo li:nth-child(n + 3) { opacity: 0.55; }"
     },
     {
-      "name": "Pixel Separator",
+      "name": "Answer Excerpt",
       "kind": "custom",
-      "description": "The rule between landing sections: 6px Hairline squares on a 10px pitch, a few lit mint, with plus marks where it meets the frame.",
-      "html": "<div class=\"ds-sep\" role=\"separator\"></div>",
-      "css": ".ds-sep { position: relative; height: 6px; margin: 24px 0; background: linear-gradient(var(--px-on, #86efac) 0 0) 120px 0 / 6px 6px no-repeat, linear-gradient(var(--px-on, #86efac) 0 0) 130px 0 / 6px 6px no-repeat, linear-gradient(var(--px-on, #86efac) 0 0) 140px 0 / 6px 6px no-repeat, linear-gradient(var(--px-on, #86efac) 0 0) 470px 0 / 6px 6px no-repeat, repeating-linear-gradient(90deg, var(--line, #e4e7e4) 0 6px, transparent 6px 10px); } .ds-sep::before, .ds-sep::after { content: \"\"; position: absolute; top: -2.5px; width: 11px; height: 11px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23aeb5af'/%3E%3C/svg%3E\"); } .ds-sep::before { left: -16px; } .ds-sep::after { right: -16px; }"
+      "refersTo": "chat-bubble",
+      "description": "The signature answer: buyer question as a bubble, the reply with its missing chip, the ranked list, and the dashed slot where the owner’s brand should be.",
+      "html": "<div class=\"ds-answer\"><p class=\"ds-bubble\">Which bakeries make the best custom birthday cakes near me?</p><p class=\"ds-meta\"><span>AI assistant 1 · with web search</span><span class=\"ds-chip\">Maple &amp; Main not in this answer</span></p><ol class=\"ds-ranked\"><li><b>1</b><span>Sugar Street Bakery</span><span class=\"ds-src\">sugarstreet.example</span></li><li><b>2</b><span>The Flour Room</span><span class=\"ds-src\">flourroom.example</span></li><li><b>3</b><span>Crumb &amp; Co.</span><span class=\"ds-src\">crumbco.example</span></li></ol><p class=\"ds-absent\"><span>Maple &amp; Main Bakery</span><span class=\"ds-tag\">Not mentioned</span></p></div>",
+      "css": ".ds-answer { display: grid; gap: 14px; max-width: 600px; padding: 20px 24px 24px; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-radius: 16px; box-shadow: var(--raise, 0 1px 2px rgba(20, 20, 20, 0.05), 0 32px 64px -32px rgba(20, 20, 20, 0.22)); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-bubble { justify-self: end; max-width: 85%; margin: 0; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--sunk, #efefed); font-size: 16px; font-weight: 500; line-height: 1.4; } .ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--ink-2, #646462); } .ds-chip { display: inline-flex; align-items: center; height: 22px; margin-left: auto; padding: 0 8px; border-radius: 6px; background: var(--surface, #ffffff); color: var(--ink, #141414); box-shadow: inset 0 0 0 1px var(--ink-3, #a3a3a0); font-size: 12px; font-weight: 500; } .ds-ranked { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line, #e6e6e3); border-radius: 12px; overflow: hidden; } .ds-ranked li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 14px; font-size: 15px; } .ds-ranked li + li { border-top: 1px solid var(--line, #e6e6e3); } .ds-ranked b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--sunk, #efefed); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-src { font-size: 13px; color: var(--ink-2, #646462); } .ds-absent { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 14px; border: 1px dashed var(--ink-3, #a3a3a0); border-radius: 12px; background: #fbfbfa; font-size: 15px; font-weight: 500; } .ds-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--sunk, #efefed); color: var(--ink-2, #646462); font-size: 12px; font-weight: 500; }"
     },
     {
-      "name": "Year Figure",
+      "name": "Closing Band",
       "kind": "custom",
-      "refersTo": "month-paid",
-      "description": "No subscription as 12 squares per row: paid months in ink, unpaid in Hairline. The one figure whose filled squares are not green, because they count charges, not points.",
-      "html": "<figure class=\"ds-year\"><div class=\"ds-row\"><p>Monthly tracker</p><div class=\"ds-months\"><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span><span class=\"ds-paid\"></span></div><p class=\"ds-sum\">12 charges a year</p></div><div class=\"ds-row\"><p>MentionTally repair report</p><div class=\"ds-months\"><span class=\"ds-paid\"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class=\"ds-sum\">$9 once</p></div></figure>",
-      "css": ".ds-year { display: grid; gap: 24px; max-width: 520px; margin: 0; padding: 24px; background: #fff; color: var(--ink, #0b0f0c); border: 1px solid var(--line, #e4e7e4); border-radius: 12px; box-shadow: var(--lift, 0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18)); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); } .ds-row { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; font-size: 15px; font-weight: 500; } .ds-row p { margin: 0; } .ds-row .ds-months { grid-column: 1 / -1; grid-row: 2; } .ds-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; } .ds-months span { aspect-ratio: 1; border-radius: 3px; background: var(--line, #e4e7e4); } .ds-months .ds-paid { background: var(--ink, #0b0f0c); } .ds-sum { text-align: right; font-variant-numeric: tabular-nums; }"
-    },
-    {
-      "name": "FAQ Row",
-      "kind": "custom",
-      "description": "Hairline-divided details rows: 18px question, Text Green plus that turns 45° when open, Sage Gray answer at 62ch.",
-      "html": "<div class=\"ds-faq\"><details open><summary>Can I just check my score?<svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><path d=\"M11 3v16M3 11h16\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></summary><p>Yes. The visibility check is free. You decide whether to buy the repair report after you see your score.</p></details><details><summary>Will you make the changes for me?<svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><path d=\"M11 3v16M3 11h16\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></summary><p>You or your developer apply the edits.</p></details></div>",
-      "css": ".ds-faq { max-width: 720px; color: var(--ink, #0b0f0c); font-family: var(--sans, 'Funnel Sans', system-ui, sans-serif); } .ds-faq details { border-top: 1px solid var(--line, #e4e7e4); } .ds-faq details:last-child { border-bottom: 1px solid var(--line, #e4e7e4); } .ds-faq summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; font-size: 18px; font-weight: 500; cursor: pointer; list-style: none; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-faq summary svg { flex: none; color: var(--green-text, #0b6b3a); transition: transform 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-faq details[open] summary svg { transform: rotate(45deg); } .ds-faq details p { margin: 0; padding-bottom: 22px; max-width: 62ch; color: var(--ink-2, #5b625d); font-size: 16px; line-height: 1.55; }"
+      "refersTo": "closing-band",
+      "description": "The near-black band that ends every page: two-tone headline, gray lead, green action beside a band ghost button.",
+      "html": "<section class=\"ds-close\"><h2>Find out what AI says <span>about your business</span></h2><p>Enter your website and get a score from 0 to 100, assistant by assistant. No account or credit card needed.</p><div class=\"ds-close-actions\"><a class=\"ds-close-btn\" href=\"#\">Check my visibility for free</a><a class=\"ds-close-ghost\" href=\"#\">How the score works</a></div></section>",
+      "css": ".ds-close { padding: 64px 40px; background: var(--dark, #161616); color: var(--on-dark, #f6f6f5); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-close h2 { margin: 0; max-width: 20ch; font-size: 44px; line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; } .ds-close h2 span { display: block; color: var(--on-dark-2, #a8a8a4); } .ds-close p { margin: 20px 0 0; max-width: 56ch; font-size: 18px; line-height: 1.5; color: var(--on-dark-2, #a8a8a4); } .ds-close-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; } .ds-close-actions a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-close-actions a:focus-visible { outline: 2px solid var(--on-dark, #f6f6f5); outline-offset: 3px; } .ds-close-btn { background: var(--green, #0b8043); color: #fff; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); } .ds-close-btn:hover { background: var(--green-hover, #096e3a); } .ds-close-ghost { background: var(--dark-2, #202020); color: var(--on-dark, #f6f6f5); box-shadow: inset 0 0 0 1px var(--dark-line, #2e2e2d); } .ds-close-ghost:hover { background: #2a2a2a; }"
     }
   ],
   "narrative": {
-    "northStar": "A Score You Can Count",
-    "overview": "MentionTally draws a business's AI visibility as 100 hex pixels in a ten-by-ten grid, one per point. The earned ones are lit in Text Green and the rest stay a pale idle green-gray; on the landing the example's 41 lit pixels also draw its digits, 41. When the figure scrolls into view, a diagonal scan sweeps it once from the top-left corner and leaves the score lit. The figure sits straight on the white page, with no card or colored panel around it. Everything else exists to keep that mechanism legible: a white page, a content column held between two full-height hairlines, rules that meet the frame in small plus marks, cards with one hairline and 12px corners, and behind it all a floor of tiny pale hex tiles laid outward from the first screen's bottom-right corner and rising from the footer, thinning as they go. The score and the floor share one shape at two scales: the floor is texture, the pixels are the count.\n\nThe green is committed, not sprinkled. Its solid blocks are the primary buttons and the $9 stub on the repair ticket; beyond those it rings the featured price, and its darker Text Green lights the earned pixels and carries the second tone of each two-tone headline. The rest is near-black ink on white, sage-gray secondary text and hairlines. Density is calm: sections breathe at 112px, cards are few, surfaces are flat with one soft lift.\n\nConfirmed rejections: the direct competitor's grammar (a colored hero block with a drifting chevron field, hatched bands between sections, dashboard screenshots); the generic SaaS grid of icon cards with gradients; a score shown on a green panel (tried and rejected by the owner); dark mode; and the retired \"shop window after hours\" world (navy glass, gold tape, paper sheets, Archivo), which this system replaces entirely. Where the build departs from the landing's original direction contract (square pixels on a green panel, a green closing block), this record follows the build.",
+    "northStar": "Show the Answer",
+    "overview": "MentionTally makes its case with its own screens. The page is a warm gray ground held in a 1200px column between two full-height hairlines, with a hairline ruled right across the page above every section. White product cards sit on it, each with one hairline, 14px corners and a soft offset shadow. Inside the cards are real pieces of the product: an AI answer that streams in and leaves the owner's brand out, the score assistant by assistant, the parts that make it up, the actions a report hands over, the file to paste. A fragment that illustrates the product is always shown as part of something larger. It fades out at the foot of its card, or a step card's ground-colored window crops it so only its top edge shows. The visitor's own result on the score page sits in closed panels, because nothing about real data should look cut off.\n\nInk is near-black, the second tone of every headline is gray, and data stays in ink and gray with muted pastel tags for categories. Green belongs to action alone: buttons, links that take you somewhere, the focus ring. The only other colours on the page are the AI assistants' own marks, shown in their makers' colours. Every page ends in one near-black band that holds the last call and the footer. Funnel Sans is the only face: weight 500 and tight (never past -0.04em) for headlines and numbers, 400 for reading. Density is calm: sections breathe at 120px, cards sit 12px apart, and motion happens once (the answer streams in, bars fill, a tally counts up) and then holds still.\n\nThis system fully replaces the retired \"A Score You Can Count\" world (white page, hex pixel score grid, hex tile floor, pixel separators, Funnel Display, green headline tones), which the owner chose to drop. It also rules out a hero split into copy beside a decorative figure. The site is light only (`color-scheme: light`). Every example is invented, uses reserved `.example` domains and is labeled as an example where it appears. No real client or real scan is ever shown.",
     "keyCharacteristics": [
-      "White page, 1200px column, two full-height 1px hairlines at the frame, plus marks where rules cross them.",
-      "The score as 100 hex pixels on the bare page: earned in Text Green, the rest idle, lit once by a diagonal scan when the figure comes into view.",
-      "One committed green: buttons and the $9 stub as blocks, the featured ring; its darker Text Green for earned pixels and the second headline tone.",
-      "Section separators drawn as a row of 6px squares, a few of them lit mint.",
-      "Funnel Display headlines in two tones; Funnel Sans for everything read.",
-      "A pale hex tile floor behind the first screen and the footer that clears around every text block.",
-      "Every example is made up, on reserved `.example` domains, and labeled as an example."
+      "Warm gray ground, a 1200px column inside a two-hairline frame, hairlines ruled across the full width between sections.",
+      "White cards with one hairline, 14px corners and the soft Lift shadow.",
+      "Illustrative fragments fade at a card's foot or are cropped by a step card's window; the visitor's own data sits in closed panels.",
+      "Green only on actions; data in ink and gray, categories in muted pastel tags.",
+      "Two-tone headlines, ink then gray, weight 500, centered over what follows.",
+      "AI assistants shown by their makers' marks in their makers' colours.",
+      "One near-black band closes every page: the last call and the footer.",
+      "Invented, labeled examples only."
     ],
     "rules": [
       {
-        "name": "The Points-Earned Rule",
-        "body": "Green counts, it never grades. A lit pixel is a point earned and an idle pixel is a point not earned; the verdict (\"Weak\") stays ink and its \"41/100\" Sage Gray, and no score, verdict or missing-brand row ever takes a status color (no red for bad, no green for good). The one exception to this palette is the year figure: its squares count charges, not points, so a paid month is filled in Green-Black Ink, an unpaid month in Hairline, and neither is ever green.",
+        "name": "The Green Means Act Rule",
+        "body": "Green marks something the visitor can press or follow, and where the keyboard is. Data, headlines and their second tones, tags, bars, scores, verdicts and decoration never use it. The wordmark's squares are the one exception.",
         "section": "colors"
       },
       {
-        "name": "The Committed Green Rule",
-        "body": "Green appears as buttons, the price stub, earned points and the second headline tone, never as confetti. If a new surface wants green, it must be something the visitor acts on or a count of points.",
+        "name": "The Quiet Data Rule",
+        "body": "Data is drawn in ink on Sunk Gray: bars, dots, position chips, months and tally squares. A category gets a muted pastel tag, and a neutral fact gets a Sunk Gray tag. A weak score is set in the same ink as a strong one.",
         "section": "colors"
       },
       {
         "name": "The No Alarm Rule",
-        "body": "The brand that AI left out is marked with Green Wash and a dashed Text Green rule, never red. Red is reserved for an invalid form field.",
+        "body": "A brand that an answer left out is shown as a dashed Quiet Gray slot on Panel Tint with a neutral \"Not mentioned\" tag, or as an outlined chip that says it is not in the answer. Red is kept for a form field the visitor has to fix.",
         "section": "colors"
       },
       {
-        "name": "The Two-Tone Headline Rule",
-        "body": "A display or headline sets its second part in Text Green by wrapping existing words in a span; words are never added to create a second tone. Article titles split automatically at the first colon or sentence end (\"vs.\" does not count). A headline with no natural second part (\"Before you buy\") stays one tone.",
+        "name": "The Makers' Colours Rule",
+        "body": "An AI assistant's own colours appear only on its own mark. That means the chips under the hero (ChatGPT #0d0d0d, Claude #d97757, a four-stop Gemini gradient, Perplexity #20808d, Mistral #fa520f, Qwen #6950ef, DeepSeek #5786fe, Meta AI #9844ff) and the model tiles in the closing band. On the band OpenAI takes Band Ink and Perplexity a lighter #2fb3c4. These colours are never borrowed for data, UI or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Tone Rule",
+        "body": "A display or headline sets its second part in Second-Tone Gray (Band Gray on the dark band) by wrapping words already in it in a span. From 561px up, the gray part takes its own line. No words are added just to make a second tone, and green never carries it. Article titles split at the first colon or full stop (\"vs.\" does not count). A headline with no natural second part stays one tone (\"Before you buy\").",
         "section": "typography"
       },
       {
-        "name": "The No-Kicker Rule",
-        "body": "Nothing stands above an h1 or h2. A section opens with its headline. The Label style names a card or figure that has no heading of its own (\"AI visibility\", \"Repair report\", \"Price list\", the form's \"Repair report request · $9\"), uses only text that already exists, and never sits above a section headline.",
+        "name": "The Tracking Floor Rule",
+        "body": "Headlines and numerals are weight 500 and never tracked tighter than -0.04em. The face ships 400 to 600, so nothing is set heavier than 600.",
         "section": "typography"
       },
       {
         "name": "The Counted Numbers Rule",
-        "body": "Every score, price, count and table figure is set with tabular numerals.",
+        "body": "Every score, price, count, rank and table figure uses tabular numerals.",
         "section": "typography"
       },
       {
-        "name": "The No Em Dash Rule",
-        "body": "Copy never uses an em dash. Split with a full stop, a comma, a colon, or the middle dot the system already uses (\"Example · illustrative bakery and numbers\", \"Repair report request · $9\").",
+        "name": "The Label, Not Kicker Rule",
+        "body": "Only breadcrumbs may stand above an h1 or h2. A Label names a figure, list or fragment in sentence case. It is never an uppercase eyebrow over a section headline.",
         "section": "typography"
       },
       {
-        "name": "The One Lift Rule",
-        "body": "The Lift is the one shadow for cards and figures; only the request form takes the smaller Slip. A new card either takes the Lift or stays flat with its hairline; no other blur, no colored glow, no stacked elevation levels.",
+        "name": "The Two Heights Rule",
+        "body": "Anything that lifts takes the Lift. Only the hero's answer window and the featured plan take the Raise. There is no third level.",
         "section": "elevation"
       },
       {
-        "name": "The Hex Pixel Rule",
-        "body": "A hexagon counts only inside the score, and the score is always exactly 100 pixels, ten by ten: the number of lit pixels is the score. On the landing the 41 lit pixels also draw the digits 41. The floor's tiles stay small and pale; the score's pixels stay solid Text Green or Idle Pixel.",
+        "name": "The Fragment Rule",
+        "body": "An illustrative fragment is always shown as part of something larger. At a card's foot it bleeds off the bottom edge, with no bottom border, and its last 72px fade to transparent (64px on phones). The hero's answer window fades its last 64px into the ground. In a step card the fragment fills a fixed ground-colored window that crops it at a hairline. A closed panel with a border on all four sides means real data, and is used only for the visitor's own result.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Dashed Line Rule",
+        "body": "A dashed outline marks a brand that an answer left out. Nothing else is dashed.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** keep all styling in `site/src/styles/mentiontally.css`, the single stylesheet, imported once by the base layout. Inline style is allowed only for a dynamic custom property (each score pixel's scan delay `--delay`).",
-      "**Do** draw the score as 100 hex pixels, ten by ten, straight on the white page, lit pixels in Text Green (#0b6b3a) and the rest in Idle Pixel (#d3dfd7).",
-      "**Do** keep solid green blocks to the buttons and the $9 stub, and use Text Green (#0b6b3a) for any green that must be read on white.",
-      "**Do** fill paid months in the year figure with ink (#0b0f0c), never green: those squares count charges, not points.",
-      "**Do** set every headline in two tones when the existing copy has a natural second part, with the span on the words already there.",
-      "**Do** make every example up, put it on reserved `.example` domains, and label it where it appears (the score stamp, \"Example answer\", a caption under the figure).",
-      "**Do** open each landing section with the pixel separator and end each rule at the frame with a plus mark.",
-      "**Do** keep the form starting on the first phone screen: headline, lead, form, and only then the score strip.",
-      "**Do** honor reduced motion by showing every animated element in its final state."
+      "**Do** keep all styling in `site/src/styles/mentiontally.css`, the single stylesheet imported once by `Base.astro`. Inline style is only for a dynamic custom property (`--t` stream delays, `--w` bar widths, `--i` month order).",
+      "**Do** keep green to actions: Action Green (#0b8043) fills buttons, and Link Green (#0b6b3a) is for action links, the focus ring and the caret.",
+      "**Do** set a headline in two tones when its copy has a natural second part, with the gray span on words already there.",
+      "**Do** center every section head over what follows.",
+      "**Do** show the product through its own fragments. An illustrative fragment fades at a card's foot or is cropped by a step card's window. The visitor's own data sits in closed flat panels.",
+      "**Do** label every invented figure with the Example tag or an \"Example\" line, put it on reserved `.example` domains, and add a Fine note saying the data is made up.",
+      "**Do** draw data in ink on Sunk Gray, and give categories the muted pastel tags.",
+      "**Do** use tabular numerals for every score, price, count, rank and table figure.",
+      "**Do** end every page in the near-black band: the closing call where the page has one, then the footer.",
+      "**Do** honor reduced motion: the answer stream, bar fills, the tally and the year figure show their final state."
     ],
     "donts": [
+      "**Don't** use green for data, headlines, second tones, tags, bars, scores or decoration.",
+      "**Don't** colour a score, a verdict or a missing brand by status: no red for weak, no green for good.",
       "**Don't** use an em dash anywhere in the copy.",
-      "**Don't** put an eyebrow or kicker above a headline; a Label names a card or figure, never a section.",
-      "**Don't** show a real client, real business or real scan on the site; examples are invented and labeled.",
-      "**Don't** put the score on a card or a green panel, or color the verdict, its \"41/100\" or a missing brand by status: no red for weak, no green for good.",
-      "**Don't** set Spark Mint (#86efac) as text on white or as the resting color of anything counted.",
+      "**Don't** put an eyebrow or kicker above a headline. A Label names a figure, list or fragment, never a section.",
+      "**Don't** show a real client, a real business or a real scan as an example.",
+      "**Don't** track headlines tighter than -0.04em, set anything heavier than 600, or add a second typeface. Monospace is only for files to paste and code.",
+      "**Don't** close an illustrative fragment as if it were real data, or fade or crop the visitor's real result.",
+      "**Don't** borrow an AI assistant's brand colour for anything other than its own mark.",
+      "**Don't** set text in Quiet Gray.",
+      "**Don't** add a third shadow level, a coloured glow or a hard offset shadow.",
       "**Don't** add a second stylesheet, `<style>` blocks in components, or a CSS framework.",
-      "**Don't** separate sections with hatched bands, solid color strips or dark bands.",
-      "**Don't** build a hero around a dashboard screenshot, a colored hero block or a drifting background field of chevrons or dots.",
-      "**Don't** use a grid of icon cards with gradients, or any shadow other than the Lift.",
-      "**Don't** let floor tiles sit under text, or use a hexagon to count anything outside the score.",
-      "**Don't** bring back navy glass, gold tape, paper sheets or Archivo."
+      "**Don't** split the hero into copy beside a decorative figure.",
+      "**Don't** bring back the retired world: a white page, the hex pixel score, the hex tile floor, pixel separators, Funnel Display or green headline tones."
     ]
   }
 }

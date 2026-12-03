@@ -170,7 +170,7 @@ if (relatedCards.length === 0) {
           <div class="faq-list">
             {faq.map(({ q, a }) => (
               <details>
-                <summary>{q}<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></summary>
+                <summary>{q}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary>
                 <p>{a}</p>
               </details>
             ))}
@@ -185,9 +185,9 @@ if (relatedCards.length === 0) {
         <ul class="post-list">
           {relatedCards.map((card) => (
             <li>
-              <span class="label">{card.kind}</span>
               <h3><a href={card.href}>{card.title}</a></h3>
               <p>{card.description}</p>
+              <span class="kind">{card.kind}</span>
             </li>
           ))}
         </ul>
@@ -196,6 +196,16 @@ if (relatedCards.length === 0) {
   </main>
 
   <script is:inline slot="end">
+    // On phones an article table stacks into one block per row, each value under its column name (see .table-scroll.stack).
+    for (const wrap of document.querySelectorAll('.prose .table-scroll')) {
+      const table = wrap.querySelector('table');
+      const heads = table?.tHead ? [...table.tHead.rows[0].cells].map((c) => c.textContent.trim()) : null;
+      if (!heads) continue;
+      for (const row of table.tBodies[0]?.rows ?? []) [...row.cells].forEach((cell, i) => { cell.dataset.label = heads[i] ?? ''; });
+      // A bare row number heads its block as "Example 1", not "1".
+      for (const row of table.tBodies[0]?.rows ?? []) if (/^\d+$/.test(row.cells[0]?.textContent.trim() ?? '')) row.cells[0].classList.add('row-num');
+      wrap.classList.add('stack');
+    }
     // "Copy" buttons in articles put the named table on the clipboard as tab-separated rows, which paste into a spreadsheet.
     // textContent, not innerText: innerText would copy the headers in the uppercase the CSS shows.
     for (const button of document.querySelectorAll('button[data-copy]')) {

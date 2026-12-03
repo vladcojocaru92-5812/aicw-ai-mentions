@@ -1,63 +1,77 @@
 ---
 name: MentionTally
-description: "Free AI visibility check for small businesses: a white page in a hairline frame, one committed green, and the score drawn as 100 hex pixels that a diagonal scan lights."
+description: "Free AI visibility check for small businesses: the product's own screens on a warm gray ground, white cards in a hairline frame, green only where you act."
 colors:
-  bg: "#ffffff"
-  ink: "#0b0f0c"
-  ink-2: "#5b625d"
-  line: "#e4e7e4"
-  line-strong: "#c9cfc9"
-  field: "#8c948e"
   green: "#0b8043"
   green-hover: "#096e3a"
   green-text: "#0b6b3a"
-  green-tint: "#f1f7f2"
-  on-green-2: "#e8f8ee"
-  px-on: "#86efac"
-  idle-pixel: "#d3dfd7"
+  tag-amber: "#faf0dd"
+  tag-amber-ink: "#7d520a"
+  tag-violet: "#efebfb"
+  tag-violet-ink: "#573c9e"
+  tag-blue: "#e9effb"
+  tag-blue-ink: "#2d4f97"
+  ground: "#f6f6f5"
+  surface: "#ffffff"
+  panel: "#fbfbfa"
+  sunk: "#efefed"
+  ink: "#141414"
+  prose-ink: "#262625"
+  ink-2: "#646462"
+  ink-3: "#a3a3a0"
+  line: "#e6e6e3"
+  line-2: "#d4d4d0"
+  dark: "#161616"
+  dark-2: "#202020"
+  dark-line: "#2e2e2d"
+  on-dark: "#f6f6f5"
+  on-dark-2: "#a8a8a4"
   error: "#b42318"
+  mark-mint: "#86efac"
 typography:
   display:
-    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
-    fontSize: "clamp(40px, 4vw, 58px)"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(42px, 4.4vw, 64px)"
     fontWeight: 500
-    lineHeight: 1.04
+    lineHeight: 1.02
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
-    fontSize: "clamp(32px, 3.4vw, 46px)"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(32px, 3.6vw, 50px)"
     fontWeight: 500
     lineHeight: 1.06
     letterSpacing: "-0.035em"
   numeral:
-    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
-    fontSize: "72px"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "clamp(64px, 6vw, 88px)"
     fontWeight: 500
     lineHeight: 0.9
-    letterSpacing: "-0.05em"
+    letterSpacing: "-0.04em"
     fontFeature: "'tnum' 1"
-  verdict:
-    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
-    fontSize: "clamp(26px, 2.4vw, 36px)"
+  price:
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "56px"
     fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "-0.035em"
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+    fontFeature: "'tnum' 1"
   title:
-    fontFamily: "'Funnel Display', 'Funnel Sans', system-ui, sans-serif"
-    fontSize: "20px"
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "19px"
     fontWeight: 500
-    lineHeight: 1.2
+    lineHeight: 1.25
     letterSpacing: "-0.02em"
   lead:
     fontFamily: "'Funnel Sans', system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.35vw, 19px)"
+    fontSize: "clamp(17px, 1.4vw, 20px)"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
   body:
     fontFamily: "'Funnel Sans', system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.55
+    fontFeature: "'ss01' 1"
   prose:
     fontFamily: "'Funnel Sans', system-ui, sans-serif"
     fontSize: "18px"
@@ -70,306 +84,420 @@ typography:
     lineHeight: 1.55
   label:
     fontFamily: "'Funnel Sans', system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.55
+  caption:
+    fontFamily: "'Funnel Sans', system-ui, sans-serif"
     fontSize: "12px"
-    fontWeight: 600
-    letterSpacing: "0.08em"
+    fontWeight: 500
+    lineHeight: 1.4
   code:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: "13px"
+    fontSize: "12.5px"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.6
 rounded:
-  month: "3px"
+  month: "4px"
+  tag: "6px"
   field: "8px"
   button: "10px"
-  card: "12px"
+  panel: "12px"
+  card: "14px"
+  window: "16px"
 spacing:
-  sm: "12px"
-  md: "16px"
-  card: "24px"
-  cell: "28px"
-  hero-gap: "48px"
-  block: "56px"
-  column: "72px"
-  section: "112px"
+  gutter: "12px"
+  fragment: "20px"
+  card: "32px"
+  block: "64px"
+  split: "72px"
+  section: "120px"
 components:
   button-primary:
     backgroundColor: "{colors.green}"
-    textColor: "{colors.bg}"
+    textColor: "{colors.surface}"
     rounded: "{rounded.button}"
-    padding: "0 22px"
-    height: "52px"
+    padding: "0 20px"
+    height: "48px"
   button-primary-hover:
     backgroundColor: "{colors.green-hover}"
   button-ghost:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.button}"
-    padding: "0 22px"
-    height: "52px"
+    padding: "0 20px"
+    height: "48px"
   button-ghost-hover:
-    backgroundColor: "{colors.green-tint}"
+    backgroundColor: "{colors.ground}"
+  button-ghost-on-dark:
+    backgroundColor: "{colors.dark-2}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.button}"
+    padding: "0 20px"
+    height: "48px"
   button-masthead:
     backgroundColor: "{colors.green}"
-    textColor: "{colors.bg}"
+    textColor: "{colors.surface}"
     rounded: "{rounded.button}"
     padding: "0 16px"
-    height: "40px"
-  input-text:
-    backgroundColor: "{colors.bg}"
+    height: "38px"
+  input-check:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.field}"
-    padding: "0 14px"
+    padding: "0 12px"
     height: "48px"
-  card-paper:
-    backgroundColor: "{colors.bg}"
+  input-order:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    padding: "0 12px"
+    height: "48px"
+  card:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.card}"
-  card-label:
-    textColor: "{colors.green-text}"
-    typography: "{typography.label}"
-  pixel-lit:
-    backgroundColor: "{colors.green-text}"
-  pixel-idle:
-    backgroundColor: "{colors.idle-pixel}"
-  score-verdict:
+    padding: "{spacing.card}"
+  fragment:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.verdict}"
-  price-stub:
-    backgroundColor: "{colors.green}"
-    textColor: "{colors.bg}"
-    padding: "28px"
-    width: "220px"
-  answer-missing:
-    backgroundColor: "{colors.green-tint}"
+    rounded: "{rounded.panel}"
+    padding: "{spacing.fragment}"
+  step-window:
+    backgroundColor: "{colors.ground}"
+    padding: "28px 28px 0"
+    height: "272px"
+  tag-neutral:
+    backgroundColor: "{colors.sunk}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+    height: "22px"
+  tag-amber:
+    backgroundColor: "{colors.tag-amber}"
+    textColor: "{colors.tag-amber-ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+    height: "22px"
+  tag-violet:
+    backgroundColor: "{colors.tag-violet}"
+    textColor: "{colors.tag-violet-ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+    height: "22px"
+  tag-blue:
+    backgroundColor: "{colors.tag-blue}"
+    textColor: "{colors.tag-blue-ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+    height: "22px"
+  tag-example:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+    height: "22px"
+  missing-chip:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    padding: "14px 24px"
-  model-mark:
-    backgroundColor: "{colors.bg}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+    height: "22px"
+  assistant-chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "0 18px 0 14px"
+    height: "48px"
+  chat-bubble:
+    backgroundColor: "{colors.sunk}"
+    textColor: "{colors.ink}"
+    padding: "12px 16px"
+  action-row:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.button}"
-    size: "52px"
+    padding: "12px 14px"
+  action-row-first:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.button}"
+    padding: "12px 14px"
   month-paid:
     backgroundColor: "{colors.ink}"
     rounded: "{rounded.month}"
   month-unpaid:
-    backgroundColor: "{colors.line}"
+    backgroundColor: "{colors.sunk}"
     rounded: "{rounded.month}"
+  closing-band:
+    backgroundColor: "{colors.dark}"
+    textColor: "{colors.on-dark}"
+    padding: "120px 0 96px"
+  model-tile:
+    backgroundColor: "{colors.dark-2}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.card}"
+    size: "56px"
 ---
 
 # Design System: MentionTally
 
 ## Overview
 
-**Creative North Star: "A Score You Can Count"**
+**Creative North Star: "Show the Answer"**
 
-MentionTally draws a business's AI visibility as 100 hex pixels in a ten-by-ten grid, one per point. The earned ones are lit in Text Green and the rest stay a pale idle green-gray; on the landing the example's 41 lit pixels also draw its digits, 41. When the figure scrolls into view, a diagonal scan sweeps it once from the top-left corner and leaves the score lit. The figure sits straight on the white page, with no card or colored panel around it. Everything else exists to keep that mechanism legible: a white page, a content column held between two full-height hairlines, rules that meet the frame in small plus marks, cards with one hairline and 12px corners, and behind it all a floor of tiny pale hex tiles laid outward from the first screen's bottom-right corner and rising from the footer, thinning as they go. The score and the floor share one shape at two scales: the floor is texture, the pixels are the count.
+MentionTally makes its case with its own screens. The page is a warm gray ground held in a 1200px column between two full-height hairlines, with a hairline ruled right across the page above every section. White product cards sit on it, each with one hairline, 14px corners and a soft offset shadow. Inside the cards are real pieces of the product: an AI answer that streams in and leaves the owner's brand out, the score assistant by assistant, the parts that make it up, the actions a report hands over, the file to paste. A fragment that illustrates the product is always shown as part of something larger. It fades out at the foot of its card, or a step card's ground-colored window crops it so only its top edge shows. The visitor's own result on the score page sits in closed panels, because nothing about real data should look cut off.
 
-The green is committed, not sprinkled. Its solid blocks are the primary buttons and the $9 stub on the repair ticket; beyond those it rings the featured price, and its darker Text Green lights the earned pixels and carries the second tone of each two-tone headline. The rest is near-black ink on white, sage-gray secondary text and hairlines. Density is calm: sections breathe at 112px, cards are few, surfaces are flat with one soft lift.
+Ink is near-black, the second tone of every headline is gray, and data stays in ink and gray with muted pastel tags for categories. Green belongs to action alone: buttons, links that take you somewhere, the focus ring. The only other colours on the page are the AI assistants' own marks, shown in their makers' colours. Every page ends in one near-black band that holds the last call and the footer. Funnel Sans is the only face: weight 500 and tight (never past -0.04em) for headlines and numbers, 400 for reading. Density is calm: sections breathe at 120px, cards sit 12px apart, and motion happens once (the answer streams in, bars fill, a tally counts up) and then holds still.
 
-Confirmed rejections: the direct competitor's grammar (a colored hero block with a drifting chevron field, hatched bands between sections, dashboard screenshots); the generic SaaS grid of icon cards with gradients; a score shown on a green panel (tried and rejected by the owner); dark mode; and the retired "shop window after hours" world (navy glass, gold tape, paper sheets, Archivo), which this system replaces entirely. Where the build departs from the landing's original direction contract (square pixels on a green panel, a green closing block), this record follows the build.
+This system fully replaces the retired "A Score You Can Count" world (white page, hex pixel score grid, hex tile floor, pixel separators, Funnel Display, green headline tones), which the owner chose to drop. It also rules out a hero split into copy beside a decorative figure. The site is light only (`color-scheme: light`). Every example is invented, uses reserved `.example` domains and is labeled as an example where it appears. No real client or real scan is ever shown.
 
 **Key Characteristics:**
-- White page, 1200px column, two full-height 1px hairlines at the frame, plus marks where rules cross them.
-- The score as 100 hex pixels on the bare page: earned in Text Green, the rest idle, lit once by a diagonal scan when the figure comes into view.
-- One committed green: buttons and the $9 stub as blocks, the featured ring; its darker Text Green for earned pixels and the second headline tone.
-- Section separators drawn as a row of 6px squares, a few of them lit mint.
-- Funnel Display headlines in two tones; Funnel Sans for everything read.
-- A pale hex tile floor behind the first screen and the footer that clears around every text block.
-- Every example is made up, on reserved `.example` domains, and labeled as an example.
+- Warm gray ground, a 1200px column inside a two-hairline frame, hairlines ruled across the full width between sections.
+- White cards with one hairline, 14px corners and the soft Lift shadow.
+- Illustrative fragments fade at a card's foot or are cropped by a step card's window; the visitor's own data sits in closed panels.
+- Green only on actions; data in ink and gray, categories in muted pastel tags.
+- Two-tone headlines, ink then gray, weight 500, centered over what follows.
+- AI assistants shown by their makers' marks in their makers' colours.
+- One near-black band closes every page: the last call and the footer.
+- Invented, labeled examples only.
 
 ## Colors
 
-Ink on white with one committed green family and a mint kept for light and sparks.
+Warm neutral grays around near-black ink, one action green, three muted category pastels, and a near-black band to close each page.
 
 ### Primary
-- **Committed Green** (#0b8043): the action and point color. Fills every primary button and the $9 stub on the repair ticket, and draws the 2px inset ring on the featured price column. White text on it reads at 5.0:1. Never a small scattered accent.
-- **Pressed Green** (#096e3a): hover state of primary buttons only.
-- **Text Green** (#0b6b3a): green that has to be read on white (6.6:1). The second tone of headlines, the lit pixels of the score (4.8:1 against an idle one), card labels (including "AI visibility" beside the score), links in prose, list markers, the FAQ plus icon, the answer-card position numbers, the focus ring and the text caret.
-- **Green Wash** (#f1f7f2): the lightest tint. The "missing brand" row of an answer card, the ghost-button hover, blockquotes and code blocks in articles.
+- **Action Green** (#0b8043): the fill of every primary button, including the masthead's "Free check", and the accent of native controls (`accent-color`). White text on it reads 5.0:1. Nothing the visitor cannot press is ever filled with it.
+- **Pressed Green** (#096e3a): primary button hover only.
+- **Link Green** (#0b6b3a): green that has to be read as text, or that marks where the keyboard is. Action links ("How the score works"), links in leads, plan copy, report contents and articles, the 2px focus ring and the input caret. 6.1:1 on the ground, 6.6:1 on white.
 
-### Secondary
-- **Spark Mint** (#86efac): light, not data. The flash every score pixel passes through as the scan crosses it, the few lit squares in the section separators, the fourth square of the wordmark, text selection, and sparks in the hex tile floor. Never text on white (1.4:1) and never a resting state of a counted shape.
-- **On-Green Mist** (#e8f8ee): secondary text on a green block ("once" on the $9 stub), 4.6:1 on Committed Green.
+### Tertiary
+- **Directory Amber** (#faf0dd, ink #7d520a): the tag for a cited page that is a directory or listing.
+- **Competitor Violet** (#efebfb, ink #573c9e): the tag for a cited page that belongs to a competitor.
+- **Category Blue** (#e9effb, ink #2d4f97): the third category tag, declared with the other two. No shipped page uses it yet.
+
+All three pairs read above 6:1. They mark what kind of thing a data point is, never how good it is.
 
 ### Neutral
-- **Page White** (#ffffff): the only page background. No section sits on a dark or tinted band, and the score sits on it directly.
-- **Idle Pixel** (#d3dfd7): an unearned pixel of the score, and every pixel while the figure waits for its scan (1.4:1 on white, so the whole grid reads). Set as `--idle-pixel` on the figure itself, not in `:root`.
-- **Green-Black Ink** (#0b0f0c): headlines, body text, the score's verdict, footer links, the current masthead link, and the paid months in the year figure.
-- **Sage Gray** (#5b625d): leads, descriptions, notes, inactive nav links, the "41/100" beside the verdict, engine names and the example stamp beside the score (6.3:1 on white).
-- **Hairline** (#e4e7e4): the frame, rules, card borders, row dividers, unlit separator squares and unpaid months.
-- **Outline Gray** (#c9cfc9): the ghost button's 1px inset outline and the scrollbar thumb.
-- **Field Stroke** (#8c948e): the 1px border of text inputs (3.1:1 on white) and the ghost button's hover outline.
-- **Invalid Red** (#b42318): functional only; the border of a form field that failed validation. Nothing else on the site is red.
+- **Warm Gray Ground** (#f6f6f5): the page, the masthead, the phone menu panel, the step cards' windows and the ghost-button hover. It is also the browser `theme-color`.
+- **Card White** (#ffffff): cards, fragments, chips, inputs and the ghost button.
+- **Panel Tint** (#fbfbfa): a half step off white for product chrome inside a card: the answer window's question rail, the missing-brand slot, the example band of a report card, the MentionTally column of the comparison table and article table headers. In the stylesheet it is written out as a literal value, not declared as a custom property.
+- **Sunk Gray** (#efefed): the fill inside data. Neutral tags, chat bubbles, rank and position chips, bar tracks, unpaid months and inline code.
+- **Near-Black Ink** (#141414): headings, interface text and data marks, such as bars, named-dots, paid months and the report's six tally squares. Also the rule above a table total, the first action in an action list and the ring of the featured plan.
+- **Reading Ink** (#262625): article body text, a step softer than the headings above it.
+- **Second-Tone Gray** (#646462): the second tone of headlines, plus leads, card descriptions, labels, captions, table heads and inactive nav links. 5.5:1 on the ground.
+- **Quiet Gray** (#a3a3a0): never used for text (2.5:1). Only the dashed outline of a missing brand, the ring of a not-named dot, the outline of the "not in this answer" chip, bullet markers, breadcrumb slashes and the order field's hover border.
+- **Hairline** (#e6e6e3): the frame, section rules, card borders and row dividers.
+- **Strong Hairline** (#d4d4d0): the ghost button's inset outline, the order field's border, FAQ and reading-page rules, the tracker's wall of tally squares and the scrollbar thumb.
+- **Closing Black** (#161616): the band that holds the closing call and the footer.
+- **Band Raised** (#202020) and **Band Hairline** (#2e2e2d): ghost buttons, model tiles and rules inside the band.
+- **Band Ink** (#f6f6f5) and **Band Gray** (#a8a8a4): the headline, labels and hovered links on the band (Band Ink); the second tone, leads, footer links and small print (Band Gray, 7.6:1).
+- **Field Red** (#b42318): validation only. It marks the border of an invalid field and the note under the check bar when the address is missing. Nothing else is red.
+- **Mark Mint** (#86efac): the fourth square of the wordmark and the favicon, and nowhere else.
+
+Text selection uses a pale green wash (#d5ead9) under ink text.
 
 ### Named Rules
-**The Points-Earned Rule.** Green counts, it never grades. A lit pixel is a point earned and an idle pixel is a point not earned; the verdict ("Weak") stays ink and its "41/100" Sage Gray, and no score, verdict or missing-brand row ever takes a status color (no red for bad, no green for good). The one exception to this palette is the year figure: its squares count charges, not points, so a paid month is filled in Green-Black Ink, an unpaid month in Hairline, and neither is ever green.
+**The Green Means Act Rule.** Green marks something the visitor can press or follow, and where the keyboard is. Data, headlines and their second tones, tags, bars, scores, verdicts and decoration never use it. The wordmark's squares are the one exception.
 
-**The Committed Green Rule.** Green appears as buttons, the price stub, earned points and the second headline tone, never as confetti. If a new surface wants green, it must be something the visitor acts on or a count of points.
+**The Quiet Data Rule.** Data is drawn in ink on Sunk Gray: bars, dots, position chips, months and tally squares. A category gets a muted pastel tag, and a neutral fact gets a Sunk Gray tag. A weak score is set in the same ink as a strong one.
 
-**The No Alarm Rule.** The brand that AI left out is marked with Green Wash and a dashed Text Green rule, never red. Red is reserved for an invalid form field.
+**The No Alarm Rule.** A brand that an answer left out is shown as a dashed Quiet Gray slot on Panel Tint with a neutral "Not mentioned" tag, or as an outlined chip that says it is not in the answer. Red is kept for a form field the visitor has to fix.
+
+**The Makers' Colours Rule.** An AI assistant's own colours appear only on its own mark. That means the chips under the hero (ChatGPT #0d0d0d, Claude #d97757, a four-stop Gemini gradient, Perplexity #20808d, Mistral #fa520f, Qwen #6950ef, DeepSeek #5786fe, Meta AI #9844ff) and the model tiles in the closing band. On the band OpenAI takes Band Ink and Perplexity a lighter #2fb3c4. These colours are never borrowed for data, UI or decoration.
 
 ## Typography
 
-**Display Font:** Funnel Display (with Funnel Sans, system-ui, sans-serif)
+**Display Font:** Funnel Sans (with system-ui, sans-serif)
 **Body Font:** Funnel Sans (with system-ui, sans-serif)
-**Label/Mono Font:** ui-monospace stack, for pasteable code in articles only
+**Label/Mono Font:** ui-monospace, SFMono-Regular, Menlo, monospace, for files to paste and code only
 
-**Character:** A wide, slightly quirky grotesque for headlines and numbers, set tight, paired with its quieter sans sibling for reading. Both are self-hosted variable woff2 (weights 400 to 600, latin and latin-ext subsets), the latin files preloaded.
+**Character:** One grotesque for everything, with stylistic set 1 (`ss01`) on. Headlines and numerals are set at 500 and tight, and reading text at 400 and open. The face is self-hosted as variable woff2 (weights 400 to 600, latin and latin-ext subsets), and the latin file is preloaded.
 
 ### Hierarchy
-- **Display** (500, clamp(40px, 4vw, 58px), 1.04, -0.04em, balanced): the landing h1 only. From 961px up it breaks before "in AI recommendations?", whose last two words take the second tone. 34px and -0.035em on phones.
-- **Headline** (500, clamp(32px, 3.4vw, 46px), 1.06, -0.035em, max 22ch, balanced): section h2s, article and index h1s. 30px on phones.
-- **Numeral** (500, 72px, 0.9, -0.05em, tabular): the $9 on the repair ticket's stub (56px when the stub becomes a band at 960px). Price-list amounts use the same face at 52px (44px on phones), line-height 1, -0.04em.
-- **Verdict** (500, clamp(26px, 2.4vw, 36px), 1.1, -0.035em): the score's one-word verdict ("Weak") in ink, with "41/100" on the same line in 14px Funnel Sans, Sage Gray, tabular. The score has no large numeral.
-- **Title** (500, 20px, 1.2, -0.02em): h3s inside cards and articles. Larger relatives: article h2 at 28px (24px on phones), list heading 26px, post-list title 22px, thanks h1 34px.
-- **Lead** (400, clamp(17px, 1.35vw, 19px), Sage Gray, max 54ch): the paragraph under a headline; strong words inside it go to ink at 500.
-- **Body** (400, 16px, 1.55): interface text, FAQ answers, card copy.
-- **Prose** (400, 18px, 1.65, max 68ch): article bodies; 17px on phones.
-- **Fine** (400, 14px, Sage Gray): notes under figures, captions, the form's promise, dates.
-- **Label** (600, 12px, 0.08em, uppercase, Text Green): the name of a card or figure.
-- **Wordmark** (Funnel Display 600, 20px, -0.03em; 18px on phones).
+- **Display** (500, clamp(42px, 4.4vw, 64px), 1.02, -0.04em, balanced): the page h1 on the landing, the reports page and the score page, centered and at most 20ch wide on the landing. 38px on phones.
+- **Headline** (500, clamp(32px, 3.6vw, 50px), 1.06, -0.035em, max 22ch, balanced): section h2s and the h1s of index and article pages (article titles widen to 30ch). 32px on phones.
+- **Numeral** (500, clamp(64px, 6vw, 88px), 0.9, -0.04em, tabular): the score. Beside it, the verdict sits in 17px 500 ink over "out of 100" in 14px gray.
+- **Price** (500, 56px, 1, -0.04em, tabular): plan amounts in Ink, with "once" set beside them in 15px 400 gray. 44px in report-card heads, 48px on phones.
+- **Title** (500, 19px, 1.25, -0.02em): card headings and the reasons row. Its relatives are report-card heads and index-list titles at 20px, plan names at 17px, article h3 at 21px, article h2 at 30px (25px on phones) and list heads at 26px.
+- **Lead** (400, clamp(17px, 1.4vw, 20px), 1.5, max 56ch, Second-Tone Gray): the paragraph under a headline. Bold words inside it go to ink at 500.
+- **Body** (400, 16px, 1.55): interface text and FAQ answers. Inside cards and fragments the copy steps down to 15px and 14px.
+- **Prose** (400, 18px, 1.65, max 68ch, Reading Ink): article bodies. 17px on phones.
+- **Fine** (400, 14px, Second-Tone Gray): notes under figures, captions, datelines and the check bar's promise.
+- **Label** (500, 13px, Second-Tone Gray, sentence case, no tracking): the name of a figure, list, column or fragment ("Buyer questions", "Named across 12 answers", "On this page", the footer column heads).
+- **Caption** (500, 12px): tags, table column heads and the "You" marker.
+- **Wordmark** (600, 19px, -0.03em; 17px on phones), beside the 16px two-by-two square mark.
 
 ### Named Rules
-**The Two-Tone Headline Rule.** A display or headline sets its second part in Text Green by wrapping existing words in a span; words are never added to create a second tone. Article titles split automatically at the first colon or sentence end ("vs." does not count). A headline with no natural second part ("Before you buy") stays one tone.
+**The Two-Tone Rule.** A display or headline sets its second part in Second-Tone Gray (Band Gray on the dark band) by wrapping words already in it in a span. From 561px up, the gray part takes its own line. No words are added just to make a second tone, and green never carries it. Article titles split at the first colon or full stop ("vs." does not count). A headline with no natural second part stays one tone ("Before you buy").
 
-**The No-Kicker Rule.** Nothing stands above an h1 or h2. A section opens with its headline. The Label style names a card or figure that has no heading of its own ("AI visibility", "Repair report", "Price list", the form's "Repair report request · $9"), uses only text that already exists, and never sits above a section headline.
+**The Tracking Floor Rule.** Headlines and numerals are weight 500 and never tracked tighter than -0.04em. The face ships 400 to 600, so nothing is set heavier than 600.
 
-**The Counted Numbers Rule.** Every score, price, count and table figure is set with tabular numerals.
+**The Counted Numbers Rule.** Every score, price, count, rank and table figure uses tabular numerals.
 
-**The No Em Dash Rule.** Copy never uses an em dash. Split with a full stop, a comma, a colon, or the middle dot the system already uses ("Example · illustrative bakery and numbers", "Repair report request · $9").
+**The Label, Not Kicker Rule.** Only breadcrumbs may stand above an h1 or h2. A Label names a figure, list or fragment in sentence case. It is never an uppercase eyebrow over a section headline.
 
 ## Layout
 
-**The frame.** A frame of min(1248px, 100% minus 32px) runs the full page height as two 1px Hairline lines (on phones under 560px it widens to the screen minus 12px). The content column sits inside it at min(1200px, 100% minus 96px), then 100% minus 48px at 960px and 100% minus 32px at 560px. Every horizontal rule that meets the frame ends in an 11px plus mark (#aeb5af strokes). The page is a flex column at least one screen tall, so the footer sits at the bottom of short pages.
+**The frame.** A frame of min(1248px, 100% minus 32px) runs the full height of the page as two 1px Hairline lines (on phones it widens to the screen minus 12px). The content column sits inside it at min(1200px, 100% minus 96px), then at 100% minus 48px from 960px down and 100% minus 32px from 560px down. Each section opens with a 1px Hairline that runs across the full width of the window, through the frame. The page is a flex column at least one screen tall, so the footer sits at the bottom of short pages. The closing band covers the frame, so the frame lines stop where the band begins.
 
-**Section rhythm.** Landing sections pad 112px top and bottom (80px at 960px and below). Each section opens with a pixel separator instead of a hairline: a row of 6px squares on a 10px pitch, drawn in Hairline, with three to five squares lit in Spark Mint at fixed offsets that alternate between odd and even sections. Within a section, a headline is followed by its lead at 20px, and figures sit 48 to 56px below.
+**Rhythm.** Sections are padded 120px top and bottom (88px from 960px down, 72px on phones). A headline is followed by its lead at 20px, actions sit 32px below, and the grid of cards starts 64px below the head (48px on phones). Cards sit 12px apart everywhere.
 
-**The hero.** Two columns at 1.3fr / 1fr, 48px apart, padded 80px over 96px: headline, lead and form card on the left; on the right, top-aligned with the headline, the score figure and its note. The score figure is itself two columns (pixels 1.7fr, facts 1fr, 24px apart, centered on each other). At 960px the hero stacks and the score figure caps at 460px.
+**Section heads.** Every section head is centered over what follows: a two-tone headline, an optional lead, and optional actions centered as a row. A two-column split (1fr and 1fr, 72px apart, vertically centered) puts the headline, lead and a ghost action beside a working figure, the year of payments. That split is never used for the hero.
 
-**Other grids.** Two-column sections split 1.05fr / 1fr with a 72px gap; the FAQ splits 1fr / 1.6fr. The repair ticket is three equal items plus a 220px stub; the price list is three equal columns; the model grid is six columns (four at 960px, three at 560px). All collapse to one column at 960px.
+**The hero.** Centered and padded 40px from the masthead (64px from 960px down, 36px on phones). It holds the display headline, a lead 16px below and the check bar 24px below that, at most 560px wide. A Fine note follows. Then, 32px down and the full column wide, comes the answer window, with a Fine note under it saying the example is made up. Last is the strip of assistant chips under a Label, padded 56px over 88px. On a laptop the top half of the answer window shows above the fold. On phones the field and button stack and the answer column starts right under them.
 
-**Phones (560px and below).** The hero reorders so the action starts on the first screen: headline, lead, then the form (button full width), then the score as a strip (pixels 1.3fr beside the label, name, verdict and stamp; engine scores hidden), then the note. No horizontal scroll at 320px.
+**The bento.** A 12-column grid with 12px gaps. Cards span 7 and 5, 5 and 7, 4, 4 and 4 (the step cards), or 6 and 6 and 12 on the score page. Every card spans the full width from 960px down.
 
-**Reading pages** (articles, blog and comparison indexes, the sample report) are a single 760px column padded 72px over 112px: a header block closed by a hairline, then prose at 68ch. No cards around the text.
+**Other grids.** The plans are three equal columns, and the report cards two, which share subgrid rows so their heads, examples and contents line up. The reasons are three columns inside one card, divided by hairlines. The FAQ is one 800px column. The closing block is 1.2fr and 1fr with a 72px gap, aligned at the bottom. All of these become one column from 960px down.
 
-**The closing call.** The landing ends with two columns padded 112px, standing inside the hex tiles that rise from the footer: on the left a two-tone headline, a lead, the primary button and a ghost button to the methodology; on the right the orbit figure. The orbit is drawn in hairlines on white: the MentionTally mark in a circle on a flat Green Wash disc, two dashed Outline Gray rings, and around it the marks of six assistant makers in ink (Perplexity, Anthropic, Google Gemini, OpenAI and Microsoft on the outer ring, Google smaller on the inner one), each joined to the centre by a spoke along which one Spark Mint dot travels. No gradient, no glow, no shadow. The marks show the assistants buyers ask, by the owner's choice; the caption says which models the free check and the paid reports really ask. One column on phones. It is not a green block.
+**Reading pages** (articles, the blog and comparison indexes) are a 760px column padded 72px over 120px. From 1180px up, an article with four or more sections puts its contents in a sticky 220px rail to the left of the text, 64px away, and the page widens to 1060px. Index pages also widen to 1060px and show two entries per row from 961px up.
 
-**The paid reports page** (`/reports/`) opens with a pitch beside the tally card: one small Sage Gray square per question asked on one day, 125 to a row, six for the repair report against 9,125 for a tracker asking 25 prompts daily; the large field fills once when it comes into view while its number counts up. Below it: the two report tickets (the $19 stub is white with ink, so the green stub stays the $9 one), three reasons under an ink rule separated by hairlines, a three-column comparison table in a card, and a hairline list with small ink squares beside the year figure, whose twelve charges land month by month.
+**The masthead** is sticky, on the ground, at least 64px tall (60px on phones) and closed by a Hairline. The wordmark sits left. On the right are Blog, Reports, Compare and Pricing in 15px gray, 28px apart, then the green "Free check". Below 561px the masthead holds the wordmark, "Free check" and a 44px menu button. The links drop down under the bar as a ground-colored panel with the Lift and hairlines between links, and the menu button turns into a cross.
 
-**The masthead** is sticky, white, 68px tall (60px on phones), closed by a hairline with plus marks. On phones under 560px it holds the wordmark, the "Free check" button and a 44px menu button; the three links drop down under the bar as a white panel with hairlines between them, and the menu button turns into a cross. **The footer** is white, under a hairline with plus marks: the wordmark, one line on what the site sells and four gray social marks on the left, then three link lists (Product, Compare with every comparison page by the other tool's name, Legal), each under a Label; a hairline closes it over the small print in 13px Sage Gray. Two columns on phones.
+**Breakpoints.** 960px (two columns become one, the answer window loses its rank column) and 560px (phone layout, the answer window loses its question rail). Wider rules apply from 561px (the second tone breaks onto its own line), 961px (two-up index lists) and 1180px (the contents rail).
 
 ## Elevation & Depth
 
-Surfaces are flat. Depth comes from one hairline and, on a handful of objects, one soft lift. The score has no surface at all: the pixels and their facts sit on the page. Green blocks carry no shadow; their color is their weight. The hex tile floor is a canvas drawn behind everything (z-index -1); cards and the score sit on top of it, and the floor leaves a clear margin around every text block.
+The system is hybrid. Tone does most of the layering (ground, Card White, Panel Tint, Sunk Gray), every surface edge is one hairline, and soft shadows mark the two heights a card can sit at. Every shadow is soft, offset downward and tightened with a negative spread. None of them glows or carries colour, and none is a hard offset.
 
 ### Shadow Vocabulary
-- **Lift** (`box-shadow: 0 1px 2px rgba(11, 15, 12, 0.04), 0 12px 32px -16px rgba(11, 15, 12, 0.18)`): the landing answer card, the year figure, the repair ticket, the price list and the model grid.
-- **Slip** (`box-shadow: 0 1px 3px rgba(11, 15, 12, 0.06)`): the request form only, in place of the Lift.
-- **Ghost outline** (`box-shadow: inset 0 0 0 1px #c9cfc9`, hover `inset 0 0 0 1px #8c948e`): the secondary button's border, drawn inside so it does not change size.
-- **Featured ring** (`box-shadow: inset 0 0 0 2px #0b8043`): the $9 column of the price list.
-- **Focus ring** (`outline: 2px solid #0b6b3a; outline-offset: 3px`, 1px offset on inputs): every focusable element.
+- **Lift** (`box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12)`): every card, the check bar, article answer cards, blockquotes, table containers, the phone menu panel, and an index row on hover.
+- **Raise** (`box-shadow: 0 1px 2px rgba(20, 20, 20, 0.05), 0 32px 64px -32px rgba(20, 20, 20, 0.22)`): the hero's answer window and the featured plan only.
+- **Fragment** (`box-shadow: 0 -1px 0 rgba(20, 20, 20, 0.02), 0 12px 32px -16px rgba(20, 20, 20, 0.14)`): a product fragment inside a card.
+- **Button** (`box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25)`, pressed `inset 0 1px 2px rgba(0, 0, 0, 0.2)`): the primary button's edge.
+- **Ring** (`box-shadow: inset 0 0 0 1px #d4d4d0, 0 1px 2px rgba(20, 20, 20, 0.04)`): the ghost button's outline, drawn inside so it does not change the size. Assistant chips and the current question in the answer window take the same ring in Hairline.
+- **Featured ring** (`border: 1px solid #141414; box-shadow: inset 0 0 0 1px #141414` plus the Raise): the plan the visitor is pointed to.
+- **First action** (`box-shadow: 0 12px 24px -12px rgba(20, 20, 20, 0.5)`): the filled first row of an action list.
+- **Focus** (`outline: 2px solid #0b6b3a; outline-offset: 3px`): every focusable element. The offset is 0 on the check field. On the dark band the ring turns Band Ink, because Link Green falls below 3:1 on Closing Black.
 
 ### Named Rules
-**The One Lift Rule.** The Lift is the one shadow for cards and figures; only the request form takes the smaller Slip. A new card either takes the Lift or stays flat with its hairline; no other blur, no colored glow, no stacked elevation levels.
+**The Two Heights Rule.** Anything that lifts takes the Lift. Only the hero's answer window and the featured plan take the Raise. There is no third level.
+
+**The Fragment Rule.** An illustrative fragment is always shown as part of something larger. At a card's foot it bleeds off the bottom edge, with no bottom border, and its last 72px fade to transparent (64px on phones). The hero's answer window fades its last 64px into the ground. In a step card the fragment fills a fixed ground-colored window that crops it at a hairline. A closed panel with a border on all four sides means real data, and is used only for the visitor's own result.
 
 ## Shapes
 
-Two counted shapes, each with one meaning. Points are hexagons: the score is 100 pointy-top hex pixels in a 10 × 10 grid on a square 16-unit pitch, with no row offset; each pixel is 14 × 15 units in its 16 × 16 cell, so a thin white seam separates neighbors. Everything else on a grid is a square: the section separators (6px, sharp), the months of the year figure (3px corners), and the wordmark's 2×2 mark (three Committed Green squares, one Spark Mint square bottom right). The hex tile floor repeats the score's shape far smaller (radius 3.4px, drawn at 86%), in offset rows and pale tones, so it reads as texture, never as a count.
+Gently rounded rectangles in a fixed ladder: 4px for month squares, 6px for tags and number chips, 8px for inputs, 10px for buttons and action rows, 12px for fragments, list boxes, chips, table containers and index rows, 14px for cards, article answer cards, blockquotes and model tiles, and 16px for the answer window. A fragment at a card's foot rounds only its top corners. The chat bubble is 16px with a 4px corner at its lower right, pointing to the speaker. Lines are 1px everywhere: Hairline for structure, Strong Hairline for outlines and rules in reading pages, and ink for the rule above a table total.
 
-Containers round gently: cards at 12px, buttons and model marks at 10px (not pills), inputs and code blocks at 8px. Lines are 1px Hairline everywhere: the frame, rules, card borders, dividers between ticket items and price columns, FAQ rows, the rule above the engine scores. Two lines carry meaning: the answer card's missing-brand row opens with a 1px dashed Text Green rule, and table headers in articles sit on a 1px ink rule.
+Counting has its own small shapes. Squares count questions and charges (the year's months, the tally), filled ink dots mark a question where the brand was named and Quiet Gray rings mark one where it was not, and ink bars on Sunk Gray tracks show a share or a score. The wordmark is four rounded squares, three Action Green and one Mark Mint.
 
 ### Named Rules
-**The Hex Pixel Rule.** A hexagon counts only inside the score, and the score is always exactly 100 pixels, ten by ten: the number of lit pixels is the score. On the landing the 41 lit pixels also draw the digits 41. The floor's tiles stay small and pale; the score's pixels stay solid Text Green or Idle Pixel.
+**The One Dashed Line Rule.** A dashed outline marks a brand that an answer left out. Nothing else is dashed.
 
 ## Components
 
 ### Buttons
-Solid, unfussy, sized for a thumb.
-- **Shape:** gently rounded (10px), 52px tall, 22px side padding, Funnel Sans 500 at 16px.
-- **Primary:** white text on Committed Green. Hover deepens to Pressed Green over 0.2s. While the form sends, the button is disabled at 60% opacity with a progress cursor, and wakes again if the visitor comes back.
-- **Ghost:** ink text on transparent with the 1px Outline Gray inset; hover fills Green Wash and darkens the outline to Field Stroke. Used for every non-featured offer and for "Back to home".
-- **Masthead:** the primary button at 40px tall with 16px padding and 15px text (14px and 12px padding on phones), never wrapping.
-- **Focus:** the 2px Text Green ring.
+Solid, quiet and sized for a thumb.
+- **Shape:** gently rounded (10px), at least 48px tall, 20px side padding, 16px at 500, never wrapping.
+- **Primary:** white on Action Green with the Button edge shadow. Hover deepens to Pressed Green over 0.2s, and pressing sets the shadow inside. While a form sends, the button is disabled at 60% opacity with a progress cursor, and it wakes again if the visitor comes back.
+- **Ghost:** ink on Card White with the Strong Hairline inner ring. Hover fills with the ground. Used for every secondary action and for every plan that is not featured.
+- **Ghost on the band:** Band Ink on Band Raised with a Band Hairline ring.
+- **Masthead:** the primary button at 38px with 16px padding and 15px text (12px padding and 14px text on phones).
+- **Action link:** Link Green at 500 with no underline, underlined on hover ("How the score works").
+- **Focus:** the 2px Link Green ring.
+- **Groups:** actions sit in a wrapping row 12px apart. On phones each button takes the full width.
 
-### Card Label
-- **Style:** Label type (12px, 600, uppercase, 0.08em) in Text Green.
-- **Use:** names the card or figure it heads, either inline at the top (the form, the score) or as a header row closed by a hairline (repair ticket, price list). The form shows no label for the free check; choosing a paid offer shows one ("Repair report request · $9", "Beat Them request · $19").
+### Tags and chips
+- **Tag:** 22px tall, 8px padding, 6px corners, Caption type. Sunk Gray with gray text for a neutral fact (a brand named instead, "Not mentioned"). Directory Amber or Competitor Violet for the kind of page cited.
+- **Example tag:** transparent with a Strong Hairline inner ring, reading "Example". It sits at the top right of every invented figure.
+- **Missing chip:** Card White, ink text, a Quiet Gray inner ring, reading "Maple & Main not in this answer". It is the answer's verdict for the owner, set at the top of the reply so it shows above the fold.
+- **Assistant chip:** 48px tall (44px on phones), 12px corners, Card White with a Hairline ring, a 22px mark in its maker's colour and the name at 16px 500, -0.01em. The chips wrap centered with 10px gaps.
 
 ### Cards / Containers
-- **Corner Style:** 12px.
-- **Background:** Page White.
-- **Shadow Strategy:** the Lift; the request form takes the Slip (see Elevation & Depth).
+- **Corner Style:** 14px.
+- **Background:** Card White.
+- **Shadow Strategy:** the Lift. The hero window and the featured plan take the Raise.
 - **Border:** 1px Hairline.
-- **Internal Padding:** 18px 20px for the form (18px on phones), 24px for the answer card, 28px for ticket items and price columns (20px on phones), 32px on the thanks card.
+- **Internal Padding:** 32px (24px by 20px on phones). Bento cards are flex columns 28px apart: a short title and one line of copy (max 46ch), then the fragment.
+- **Fragment:** a white panel inside a card with 12px top corners, a Hairline border on three sides, 20px padding (16px on phones), 14px text and the Fragment shadow. It sits at the card's foot and fades out at the bottom.
+- **Flat panel:** the same panel closed on all four sides with 12px corners and no fade. It holds the visitor's own data on the score page and sits right under its heading.
+- **Step card:** a card with no padding that opens on a 272px window (232px on phones) of Warm Gray Ground, padded 28px on three sides (20px on phones), closed by a Hairline at its foot. The window holds a fragment whose top edge and corners show and whose bottom is cropped by the window. Below sit a short title and one line of copy, padded 24px 28px 30px (20px 20px 24px on phones), so the titles of the three cards line up. Used for the three things the repair report does.
 
 ### Inputs / Fields
-- **Style:** 48px tall, 14px side padding, 1px Field Stroke border, 8px corners, white, 16px text (never smaller, so phones do not zoom). Placeholder in a mid gray (#6b736d, 4.9:1). Labels above in 14px 500 ink.
-- **Hover:** the border darkens to Sage Gray.
-- **Focus:** the border turns Text Green with the 2px ring at 1px offset; the caret is Text Green.
-- **Error:** after the visitor has interacted (`:user-invalid`), the border turns Invalid Red.
-- **Layout:** the website field and the button on one line in the form card, 12px apart and both 52px tall, with the one-line promise 10px below in 14px Sage Gray; one column on phones, with the button full width. Turnstile's box is drawn only when it has to ask, between the field and the promise.
+- **Check bar:** a card 560px wide with 8px padding. The website field (48px, 17px text, no border of its own, 8px corners, Link Green caret) and the primary button sit in one row 8px apart. When the visitor arrives from a paid offer, a 14px 500 row above the field names the offer. Turnstile's box opens under the row only when it has to ask. On phones the field gains a Hairline border, and field and button stack with the button full width. An invalid address rings the bar in Field Red and turns the note below it Field Red at 500.
+- **Order field:** 48px, a 1px Strong Hairline border on white, 8px corners and 17px text. Hover darkens the border to Quiet Gray, and an invalid entry (after the visitor has typed, `:user-invalid`) turns it Field Red. Its label sits above it in 14px 500.
+- **Placeholder:** #737370 (4.8:1 on white).
 
 ### Navigation
-- **Masthead:** wordmark left (2×2 square mark plus "MentionTally"); right, "Blog" and "Pricing" in 15px Sage Gray that turn ink on hover or when current, then the green masthead button "Free check". 28px between items, 14px on phones.
-- **Footer:** link lists in 15px ink (underlined on hover) under a Label each, 10px between links; social marks 20px in Sage Gray, 18px apart, links only once the profile exists; small print 13px Sage Gray, name left and facts right.
+- **Masthead:** described under Layout. Links go from gray to ink on hover or when current (`aria-current`).
+- **Breadcrumbs:** 14px gray links that go to ink and underline on hover, separated by Quiet Gray slashes. They are the only thing above an article title.
+- **Contents:** "On this page" in a white hairline box (12px) under the article head. From 1180px up it becomes a sticky rail with a Strong Hairline rule on its left. Entries are 14px gray and go to ink on hover.
+- **Footer:** described under Closing band.
 
-### Score Matrix (signature)
-The mechanism made visible, drawn straight on the page. Left, an SVG (viewBox 160 × 160) of 100 hex pixels in a 10 × 10 grid: one pointy-top hexagon path (`#score-pixel`) reused at x × 16, y × 16. Lit pixels are points earned, in Text Green; the rest are Idle Pixel. The score is the count of lit pixels, and on the landing the 41 lit pixels also draw the digits 41. Right, the facts in a column 14px apart: the "AI visibility" label over the business name (15px 500 ink); the verdict "Weak" in the Verdict style with "41/100" beside it; engine scores (14px, names in Sage Gray, values tabular ink) under a Hairline rule; and the stamp "Example · illustrative bakery and numbers" in 13px Sage Gray. A Fine note sits below the figure.
-- **Scan:** once 40% of the figure is in view, a diagonal scan sweeps it a single time from the top-left. Every pixel runs a 430ms ease-out keyframe from Idle Pixel through Spark Mint (at 35%) to its final color, starting at x × 65ms + y × 32ms, so the sweep takes about 1.3s. Until then every pixel waits in Idle Pixel, so the figure never gives the score away early. There is no scale pop and no count-up. Without JavaScript or with reduced motion, the figure shows its final state.
-- **Phones:** a strip below the form, pixels left, facts right, engine scores hidden.
+### Answer Window (signature)
+The first viewport's proof: a laptop-sized window of the product showing an AI answer that leaves the owner out. It has 16px corners and the Raise, and fades into the ground over its last 64px. A 44px bar holds three Strong Hairline dots, a 13px gray title ("Maple & Main Bakery · scan of mapleandmain.example") and the Example tag. Below the bar are three columns of 250px, 1fr and 300px.
+- **Question rail** on Panel Tint: a Label, then six questions at 14px gray, truncated. The current question is a white row with a Hairline ring. A filled ink dot means the brand was named on that question, and a Quiet Gray ring means it was not.
+- **Answer:** the buyer's question as a right-aligned chat bubble (Sunk Gray, 16px 500), then a reply line ("AI assistant 1 · with web search") with the missing chip at its end. Then the answer's intro, a ranked list in a 12px Hairline box (Sunk Gray number chips, names at 15px, domains at 13px gray) and the dashed missing-brand slot.
+- **Rank column:** a Label over a table of brands by mentions, with 6px ink bars on Sunk Gray tracks. The owner's row is set at 600 with a "You" marker, and a 12px gray note sits underneath.
+- **Motion:** on load the answer streams in once. Each line arrives over 0.6s on the system ease (opacity from 0, 6px up, 3px blur), from 100ms for the question to 1900ms for the missing chip, and the bars fill over 0.9s at 1.5s. With reduced motion, everything is in place from the start.
+- **Responsive:** the rank column hides from 960px down. On phones the question rail and the window title hide.
 
-### Pixel Separator (signature)
-A row of 6px Hairline squares on a 10px pitch across the column (frame width minus 24px), centered on the top edge of each section, with a few squares lit in Spark Mint at fixed positions. It replaces the hairline between sections; plus marks still meet the frame at both ends.
+### Score Card
+The score as the product shows it. A 13px gray row names the brand on the left and says "Example" on the right when the data is invented. Below it is the Numeral with its verdict and "out of 100", then one row per assistant: name at 14px, value at 600 tabular, and an 8px ink bar on a Sunk Gray track. On the landing it stacks inside a fading fragment. On the score page it is a flat panel with the numeral left and the bars right, labeled "AI visibility · domain". While the check runs, the numeral shows an en dash in Strong Hairline and each bar sweeps a 40% ink segment across its track every 1.6s. Once scored, the bars fill over 1.1s.
 
-### Hex Tile Floor (signature)
-Two canvases drawn by the base layout. On long landing pages, one covers the first screen and is laid from its bottom-right corner on load; on every page, one rises from the top of the footer (500px tall, 300px on reading pages) and is laid when it scrolls into view. Tiles thin with distance (probability falls as (1 - d)^1.8) and appear over about 1.8s, nearest first; they only ever appear, never move. Every heading, paragraph, list item, definition list, FAQ summary and button, and the score's pixels and head, clears its own patch: no tile within 10px, thinning over the next 28px. Tones run from near to far: first screen #b2d8be, #cbe4d2, #deede2; footer, laid fuller, #a3d9b3, #c2e6cc, #dcf0e1. About 2.5% of the nearer tiles are sparks (#86efac on the first screen, #4ade80 at the footer). Reduced motion draws the final floor at once.
+### Fragment Tables
+Ruled tables inside fragments: the parts of the score, the technical check, every question by assistant, and a side-by-side comparison with competitors. They are set at 14px with tabular numbers. Rows are divided by Hairline. Column heads are 12px gray. The first column is left-aligned and the values are right-aligned at 500, with softer values in gray at 400. A total row sits under a 1px ink rule at 600. A rank reads as a Sunk Gray position chip ("4th", 6px corners, 12px 600). A question where the brand was not named shows an outlined chip with an en dash and screen-reader text. Technical rows end in a 16px stroke icon, a tick or a circled i.
 
-### Answer Card
-A buyer's question and what the model answered. A Hairline-bordered white card (12px corners, 24px padding, 16px on phones): a 13px Sage Gray head row ("Buyer question" / "Example answer") over a hairline; the question in curly quotes at 18px 500; optionally the answer text with superscript citation numbers; a numbered list whose positions are 22px Funnel Display numerals in Text Green, each row ruled in Hairline; and, flush to the card's edges, the missing-brand row in Green Wash under a dashed Text Green rule, the brand in ink 600 and the outcome ("not mentioned", "named and cited") in Text Green. On the landing it takes the Lift; in articles it stays flat.
+### Action List
+The actions a report hands over, in order. Each row is white with a Hairline border, 10px corners and 12px by 14px padding: a 14px 500 title, a 13px gray reason and an arrow at the end. The first row is filled ink with white text, a #c9c9c5 reason and the First action shadow. From the third row on, rows dim to 55%.
 
-### Repair Ticket and Price List
-- **Ticket:** a white card with the "Repair report" header row, three equal items divided by hairlines (title in Title type, text 15px Sage Gray), and a 220px Committed Green stub with "$9" in the Numeral style over "once" in On-Green Mist. On narrow screens the items stack and the stub becomes a horizontal band.
-- **Price list:** a white card with the "Price list" header row and three columns divided by hairlines: name, a 52px tabular amount, a line of copy, and a button pinned to the bottom. The $9 column carries the Featured ring and the only primary button; the others use ghost buttons. A 15px 500 note closes the card under a hairline.
+### Year Figure and Tally
+Two ways of counting money and questions in squares.
+- **Year figure:** a card padded 28px with two rows: "Monthly tracker", twelve ink squares, "12 charges a year"; and "MentionTally repair report", one ink square and eleven Sunk Gray, "$9 once". The squares have 4px corners and 5px gaps, with an 11px axis of month initials below. On the reports page the tracker's twelve charges land one month at a time, 110ms apart, once the figure is 60% in view.
+- **Tally:** a card padded 32px. Each square is one question asked on one day, drawn on canvas at about 7px a cell, filled to 72%. The report's six squares are ink. The tracker's 9,125 are a wall in Strong Hairline that fills over 2.6s with an ease-out once 35% of it is in view, while its number counts up. A Fine caption sits under a Hairline.
 
-### Model Grid
-Twelve cells in one Hairline-ruled block (1px gaps over a Hairline background, 12px outer corners, the Lift). Each cell centers a 52px Hairline-bordered square (10px corners) holding the model's mark at 26px in ink (Lobe Icons, MIT, monochrome via currentColor), then the name in 15px 500.
-
-### Year Figure
-"No subscription" drawn as two rows of 12 squares, one per month, on a white card: the monthly tracker fills all twelve, the MentionTally report fills one. Paid months are Green-Black Ink, unpaid months Hairline, 3px corners, 5px gaps; a month-initial axis in 11px Sage Gray runs below. This is the one counted figure whose filled cells are not green, by rule: they count charges, not points.
+### Plans and Report Cards
+- **Plans:** three cards padded 32px with 16px gaps inside. Each has its name at 17px 500, the Price with "once", copy at 15px gray with its first words in ink 500, and a full-width button pinned to the bottom. The plan the visitor is pointed to carries the Featured ring, the Raise and the only primary button. The others take ghost buttons. On the score page an email card spans both offers, and the offer the visitor came from is the featured one.
+- **Report cards:** two cards that share their rows. Each has a head (20px title, 44px price) over a Hairline, then a Panel Tint band holding a labeled example (a 13px gray name and the Example tag over an action list or a side-by-side table in a white hairline box), then the contents as rows divided by hairlines (title at 500, description at 15px gray).
+- **Reasons:** one card with three columns divided by hairlines, 19px titles and 15px gray text.
+- **Comparison table:** a card with 15px rows ruled in Hairline. The MentionTally column sits on Panel Tint at 500, the tracker column is in gray, and row names are 160px wide in gray 500. On phones each row's name takes its own line with the two answers beside each other below it.
 
 ### FAQ
-Rows divided by Hairline, 64px minimum height, question in 18px 500 with a 22px Text Green plus that rotates 45° to an × when open (0.25s). The answer is 16px Sage Gray, max 62ch. Native details/summary, no script.
+One 800px column under a centered headline. Rows are ruled in Strong Hairline and at least 64px tall, with the question at 17px 500 and a 20px gray chevron that turns 180 degrees when open (0.25s). The answer is 16px/1.6 gray, max 64ch. Native details and summary, no script.
+
+### Closing Band and Footer (signature)
+- **Closing band:** Closing Black, padded 120px over 96px (80px over 64px on phones). On the left are a two-tone headline in Band Ink and Band Gray (max 20ch), a lead in Band Gray, the primary button and a ghost button on the band. On the landing the right side holds three 56px model tiles (Band Raised, 14px corners, Band Hairline ring) with a 14px Band Gray caption saying which models the free check and the paid reports ask.
+- **Footer:** the same surface continues below. On the left are the wordmark in Band Ink and one line in Band Gray. Then come three link lists (Product, Compare with every comparison listed by the other tool's name, Legal), each under a Label in Band Ink, with 15px Band Gray links that go to Band Ink on hover. A Band Hairline closes it over 13px small print, the copyright left and "One brand per report · No subscription" right. The columns run 1.4, 0.8, 1.2 and 0.8, and collapse to two on phones. Pages without a closing call go straight from the ground into the footer.
 
 ### Reading Pages
-- **Header:** headline in two tones, lead, and a Fine dateline, closed by a hairline at 40px.
-- **Prose:** 18px/1.65 at 68ch; h2 at 28px and h3 at 20px in Funnel Display; links in Text Green 500 with a 1px underline that thickens to 2px on hover; ordered-list markers in Text Green 600; blockquotes as Green Wash cards with a Hairline border.
-- **Tables:** 15px tabular rows ruled in Hairline under an ink-ruled uppercase header row; wide tables scroll inside their own container at 600px minimum.
-- **Code:** the only monospace, 13px/1.5 on Green Wash with 8px corners, for files the reader pastes.
-- **Index lists:** flush rows divided by hairlines; 22px Funnel Display titles that turn Text Green and underline on hover, a 16px Sage Gray description, a 14px date.
+- **Header:** breadcrumbs, a two-tone headline, a lead and a Fine dateline ("Published · Updated · min read"), closed by a Strong Hairline 40px below.
+- **Prose:** 18px/1.65 Reading Ink at 68ch. Headings are 30px and 21px at 500. Links are Link Green 500 with a 1px underline that thickens to 2px on hover. Ordered-list markers are ink 600 and bullets Quiet Gray. Blockquotes are white cards with the Lift at 19px 500. Inline code sits on Sunk Gray, and code blocks are white hairline boxes in 13px mono.
+- **Article answer card:** a buyer question and an invented answer as a white card with the Lift. A 13px head row ("Buyer question" / "Example answer") sits over a hairline. The question is a right-aligned chat bubble, the answer is 16px with superscript citation numbers, and the sources sit in a hairline list with Sunk Gray number chips. A dashed missing-brand row on Panel Tint closes it, with the brand at 600 and the outcome in 13px gray.
+- **Tables:** inside a white scroll container (12px corners, the Lift) that shows a soft shadow on the side still to scroll. The head row is on Panel Tint at 13px gray and the rows are ruled in Hairline. On phones each row stacks into a block with every value under its column name.
+- **Index rows:** white rows with 12px corners and a Hairline border, 8px apart. On hover the border goes to Strong Hairline and the row takes the Lift. The whole row is the link. Each row has a 20px title, a 15px gray description and a 13px date or kind.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep all styling in `site/src/styles/mentiontally.css`, the single stylesheet, imported once by the base layout. Inline style is allowed only for a dynamic custom property (each score pixel's scan delay `--delay`).
-- **Do** draw the score as 100 hex pixels, ten by ten, straight on the white page, lit pixels in Text Green (#0b6b3a) and the rest in Idle Pixel (#d3dfd7).
-- **Do** keep solid green blocks to the buttons and the $9 stub, and use Text Green (#0b6b3a) for any green that must be read on white.
-- **Do** fill paid months in the year figure with ink (#0b0f0c), never green: those squares count charges, not points.
-- **Do** set every headline in two tones when the existing copy has a natural second part, with the span on the words already there.
-- **Do** make every example up, put it on reserved `.example` domains, and label it where it appears (the score stamp, "Example answer", a caption under the figure).
-- **Do** open each landing section with the pixel separator and end each rule at the frame with a plus mark.
-- **Do** keep the form starting on the first phone screen: headline, lead, form, and only then the score strip.
-- **Do** honor reduced motion by showing every animated element in its final state.
+- **Do** keep all styling in `site/src/styles/mentiontally.css`, the single stylesheet imported once by `Base.astro`. Inline style is only for a dynamic custom property (`--t` stream delays, `--w` bar widths, `--i` month order).
+- **Do** keep green to actions: Action Green (#0b8043) fills buttons, and Link Green (#0b6b3a) is for action links, the focus ring and the caret.
+- **Do** set a headline in two tones when its copy has a natural second part, with the gray span on words already there.
+- **Do** center every section head over what follows.
+- **Do** show the product through its own fragments. An illustrative fragment fades at a card's foot or is cropped by a step card's window. The visitor's own data sits in closed flat panels.
+- **Do** label every invented figure with the Example tag or an "Example" line, put it on reserved `.example` domains, and add a Fine note saying the data is made up.
+- **Do** draw data in ink on Sunk Gray, and give categories the muted pastel tags.
+- **Do** use tabular numerals for every score, price, count, rank and table figure.
+- **Do** end every page in the near-black band: the closing call where the page has one, then the footer.
+- **Do** honor reduced motion: the answer stream, bar fills, the tally and the year figure show their final state.
 
 ### Don't:
+- **Don't** use green for data, headlines, second tones, tags, bars, scores or decoration.
+- **Don't** colour a score, a verdict or a missing brand by status: no red for weak, no green for good.
 - **Don't** use an em dash anywhere in the copy.
-- **Don't** put an eyebrow or kicker above a headline; a Label names a card or figure, never a section.
-- **Don't** show a real client, real business or real scan on the site; examples are invented and labeled.
-- **Don't** put the score on a card or a green panel, or color the verdict, its "41/100" or a missing brand by status: no red for weak, no green for good.
-- **Don't** set Spark Mint (#86efac) as text on white or as the resting color of anything counted.
+- **Don't** put an eyebrow or kicker above a headline. A Label names a figure, list or fragment, never a section.
+- **Don't** show a real client, a real business or a real scan as an example.
+- **Don't** track headlines tighter than -0.04em, set anything heavier than 600, or add a second typeface. Monospace is only for files to paste and code.
+- **Don't** close an illustrative fragment as if it were real data, or fade or crop the visitor's real result.
+- **Don't** borrow an AI assistant's brand colour for anything other than its own mark.
+- **Don't** set text in Quiet Gray.
+- **Don't** add a third shadow level, a coloured glow or a hard offset shadow.
 - **Don't** add a second stylesheet, `<style>` blocks in components, or a CSS framework.
-- **Don't** separate sections with hatched bands, solid color strips or dark bands.
-- **Don't** build a hero around a dashboard screenshot, a colored hero block or a drifting background field of chevrons or dots.
-- **Don't** use a grid of icon cards with gradients, or any shadow other than the Lift.
-- **Don't** let floor tiles sit under text, or use a hexagon to count anything outside the score.
-- **Don't** bring back navy glass, gold tape, paper sheets or Archivo.
+- **Don't** split the hero into copy beside a decorative figure.
+- **Don't** bring back the retired world: a white page, the hex pixel score, the hex tile floor, pixel separators, Funnel Display or green headline tones.

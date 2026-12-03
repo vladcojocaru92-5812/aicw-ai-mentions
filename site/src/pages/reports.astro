@@ -29,80 +29,85 @@ const versus = [
 
 <Base title={title} description={description} schemas={schemas}>
   <main>
-    <section class="wrap pitch" aria-labelledby="headline">
-      <div>
+    <section class="pitch" aria-labelledby="headline">
+      <div class="wrap sec-head">
         <h1 id="headline" class="display">Ask once. <span class="h-2">Pay once.</span></h1>
         <p class="lead">A tracker asks its prompts again every day and bills you every month. A MentionTally report asks the questions your buyers would ask, once, and tells you what to change on your site. That is why it costs $9.</p>
-        <div class="close-actions">
+        <div class="actions">
           <a class="btn" href="/?plan=repair#check">Get my repair report for $9</a>
           <a class="btn ghost" href="/#check">Start with the free check</a>
         </div>
       </div>
 
-      <figure class="paper tally" aria-label="Six questions asked once, beside 9,125 checks a year from a tracker that asks 25 prompts every day">
-        <div class="tally-row">
-          <p>Repair report</p><p class="year-sum">6 questions, asked once</p>
-          <canvas data-squares="6" aria-hidden="true"></canvas>
-        </div>
-        <div class="tally-row">
-          <p>Daily tracker, 25 prompts</p><p class="year-sum"><span data-count>9,125</span> checks a year</p>
-          <canvas data-squares="9125" aria-hidden="true"></canvas>
-        </div>
-        <figcaption class="fine">Illustration. One square is one question asked on one day. Trackers differ in how many prompts they follow and how often they ask.</figcaption>
-      </figure>
+      <div class="wrap">
+        <figure class="card tally" aria-label="Six questions asked once, beside 9,125 checks a year from a tracker that asks 25 prompts every day">
+          <div class="tally-row">
+            <p>Repair report</p><p class="year-sum">6 questions, asked once</p>
+            <canvas data-squares="6" aria-hidden="true"></canvas>
+          </div>
+          <div class="tally-row">
+            <p>Daily tracker, 25 prompts</p><p class="year-sum"><span data-count>9,125</span> checks a year</p>
+            <canvas class="wall" data-squares="9125" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="fine">Illustration. One square is one question asked on one day. Trackers differ in how many prompts they follow and how often they ask.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="get">
       <div class="wrap">
-        <h2 id="get" class="headline">What you get <span class="h-2">for $9 and for $19</span></h2>
-        <p class="lead">Both reports start from your free score and are about one brand: yours.</p>
+        <div class="sec-head">
+          <h2 id="get" class="headline">What you get <span class="h-2">for $9 and for $19</span></h2>
+          <p class="lead">Both reports start from your free score and are about one brand: yours.</p>
+        </div>
 
-        <div class="ticket-wrap">
-          <div class="ticket">
-            <div class="ticket-main">
-              <p class="printed-head">Repair report</p>
-              <div class="ticket-item">
-                <h3>Six buyer questions, every answer in full</h3>
-                <p>Six questions a buyer in your category would ask, put to AI assistants with web search. You read each answer as it was given.</p>
-              </div>
-              <div class="ticket-item">
-                <h3>Who is named and which pages are cited</h3>
-                <p>Where you are named, who is named instead, the pages the answers cite and whether those pages name you.</p>
-              </div>
-              <div class="ticket-item">
-                <h3>Actions with the evidence for each</h3>
-                <p>The actions to take, each with the answers and pages behind it, and paste-ready files where your site needs them, such as FAQ markup with your questions or structured data.</p>
-              </div>
-            </div>
-            <p class="ticket-stub"><span class="amount">$9</span><span>once</span></p>
-          </div>
+        <div class="reports">
+          <article class="card report">
+            <div class="report-head"><h3>Repair report</h3><p class="amount">$9<small>once</small></p></div>
+            <figure class="report-frag" aria-label="Example: the first actions a repair report lists for an illustrative bakery">
+              <p class="frag-head"><span>Actions, in order</span><span class="tag line">Example</span></p>
+              <ol class="todo">
+                <li class="first"><div><b>Add a custom cakes page</b><span>Lost on 2 questions; a competitor’s page was cited</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+                <li><div><b>Get listed on citymenus.example</b><span>Cited in 3 answers that left you out</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+                <li><div><b>Let GPTBot read your site</b><span>Blocked in robots.txt</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+              </ol>
+            </figure>
+            <dl class="report-items">
+              <div><dt>Six buyer questions, every answer in full</dt><dd>Six questions a buyer in your category would ask, put to AI assistants with web search. You read each answer as it was given.</dd></div>
+              <div><dt>Who is named and which pages are cited</dt><dd>Where you are named, who is named instead, the pages the answers cite and whether those pages name you.</dd></div>
+              <div><dt>Actions with the evidence for each</dt><dd>The actions to take, each with the answers and pages behind it, and paste-ready files where your site needs them, such as FAQ markup with your questions or structured data.</dd></div>
+            </dl>
+          </article>
 
-          <div class="ticket">
-            <div class="ticket-main">
-              <p class="printed-head">Beat Them report</p>
-              <div class="ticket-item">
-                <h3>Everything in the repair report</h3>
-                <p>The six questions, the answers, the cited pages, the actions and the files.</p>
-              </div>
-              <div class="ticket-item">
-                <h3>Two head-to-head questions</h3>
-                <p>Two more questions that put you beside the competitors the assistants name.</p>
-              </div>
-              <div class="ticket-item">
-                <h3>Your three most named competitors, side by side</h3>
-                <p>Who is named most on each question, the sources that name them and not you, and their pages the answers cite. <a href="/sample/beat-them/">See a sample Beat Them report</a>.</p>
-              </div>
-            </div>
-            <p class="ticket-stub plain"><span class="amount">$19</span><span>once</span></p>
-          </div>
+          <article class="card report">
+            <div class="report-head"><h3>Beat Them report</h3><p class="amount">$19<small>once</small></p></div>
+            <figure class="report-frag" aria-label="Example: where an illustrative bakery and its two most named competitors appear on three questions">
+              <p class="frag-head"><span>Side by side</span><span class="tag line">Example</span></p>
+              <table class="ftable">
+                <thead><tr><th scope="col">Question</th><th scope="col">You</th><th scope="col">Sugar Street</th><th scope="col">Flour Room</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Custom birthday cakes near me</th><td><span class="pos no" title="Not named">–<span class="sr">Not named</span></span></td><td><span class="pos">1st</span></td><td><span class="pos">2nd</span></td></tr>
+                  <tr><th scope="row">Wedding cake in Riverton</th><td><span class="pos">4th</span></td><td><span class="pos">1st</span></td><td><span class="pos">3rd</span></td></tr>
+                  <tr><th scope="row">Gluten-free bread nearby</th><td><span class="pos no" title="Not named">–<span class="sr">Not named</span></span></td><td><span class="pos">2nd</span></td><td><span class="pos">1st</span></td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <dl class="report-items">
+              <div><dt>Everything in the repair report</dt><dd>The six questions, the answers, the cited pages, the actions and the files.</dd></div>
+              <div><dt>Two head-to-head questions</dt><dd>Two more questions that put you beside the competitors the assistants name.</dd></div>
+              <div><dt>Your three most named competitors, side by side</dt><dd>Who is named most on each question, the sources that name them and not you, and their pages the answers cite. <a href="/sample/beat-them/">See a sample Beat Them report</a>.</dd></div>
+            </dl>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="why">
       <div class="wrap">
-        <h2 id="why" class="headline">Why it costs $9 <span class="h-2">and not a monthly fee</span></h2>
-        <dl class="reasons">
+        <div class="sec-head">
+          <h2 id="why" class="headline">Why it costs $9 <span class="h-2">and not a monthly fee</span></h2>
+        </div>
+        <dl class="card reasons">
           <div>
             <dt>It runs once</dt>
             <dd>A report pays for one run: six questions put to three AI models. A tracker repeats its calls every day, for every prompt it follows.</dd>
@@ -121,8 +126,10 @@ const versus = [
 
     <section class="section" aria-labelledby="versus">
       <div class="wrap">
-        <h2 id="versus" class="headline">A report <span class="h-2">or a tracker?</span></h2>
-        <div class="paper versus">
+        <div class="sec-head">
+          <h2 id="versus" class="headline">A report <span class="h-2">or a tracker?</span></h2>
+        </div>
+        <div class="card versus">
           <table>
             <thead>
               <tr><td></td><th scope="col">MentionTally report</th><th scope="col">Monthly tracker</th></tr>
@@ -147,30 +154,38 @@ const versus = [
             <li>You need daily history, trend charts or sentiment. MentionTally does not measure sentiment.</li>
             <li>Someone on your team will open the dashboard every week.</li>
           </ul>
-          <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
-          <div class="close-actions">
-            <a class="btn" href="/#check">Check my visibility for free</a>
-            <a class="btn ghost" href="/compare/">Compare the trackers</a>
-          </div>
         </div>
-        <figure class="paper year">
+        <figure class="card year" aria-label="A monthly tracker charges twelve times a year; the repair report charges once">
           <div class="year-row"><p>Monthly tracker</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class="paid" style={`--i:${i}`}></span>)}</div><p class="year-sum">12 charges a year</p></div>
           <div class="year-row"><p>MentionTally repair report</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class={i === 0 ? 'paid' : undefined}></span>)}</div><p class="year-sum">$9 once</p></div>
           <div class="year-row year-axis" aria-hidden="true"><span></span><div class="months">{months.map((m) => <span>{m}</span>)}</div><span></span></div>
         </figure>
       </div>
     </section>
+
+    <section class="close" aria-labelledby="start">
+      <div class="wrap close-block">
+        <div>
+          <h2 id="start" class="headline">Know what to fix <span class="h-2">this month</span></h2>
+          <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
+          <div class="actions">
+            <a class="btn" href="/#check">Check my visibility for free</a>
+            <a class="btn ghost" href="/compare/">Compare the trackers</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script is:inline slot="end">
-    // The tally: one square per question asked on one day, 125 to a row. The report's six are there at once; the
+    // The tally: one square per question asked on one day, about 7px each, as many to a row as the card fits. The report's six are there at once; the
     // tracker's 9,125 fill in when the figure comes into view, and its number counts up with them.
     (() => {
-      const COLS = 125;
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const counter = document.querySelector('[data-count]');
       const draw = (canvas, upTo) => {
         const total = Number(canvas.dataset.squares);
+        const COLS = Math.max(60, Math.round(canvas.clientWidth / 7));
         const cell = canvas.clientWidth / COLS, rows = Math.ceil(total / COLS), dpr = Math.min(devicePixelRatio, 2);
         canvas.style.height = `${rows * cell}px`;
         canvas.width = canvas.clientWidth * dpr; canvas.height = rows * cell * dpr;
@@ -183,7 +198,7 @@ const versus = [
       const paint = () => { for (const [canvas, n] of shown) draw(canvas, n); };
       for (const canvas of document.querySelectorAll('.tally canvas')) {
         const total = Number(canvas.dataset.squares);
-        const small = total < COLS;
+        const small = total < 60;
         shown.set(canvas, small || still ? total : 0);
         if (small || still) continue;
         new IntersectionObserver(([entry], observer) => {
