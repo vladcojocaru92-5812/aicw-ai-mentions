@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 // Offline fixtures only: no scan, no API key, no network.
-const TMP = await fs.mkdtemp(path.join(os.tmpdir(), 'geox-report-'));
+const TMP = await fs.mkdtemp(path.join(os.tmpdir(), 'mentiontally-report-'));
 process.env.AICW_DATA_FOLDER = TMP;
 process.env.AICW_SKIP_UPDATE_CHECK = 'true';
 delete process.env.AICW_REPORT_TIER;
@@ -116,7 +116,7 @@ test('a scan with no gaps produces no assets and no repair prompt', () => {
   assert.deepEqual(buildAssets(ctx, findings), []);
   const html = generateSolutionHtml(ctx);
   assert.match(html, /No blocking gaps were detected/);
-  assert.doesNotMatch(html, /geox-repair-prompt/);
+  assert.doesNotMatch(html, /mentiontally-repair-prompt/);
 });
 
 test('repair prompt is one copy-paste block carrying findings and assets', () => {
@@ -229,7 +229,7 @@ test('battlecards degrade gracefully when the scan has no competitors', () => {
   assert.deepEqual(selectCompetitors(ctx), []);
   const html = generateBattlecardsHtml(ctx);
   assert.match(html, /No competitor mentions were recorded/);
-  assert.doesNotMatch(html, /geox-battlecard/);
+  assert.doesNotMatch(html, /mentiontally-battlecard/);
 });
 
 test('tier resolves from data, then environment, then defaults to solution', () => {
@@ -273,11 +273,11 @@ const SCORE = { overall: 62, perEngine: { openai_chatgpt: 70, google_gemini: 40,
 test('report renders score, solution and battlecards on the 19 USD tier', async () => {
   const { ok, html } = await render(compiled(weakContext(), { score: SCORE, tier: 'beat' }));
   assert.equal(ok, true);
-  assert.match(html, /id="geox-score"/);
-  assert.match(html, /id="geox-solution"/);
-  assert.match(html, /id="geox-beat"/);
-  assert.match(html, /id="geox-repair-prompt"/);
-  assert.match(html, /geox-asset-llms-txt/);
+  assert.match(html, /id="mentiontally-score"/);
+  assert.match(html, /id="mentiontally-solution"/);
+  assert.match(html, /id="mentiontally-beat"/);
+  assert.match(html, /id="mentiontally-repair-prompt"/);
+  assert.match(html, /mentiontally-asset-llms-txt/);
   assert.match(html, /Acme CRM vs HubSpot/);
   assert.doesNotMatch(html, /\{\{STATIC_/);
 });
@@ -285,36 +285,36 @@ test('report renders score, solution and battlecards on the 19 USD tier', async 
 test('report without a score hides the score section and still generates', async () => {
   const { ok, html } = await render(compiled(weakContext(), { tier: 'beat' }));
   assert.equal(ok, true);
-  assert.doesNotMatch(html, /id="geox-score"/);
-  assert.match(html, /id="geox-solution"/);
-  assert.match(html, /id="geox-beat"/);
+  assert.doesNotMatch(html, /id="mentiontally-score"/);
+  assert.match(html, /id="mentiontally-solution"/);
+  assert.match(html, /id="mentiontally-beat"/);
   assert.doesNotMatch(html, /\{\{STATIC_/);
 });
 
 test('default 9 USD tier renders the solution but no battlecards', async () => {
   const { ok, html } = await render(compiled(weakContext(), { score: SCORE }));
   assert.equal(ok, true);
-  assert.match(html, /id="geox-solution"/);
-  assert.doesNotMatch(html, /id="geox-beat"/);
+  assert.match(html, /id="mentiontally-solution"/);
+  assert.doesNotMatch(html, /id="mentiontally-beat"/);
   assert.doesNotMatch(html, /\{\{STATIC_/);
 });
 
 test('an empty scan still generates a report with the absent finding', async () => {
   const { ok, html } = await render({ brands: [], linkDomains: [], bots: BOTS });
   assert.equal(ok, true);
-  assert.match(html, /id="geox-solution"/);
+  assert.match(html, /id="mentiontally-solution"/);
   assert.match(html, /does not appear in AI answers/);
-  assert.doesNotMatch(html, /id="geox-score"/);
+  assert.doesNotMatch(html, /id="mentiontally-score"/);
   assert.doesNotMatch(html, /\{\{STATIC_/);
 });
 
 test('free.html shows the score and leaks nothing the paid report sells', async () => {
   const { free } = await render(compiled(weakContext(), { score: SCORE, tier: 'beat' }));
-  assert.match(free, /id="geox-score"/);
-  assert.match(free, /id="geox-free-locked"/);
+  assert.match(free, /id="mentiontally-score"/);
+  assert.match(free, /id="mentiontally-free-locked"/);
   assert.match(free, /\d+ findings?/);
   assert.match(free, /reply to the email/);
-  for (const paid of [/HubSpot/, /reddit\.com/, /geox-repair-prompt/, /geox-solution/, /geox-beat/, /What is the best CRM/]) {
+  for (const paid of [/HubSpot/, /reddit\.com/, /mentiontally-repair-prompt/, /mentiontally-solution/, /mentiontally-beat/, /What is the best CRM/]) {
     assert.doesNotMatch(free, paid);
   }
 });

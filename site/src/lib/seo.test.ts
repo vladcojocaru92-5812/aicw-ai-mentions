@@ -14,7 +14,7 @@ import {
   serializeJsonLd,
 } from './seo.ts';
 
-const SITE = new URL('https://geox.example');
+const SITE = new URL('https://mentiontally.com');
 
 test('countWords strips HTML, markdown links and code fences', () => {
   const md = '## Heading\n\nCheck [your site](/blog/test/) and <strong>details</strong>.\n```json\n{"a": 1}\n```';
@@ -41,20 +41,20 @@ test('buildArticleSchema sets BlogPosting for guides and Article + mentions for 
   });
   assert.equal(guide['@type'], 'BlogPosting');
   assert.equal(guide.wordCount, 950);
-  assert.equal(guide.url, 'https://geox.example/blog/how-to-check/');
+  assert.equal(guide.url, 'https://mentiontally.com/blog/how-to-check/');
   assert.deepEqual(guide.image, {
     '@type': 'ImageObject',
-    url: 'https://geox.example/og-image.png',
+    url: 'https://mentiontally.com/og-image.png',
     width: 1200,
     height: 630,
   });
 
   const comparison = buildArticleSchema({
-    title: 'OtterlyAI vs. GEOX',
+    title: 'OtterlyAI vs. MentionTally',
     description: 'Comparison.',
     published: new Date('2026-11-30'),
     updated: new Date('2026-12-02'),
-    pathname: '/compare/otterlyai-vs-geox/',
+    pathname: '/compare/otterlyai-vs-mentiontally/',
     wordCount: 974,
     isComparison: true,
     site: SITE,

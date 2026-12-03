@@ -1,6 +1,6 @@
 /**
  * Shared by the paid report sections: the report context, the tier, and the brand helpers the
- * Beat Them battlecards use. The $9 repair report itself lives in geox-repair.ts (data) and
+ * Beat Them battlecards use. The $9 repair report itself lives in mentiontally-repair.ts (data) and
  * report-repair.ts (HTML); the v1 section that sold llms.txt/robots/FAQ templates with TODOs is gone.
  */
 

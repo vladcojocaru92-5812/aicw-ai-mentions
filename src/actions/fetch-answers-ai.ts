@@ -344,7 +344,7 @@ async function main(): Promise<void> {
   await logger.initialize(import.meta.url, project);
 
 
-  // AICW_ANSWERS_DATE (geox-repair-report --project) keeps a rerun in the date the project already has,
+  // AICW_ANSWERS_DATE (mentiontally-repair-report --project) keeps a rerun in the date the project already has,
   // so on another UTC day it still fetches only the missing answers.
   const date: string = DATE_FOLDER_NAME_PATTERN_REGEX.test(process.env.AICW_ANSWERS_DATE ?? '')
     ? process.env.AICW_ANSWERS_DATE!
@@ -418,7 +418,7 @@ async function main(): Promise<void> {
     try {
       const answerFile = path.join(botFolder, 'answer.md');
       const answerCheck = await answerAlreadyExists(answerFile);
-      // Completing a date (geox-repair-report): an answer the model gave is kept even when short, so a later run
+      // Completing a date (mentiontally-repair-report): an answer the model gave is kept even when short, so a later run
       // (Beat Them, a rerun) neither pays for it again nor changes the report; only an empty one is fetched again.
       if (!answerCheck.exists && answerCheck.size !== undefined && process.env.AICW_ANSWERS_DATE && await hasAnswerText(answerFile)) {
         answerCheck.exists = true;

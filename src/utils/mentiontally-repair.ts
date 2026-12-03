@@ -17,9 +17,9 @@ import { CAPTURE_DIR } from '../config/paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs, readQuestions, validateAndLoadProject } from './project-utils.js';
 import { calculateVisibilityScore } from './visibility-score.js';
 import { GeoSignalsData, sitemapPaths, technicalSummary, TechnicalSummary } from './geo-signals.js';
-import { BUSINESS_TYPE, businessNames, SiteFacts, fold, words } from './geox-site.js';
+import { BUSINESS_TYPE, businessNames, SiteFacts, fold, words } from './mentiontally-site.js';
 
-// Keep in step with the geox_repair preset.
+// Keep in step with the mentiontally_repair preset.
 export const REPAIR_ENGINES = [
   { id: 'or_openai_gpt_5_4_nano', name: 'GPT-5.4 Nano with search' },
   { id: 'or_perplexity_sonar_with_search', name: 'Perplexity Sonar' },
@@ -177,7 +177,7 @@ export interface RepairInput {
   site: SiteFacts;
 }
 
-/** A cited page's text, or null when it cannot be read (geox-site readPage; the offline check passes a stub). */
+/** A cited page's text, or null when it cannot be read (mentiontally-site readPage; the offline check passes a stub). */
 export type ReadPage = (url: string) => Promise<string | null>;
 
 // ---------- text helpers ----------
@@ -311,8 +311,8 @@ export async function loadRepairInput(project: string, site: SiteFacts): Promise
   const config = await validateAndLoadProject(project, true);
   if (!config?.domain) throw new Error(`Project "${project}" has no domain in project.json`);
   const date = await getTargetDateFromProjectOrEnvironment(project);
-  // The service and page the question writer gave each question (geox-repair-report saves them in project.json).
-  const meta: QuestionMeta[] = Array.isArray(config.geox_questions) ? config.geox_questions : [];
+  // The service and page the question writer gave each question (mentiontally-repair-report saves them in project.json).
+  const meta: QuestionMeta[] = Array.isArray(config.mentiontally_questions) ? config.mentiontally_questions : [];
   const questions = (await readQuestions(project)).map(q => {
     const m = meta.find(x => words(String(x?.question ?? '')) === words(q.question));
     return { id: q.folder, text: q.question, kind: m?.kind === 'comparison' ? 'comparison' as const : undefined, service: m?.service || undefined, page: m?.page || undefined };

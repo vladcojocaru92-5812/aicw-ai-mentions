@@ -1,6 +1,6 @@
 // A free check: created by POST /api/check, shown on /score/<id>, filled in by the engine.
 export type Part = { key: string; label: string; value: number; weight: number };
-// The AICW_GEOX_RESULT line of src/actions/geox-free-check.ts: VisibilityScore with engines keyed by display name,
+// The AICW_MENTIONTALLY_RESULT line of src/actions/mentiontally-free-check.ts: VisibilityScore with engines keyed by display name,
 // plus the buyer questions the engines were asked.
 // technicalSummary() in src/utils/geo-signals.ts; null means the engine could not check it.
 export type Technical = { blockedBots: string[] | null; llmsTxt: boolean | null; sitemapUrls: number | null; schemaTypes: string[] | null };
@@ -73,7 +73,7 @@ export async function fromEngine(header: string | null, secret: string): Promise
 }
 
 /**
- * The engine's AICW_GEOX_RESULT, rebuilt from the fields the pages use, each checked and bounded: nothing else in the
+ * The engine's AICW_MENTIONTALLY_RESULT, rebuilt from the fields the pages use, each checked and bounded: nothing else in the
  * body is stored. null when it is not a score.
  */
 export function parseScore(x: any): Score | null {

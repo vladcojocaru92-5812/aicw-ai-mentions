@@ -43,10 +43,10 @@ const readMinutes = estimateReadingMinutes(wordCount);
 const toc = headings.filter((h) => h.depth === 2);
 
 const pageTitle = seoTitle
-  ? seoTitle.includes('GEOX')
+  ? seoTitle.includes('MentionTally')
     ? seoTitle
-    : `${seoTitle} | GEOX`
-  : `${title} | GEOX`;
+    : `${seoTitle} | MentionTally`
+  : `${title} | MentionTally`;
 const metaDescription = seoDescription ?? description;
 
 const breadcrumbs = [
@@ -95,14 +95,14 @@ for (const item of allCompare) {
 }
 catalog.set('/methodology/', {
   href: '/methodology/',
-  title: 'How GEOX Calculates Your AI Visibility Score',
+  title: 'How MentionTally Calculates Your AI Visibility Score',
   description: 'The deterministic 0 to 100 formula: four weighted parts (35/25/20/20), score bands, a worked example and scan limits.',
   kind: 'Methodology',
 });
 catalog.set('/compare/', {
   href: '/compare/',
   title: 'AI Visibility Tools Compared for Small Businesses',
-  description: 'Compare GEOX with five AI visibility tools and a manual check.',
+  description: 'Compare MentionTally with five AI visibility tools and a manual check.',
   kind: 'Hub',
 });
 

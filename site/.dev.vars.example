@@ -2,6 +2,6 @@
 # Copy to .dev.vars. Production values go in with `npx wrangler secret put` (README.md).
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 IP_HASH_KEY=dev-only-not-a-secret
-# The engine service (src/service/geox-service.ts), when you run it locally; without these, dev makes up a score.
+# The engine service (src/service/mentiontally-service.ts), when you run it locally; without these, dev makes up a score.
 # ENGINE_URL=http://localhost:8787
 # ENGINE_SECRET=<the same 32+ characters as the service's ENGINE_SECRET>

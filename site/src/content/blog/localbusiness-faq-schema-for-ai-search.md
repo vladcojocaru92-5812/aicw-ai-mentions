@@ -12,7 +12,7 @@ faq:
   - q: "Can I put FAQ JSON-LD in the page head without showing the FAQ to visitors?"
     a: "No. Google's General Structured Data Guidelines require structured data to reflect content visible to visitors on the same page. Hidden FAQ markup violates those guidelines and fails to give human buyers the answer they came for."
   - q: "How do I check what structured data is currently on my homepage?"
-    a: "Paste your URL into the Schema Markup Validator at validator.schema.org to see every JSON-LD block on the page, or run a free GEOX check, which reports the structured data types detected on your homepage alongside your visibility score."
+    a: "Paste your URL into the Schema Markup Validator at validator.schema.org to see every JSON-LD block on the page, or run a free MentionTally check, which reports the structured data types detected on your homepage alongside your visibility score."
 related:
   - /blog/ai-brand-mentions-vs-citations/
   - /blog/robots-txt-for-ai-crawlers-chatgpt-perplexity/
@@ -173,7 +173,7 @@ Then paste the matching [Schema.org `FAQPage`](https://schema.org/FAQPage) JSON-
 
 The visible-text rule is non-negotiable. [Google's General Structured Data Guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) prohibit marking up content hidden from visitors. Never paste `FAQPage` into `<head>` without showing the same Q&As visibly on the page.
 
-Not sure which questions to include? Start with [which missing buyer facts to add before writing schema](/blog/chatgpt-recommends-my-competitor/), or [see an example FAQ JSON-LD file from the $9 GEOX repair report](/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit) that maps missed buyer questions straight into a paste-ready file with `TODO` slots for your verified answers.
+Not sure which questions to include? Start with [which missing buyer facts to add before writing schema](/blog/chatgpt-recommends-my-competitor/), or [see an example FAQ JSON-LD file from the $9 MentionTally repair report](/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit) that maps missed buyer questions straight into a paste-ready file with `TODO` slots for your verified answers.
 
 ## How to validate your schema and check what is on your homepage today
 
@@ -181,7 +181,7 @@ One stray comma breaks a JSON-LD block, and many WordPress SEO plugins already o
 
 1. **Validate syntax in [Schema Markup Validator](https://validator.schema.org/).** Fix every error and confirm you do not have duplicate `LocalBusiness` blocks showing conflicting phone numbers.
 2. **Test `LocalBusiness` in [Google's Rich Results Test](https://search.google.com/test/rich-results).** Ignore the absence of an `FAQPage` badge there since Google phased out FAQ rich result reporting; rely on the Schema Markup Validator for `FAQPage` syntax.
-3. **Check what is on your homepage today.** Enter your domain on [the GEOX home page](/#check). Alongside your 0 to 100 visibility score, the free homepage technical check reports **Structured data on your homepage** (every detected Schema.org type, or `None`), blocked AI crawlers in `robots.txt`, sitemap and `llms.txt (optional)`.
+3. **Check what is on your homepage today.** Enter your domain on [the MentionTally home page](/#check). Alongside your 0 to 100 visibility score, the free homepage technical check reports **Structured data on your homepage** (every detected Schema.org type, or `None`), blocked AI crawlers in `robots.txt`, sitemap and `llms.txt (optional)`.
 
 On WordPress, Squarespace, Wix or Shopify, edit the platform's built-in Local Business fields first rather than pasting a second conflicting JSON-LD block.
 
@@ -192,11 +192,11 @@ Four gaps still stop AI assistants from recommending you even when your JSON-LD 
 - **Blocked AI crawlers.** If `robots.txt` or Cloudflare blocks `OAI-SearchBot` or `PerplexityBot`, crawlers cannot read your schema (see [robots.txt rules for AI crawlers](/blog/robots-txt-for-ai-crawlers-chatgpt-perplexity/)).
 - **Thin brochure copy.** Schema mirrors what is on the page; it cannot invent prices, hours or specialties your service pages omit (see [how to write service pages ChatGPT and Perplexity cite](/blog/write-service-pages-chatgpt-perplexity-cite/)).
 - **Conflicting directories.** Keep your Name, Address, Phone and hours identical across your site and the third-party directories assistants cross-check.
-- **Confusing code hygiene with visibility.** You can [see how GEOX scores visibility independently of schema checklists](/methodology/) using four deterministic weights: mentions vs. the top brand (35%), appearance position (25%), engine coverage (20%) and cited sources (20%).
+- **Confusing code hygiene with visibility.** You can [see how MentionTally scores visibility independently of schema checklists](/methodology/) using four deterministic weights: mentions vs. the top brand (35%), appearance position (25%), engine coverage (20%) and cited sources (20%).
 
 ## Check your homepage structured data and get paste-ready JSON-LD
 
-The free GEOX check asks AI assistants the questions a buyer in your category would ask, scores your visibility from 0 to 100, and runs a homepage technical check showing your detected structured data types and any blocked AI crawlers. No email or account is needed.
+The free MentionTally check asks AI assistants the questions a buyer in your category would ask, scores your visibility from 0 to 100, and runs a homepage technical check showing your detected structured data types and any blocked AI crawlers. No email or account is needed.
 
 If you want files ready to hand to your developer, the **$9 one-time repair report** includes the buyer questions, full answers, cited pages, prioritised edits with evidence, and paste-ready `LocalBusiness` or `Organization` JSON-LD, `FAQ` JSON-LD built around the questions from your scan, and `robots.txt` lines where needed. One payment, no subscription and no dashboard.
 

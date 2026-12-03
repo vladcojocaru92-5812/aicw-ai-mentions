@@ -125,7 +125,7 @@ Skip obscure directory lists and work strictly from Perplexity's own footnotes f
 
 Perplexity is only one assistant buyers use, and shortlists often differ from ChatGPT and Google Gemini (see [why ChatGPT, Perplexity and Gemini recommend different local businesses](/blog/chatgpt-vs-perplexity-vs-gemini-local-recommendations/)).
 
-The free GEOX check asks AI assistants the unbranded buyer questions for your category, calculates a deterministic score from 0 to 100 with a separate score per assistant (see [how GEOX calculates your score](/methodology/)), and checks your homepage for blocked AI crawlers in `robots.txt`, sitemap and structured data. No email or account is needed.
+The free MentionTally check asks AI assistants the unbranded buyer questions for your category, calculates a deterministic score from 0 to 100 with a separate score per assistant (see [how MentionTally calculates your score](/methodology/)), and checks your homepage for blocked AI crawlers in `robots.txt`, sitemap and structured data. No email or account is needed.
 
 When you want every full answer and cited URL organized into prioritised edits, the **$9 one-time repair report** includes the buyer questions, cited pages and whether they name you, contact-detail accuracy checks, evidence-backed actions, and paste-ready `robots.txt` and JSON-LD files. No subscription and no dashboard. Because scans run through APIs rather than a signed-in app, treat your report as an editing starting point and re-test after publishing.
 

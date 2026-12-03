@@ -1,7 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	// ponytail: placeholder name until the repo/brand rename lands
-	"name": "geox-site",
+	"name": "mentiontally-site",
 	"compatibility_date": "2026-11-23",
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	// Astro's server plus the daily cleanup of data older than 12 months (src/lib/retention.ts).
@@ -16,8 +15,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "geox",
-			// Local dev works with this placeholder. Before deploy: `npx wrangler d1 create geox` and paste the real id.
+			"database_name": "mentiontally",
+			// Local dev works with this placeholder. Before deploy: `npx wrangler d1 create mentiontally` and paste the real id.
 			"database_id": "00000000-0000-0000-0000-000000000000",
 			"migrations_dir": "migrations"
 		}

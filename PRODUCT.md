@@ -16,7 +16,7 @@ Small business owners who run their own website and marketing. They have heard t
 
 ## Product Purpose
 
-GEOX asks AI models the questions a buyer would ask in the owner's category, records which brands get named, in what order, and which pages get cited, and turns that into:
+MentionTally asks AI models the questions a buyer would ask in the owner's category, records which brands get named, in what order, and which pages get cited, and turns that into:
 
 - a free visibility score (0-100, per model, with its components and weights);
 - a $9 repair report: the questions, answers and cited pages behind the score, findings in order, one brief to paste into an AI editor or hand to a developer, and paste-ready files matched to the findings (llms.txt, robots.txt rules for AI crawlers, FAQ markup, meta titles and descriptions);
@@ -42,7 +42,7 @@ Every number and finding traces back to a real AI answer the owner can read. The
 
 ## Brand Commitments
 
-- Name: GEOX (working name; a rename and trademark check are pending).
+- Name: MentionTally, at mentiontally.com (a trademark check is pending).
 - Copy voice: plain, specific, honest about limits ("a buyer's chat may show a different answer").
 
 ## Evidence on Hand

@@ -1,5 +1,5 @@
 /**
- * GEOX free tier: a standalone free.html with the score and nothing else.
+ * MentionTally free tier: a standalone free.html with the score and nothing else.
  *
  * It is its own file on purpose. The paid report ships the answers, rankings and
  * citations in index.html and the *-data.js / *-answers.js files next to it, so
@@ -11,7 +11,7 @@ import { SolutionContext } from './report-solution.js';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function generateFreeReportHtml(ctx: SolutionContext, buyUrl: string | undefined = process.env.GEOX_BUY_URL): string {
+export function generateFreeReportHtml(ctx: SolutionContext, buyUrl: string | undefined = process.env.MENTIONTALLY_BUY_URL): string {
   const score = normalizeScore(ctx.data?.score);
   if (!score) return '';
 
@@ -32,7 +32,7 @@ export function generateFreeReportHtml(ctx: SolutionContext, buyUrl: string | un
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>${esc(ctx.subject)}: AI visibility score | GEOX</title>
+    <title>${esc(ctx.subject)}: AI visibility score | MentionTally</title>
     <!-- ponytail: same Tailwind Play CDN as the paid report (no SRI possible, it is unversioned); compile CSS once reports are served from the site -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -44,11 +44,11 @@ export function generateFreeReportHtml(ctx: SolutionContext, buyUrl: string | un
 </head>
 <body class="bg-gray-50 text-gray-900">
     <main class="mx-auto max-w-3xl px-4 py-10">
-        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">GEOX free score</p>
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">MentionTally free score</p>
         <h1 class="mt-1 text-3xl font-bold">${esc(ctx.subject)}</h1>
         <p class="mt-2 mb-8 text-gray-600">Based on ${plural(ctx.questions.length, 'buyer question')} asked to ${plural(engines, 'AI engine')} on ${esc(ctx.targetDate)}.</p>
         ${scoreHtml}
-        <section id="geox-free-locked" class="rounded-lg border border-indigo-200 bg-white p-6">
+        <section id="mentiontally-free-locked" class="rounded-lg border border-indigo-200 bg-white p-6">
             <h2 class="text-xl font-bold">What the full report adds</h2>
             <p class="mt-2 text-gray-700">${teaser}</p>
             <ul class="mt-4 list-disc space-y-1 pl-5 text-gray-700">
@@ -60,7 +60,7 @@ export function generateFreeReportHtml(ctx: SolutionContext, buyUrl: string | un
             <div class="mt-6">${cta}</div>
         </section>
     </main>
-    <footer class="mx-auto max-w-3xl px-4 pb-10 text-sm text-gray-500">&copy; GEOX</footer>
+    <footer class="mx-auto max-w-3xl px-4 pb-10 text-sm text-gray-500">&copy; MentionTally</footer>
 </body>
 </html>
 `;

@@ -10,7 +10,7 @@ const REDIRECT = 'https://vertexaisearch.cloud.google.com/grounding-api-redirect
 const FINAL = 'https://mypraxio.ro/blog/facturare-pentru-psihologi-ghid-complet/';
 
 async function tempDir() {
-  return fs.mkdtemp(path.join(os.tmpdir(), 'geox-resolver-'));
+  return fs.mkdtemp(path.join(os.tmpdir(), 'mentiontally-resolver-'));
 }
 
 test('isGroundingRedirect matches only the Gemini grounding wrapper', () => {

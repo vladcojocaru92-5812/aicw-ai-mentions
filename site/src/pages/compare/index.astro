@@ -7,11 +7,11 @@ import { buildBreadcrumbSchema, buildCollectionSchema, buildFaqSchema } from '..
 
 const comparisons = await getCollection('compare');
 const sorted = [...comparisons].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.id.localeCompare(b.id));
-const description = 'Compare GEOX ($9 one-time repair report) with HubSpot, Ahrefs, OtterlyAI, Peec AI, Semrush and a manual check. Dated pricing, models and who each suits.';
+const description = 'Compare MentionTally ($9 one-time repair report) with HubSpot, Ahrefs, OtterlyAI, Peec AI, Semrush and a manual check. Dated pricing, models and who each suits.';
 
 const overview = [
   {
-    name: 'GEOX',
+    name: 'MentionTally',
     href: '/#check',
     free: '0 to 100 score, no email',
     paid: '$9 or $19 once',
@@ -44,7 +44,7 @@ const overview = [
   },
   {
     name: 'OtterlyAI',
-    href: '/compare/otterlyai-vs-geox/',
+    href: '/compare/otterlyai-vs-mentiontally/',
     free: 'Free trial after sign-up',
     paid: 'From EUR 29/mo (Nov 30, 2026)',
     bestFor: 'Marketers tracking 20 to 1,000+ prompts across 7 engines',
@@ -71,7 +71,7 @@ const overview = [
 const faqs = [
   {
     q: 'Which free AI visibility checker should a small business try first?',
-    a: 'Start with two quick free checks: run HubSpot AI Search Grader or Ahrefs Free AI Visibility Checker to see how your brand name is described or indexed today, then run GEOX to see how often AI assistants name you on unbranded buyer questions.',
+    a: 'Start with two quick free checks: run HubSpot AI Search Grader or Ahrefs Free AI Visibility Checker to see how your brand name is described or indexed today, then run MentionTally to see how often AI assistants name you on unbranded buyer questions.',
   },
   {
     q: 'Do I need a monthly AI visibility subscription for a small business?',
@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: 'Why do different AI visibility checkers return different scores?',
-    a: 'Each tool asks different questions, queries different AI models or APIs, and weights different signals. HubSpot puts 40 of 100 points on sentiment, Ahrefs relies on pre-indexed search-derived prompts, and GEOX calculates a deterministic score from live category buyer questions without sentiment.',
+    a: 'Each tool asks different questions, queries different AI models or APIs, and weights different signals. HubSpot puts 40 of 100 points on sentiment, Ahrefs relies on pre-indexed search-derived prompts, and MentionTally calculates a deterministic score from live category buyer questions without sentiment.',
   },
 ];
 
@@ -101,7 +101,7 @@ const schemas = [
 ];
 ---
 
-<Base title="AI Visibility Tools Compared for Small Businesses | GEOX" description={description} schemas={schemas}>
+<Base title="AI Visibility Tools Compared for Small Businesses | MentionTally" description={description} schemas={schemas}>
   <main class="wrap reading">
     <header class="post-head">
       <Breadcrumbs items={breadcrumbs} />
@@ -144,7 +144,7 @@ const schemas = [
       <EntryList heading="Full side-by-side comparisons" base="/compare/" entries={comparisons} />
     </div>
 
-    <p class="comparison-link">We make GEOX and the $9 repair report. Every comparison uses the vendor’s published descriptions and dated prices, links directly to its sources, and states where the other tool is the better fit.</p>
+    <p class="comparison-link">We make MentionTally and the $9 repair report. Every comparison uses the vendor’s published descriptions and dated prices, links directly to its sources, and states where the other tool is the better fit.</p>
 
     <div class="compare-offer">
       <div class="compare-actions">

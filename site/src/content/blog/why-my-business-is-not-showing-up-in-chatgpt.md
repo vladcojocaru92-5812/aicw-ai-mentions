@@ -9,7 +9,7 @@ faq:
   - q: "Why does my business rank well on Google but not show up in ChatGPT?"
     a: "Ranking on Google for a broad local keyword does not guarantee your page answers a conversational prompt with specific constraints like hours, price or neighborhood coverage. ChatGPT also draws from live web sources outside Google Maps, including Bing-indexed pages, directories and independent local roundups."
   - q: "How do I check if my website is blocking ChatGPT's crawler?"
-    a: "Open yourdomain.com/robots.txt and look for Disallow rules targeting OAI-SearchBot or ChatGPT-User, including any managed block Cloudflare prepended at the top. You can also run the free GEOX visibility check, which includes a homepage technical check for blocked AI crawlers."
+    a: "Open yourdomain.com/robots.txt and look for Disallow rules targeting OAI-SearchBot or ChatGPT-User, including any managed block Cloudflare prepended at the top. You can also run the free MentionTally visibility check, which includes a homepage technical check for blocked AI crawlers."
   - q: "Why did ChatGPT recommend my business yesterday and leave me out today?"
     a: "AI assistants generate answers probabilistically and can retrieve slightly different live search results between runs. If your footprint outside your own site is thin, you may appear on one run and drop out on the next. Test every buyer prompt at least twice in fresh unpersonalized chats."
   - q: "Will claiming ChatGPT Business Hub make my business appear in recommendations?"
@@ -106,7 +106,7 @@ Once you know which causes apply to you, work through [how to get ChatGPT to rec
 
 ## Check all 7 causes in one 60-second scan
 
-Instead of guessing which gap affects your site, run the free GEOX visibility check. Enter your website address with no email or account required. GEOX asks AI assistants unbranded buyer questions for your category, runs a homepage technical check (blocked AI crawlers in `robots.txt`, sitemap, structured data and optional `llms.txt`), and returns a deterministic 0 to 100 score on the page.
+Instead of guessing which gap affects your site, run the free MentionTally visibility check. Enter your website address with no email or account required. MentionTally asks AI assistants unbranded buyer questions for your category, runs a homepage technical check (blocked AI crawlers in `robots.txt`, sitemap, structured data and optional `llms.txt`), and returns a deterministic 0 to 100 score on the page.
 
 Scores from 0 to 24 fall in the **Invisible** band. To open the exact answers behind your score, the **$9 one-time repair report** shows every question and full answer, lists the pages cited instead of you, checks whether the phone, email and website in those answers match your site, and gives you prioritized fixes with paste-ready `robots.txt` rules and structured data where needed. Because scans use model APIs, a buyer's signed-in chat can still differ, and the report includes the original buyer questions to re-check after publishing.
 

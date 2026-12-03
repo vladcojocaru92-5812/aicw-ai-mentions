@@ -1,5 +1,5 @@
 {
-  "name": "GEOX Probe (2 cheap engines)",
+  "name": "MentionTally Probe (2 cheap engines)",
   "description": "Minimal paid probe: GPT-5.4 Nano + Gemini 3 Flash Preview, native web search; entity extraction on gpt-4o-mini",
   "models": {
     "get_answer": [

@@ -11,8 +11,8 @@ import {
   buildFaqSchema,
 } from '../lib/seo.ts';
 
-const title = 'How GEOX Calculates Your AI Visibility Score | GEOX';
-const description = 'The deterministic 0 to 100 formula behind a GEOX score: four weighted parts (35/25/20/20), score bands, a worked example and scan limits.';
+const title = 'How MentionTally Calculates Your AI Visibility Score | MentionTally';
+const description = 'The deterministic 0 to 100 formula behind a MentionTally score: four weighted parts (35/25/20/20), score bands, a worked example and scan limits.';
 const published = '2026-12-02';
 
 const components = [
@@ -40,13 +40,13 @@ const toc = [
   { slug: 'the-four-parts', text: 'The four parts of the score' },
   { slug: 'score-bands', text: 'What the score bands mean' },
   { slug: 'worked-example', text: 'A worked example: how 41 adds up' },
-  { slug: 'what-we-do-not-measure', text: 'What GEOX does not measure' },
+  { slug: 'what-we-do-not-measure', text: 'What MentionTally does not measure' },
   { slug: 'how-scans-run-and-limits', text: 'How scans run and their limits' },
 ];
 
 const faqs = [
   {
-    q: 'Does GEOX use an AI model to grade the AI answers?',
+    q: 'Does MentionTally use an AI model to grade the AI answers?',
     a: 'No. Every part of the 0 to 100 score is calculated deterministically in code from the collected mentions, appearance order, engine coverage and cited URLs. Given the same saved answers, the score is always identical.',
   },
   {
@@ -54,12 +54,12 @@ const faqs = [
     a: 'Engine coverage accounts for 20% of the score, and missing an engine also contributes 0 to your average appearance position (25%). A brand that some tested assistants leave out starts with a ceiling on both components.',
   },
   {
-    q: 'Why does GEOX exclude sentiment from the score?',
-    a: 'Scoring sentiment requires asking another AI model to judge tone, which adds subjectivity and varies between runs. GEOX focuses on verifiable facts a small business owner can inspect and fix: whether you were named, how early, and which pages were cited.',
+    q: 'Why does MentionTally exclude sentiment from the score?',
+    a: 'Scoring sentiment requires asking another AI model to judge tone, which adds subjectivity and varies between runs. MentionTally focuses on verifiable facts a small business owner can inspect and fix: whether you were named, how early, and which pages were cited.',
   },
   {
-    q: 'Why can a manual ChatGPT check show a different result than my GEOX score?',
-    a: 'GEOX queries AI assistants through their APIs, with web search and no personal chat history. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
+    q: 'Why can a manual ChatGPT check show a different result than my MentionTally score?',
+    a: 'MentionTally queries AI assistants through their APIs, with web search and no personal chat history. A buyer’s signed-in ChatGPT or Gemini app can return a different answer based on their memory, device location, phrasing and date.',
   },
 ];
 
@@ -76,7 +76,7 @@ const publisher = root ? { '@id': `${root}#organization` } : { '@type': 'Organiz
 const schemas = [
   {
     '@type': 'TechArticle',
-    headline: 'How GEOX Calculates Your AI Visibility Score',
+    headline: 'How MentionTally Calculates Your AI Visibility Score',
     description,
     inLanguage: 'en',
     datePublished: published,
@@ -113,7 +113,7 @@ const schemas = [
     <article>
       <header class="post-head">
         <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">How GEOX calculates <span class="h-2">your AI visibility score</span></h1>
+        <h1 class="headline">How MentionTally calculates <span class="h-2">your AI visibility score</span></h1>
         <p class="lead">Every number traces back to real AI answers collected for your category. No AI model grades the AI: four weighted parts add up deterministically to a score from 0 to 100.</p>
         <p class="fine">Updated <time datetime={published}>December 2, 2026</time> · 4 min read</p>
       </header>
@@ -128,13 +128,13 @@ const schemas = [
       </nav>
 
       <div class="prose">
-        <p>When you run a free GEOX check, we ask AI models the kinds of unbranded questions a buyer asks before they know your business name. We record which brands appear, the order they appear in, and every URL the models cite, then calculate a score from 0 to 100 overall and one score per model.</p>
+        <p>When you run a free MentionTally check, we ask AI models the kinds of unbranded questions a buyer asks before they know your business name. We record which brands appear, the order they appear in, and every URL the models cite, then calculate a score from 0 to 100 overall and one score per model.</p>
 
         <h2 id="the-four-parts">The four parts of the score</h2>
         <p>Each component is scored from 0 to 100 and multiplied by a fixed weight. Because the weights sum to 100%, you can check the math yourself on every free score page.</p>
 
         <figure>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="GEOX visibility score weights">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="MentionTally visibility score weights">
             <table>
               <thead>
                 <tr>
@@ -163,7 +163,7 @@ const schemas = [
         <p>Every overall score maps to one of four plain-language verdicts so you can see at a glance whether discovery or citation depth is your main bottleneck.</p>
 
         <figure>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="GEOX visibility score bands">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="MentionTally visibility score bands">
             <table>
               <thead>
                 <tr>
@@ -226,15 +226,15 @@ const schemas = [
 
         <p>This example shows why being named once is not enough: even with 100% engine coverage, appearing lower on the list with few citations leaves the business in the Weak band. The $9 repair report opens the answers behind these numbers so you know which specific pages and third-party listings to fix first.</p>
 
-        <h2 id="what-we-do-not-measure">What GEOX does not measure</h2>
+        <h2 id="what-we-do-not-measure">What MentionTally does not measure</h2>
         <ul>
           <li><strong>No sentiment score.</strong> Measuring whether an AI assistant sounds positive or negative requires another LLM judging tone. If brand tone is your priority, free tools like <a href="/compare/hubspot-ai-search-grader/">HubSpot AI Search Grader</a> measure sentiment directly.</li>
-          <li><strong>No full-site technical crawl.</strong> GEOX does not crawl every URL on your domain for broken links or server headers. If you suspect a technical crawler block, <a href="/compare/semrush-ai-visibility/">Semrush’s free AI readiness audit</a> checks that layer.</li>
-          <li><strong>No daily tracking history.</strong> Each GEOX scan is a single snapshot. If you need daily trend charts across dozens of prompts, compare ongoing trackers in <a href="/compare/otterlyai-vs-geox/">OtterlyAI vs. GEOX</a> or <a href="/compare/peec-ai/">Peec AI vs. GEOX</a>.</li>
+          <li><strong>No full-site technical crawl.</strong> MentionTally does not crawl every URL on your domain for broken links or server headers. If you suspect a technical crawler block, <a href="/compare/semrush-ai-visibility/">Semrush’s free AI readiness audit</a> checks that layer.</li>
+          <li><strong>No daily tracking history.</strong> Each MentionTally scan is a single snapshot. If you need daily trend charts across dozens of prompts, compare ongoing trackers in <a href="/compare/otterlyai-vs-mentiontally/">OtterlyAI vs. MentionTally</a> or <a href="/compare/peec-ai/">Peec AI vs. MentionTally</a>.</li>
         </ul>
 
         <h2 id="how-scans-run-and-limits">How scans run and their limits</h2>
-        <p>GEOX queries AI assistants through their APIs with web search enabled. Every finding in the $9 repair report and every rival card in the $19 Beat Them report is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
+        <p>MentionTally queries AI assistants through their APIs with web search enabled. Every finding in the $9 repair report and every rival card in the $19 Beat Them report is derived deterministically from the saved scan answers, with no extra guesswork layered on top.</p>
         <p>Keep two limits in mind when reading any AI visibility score:</p>
         <ul>
           <li><strong>APIs differ from consumer chats.</strong> A signed-in buyer’s ChatGPT or Gemini app reflects their location, chat history and wording, so it can return a different shortlist than an API scan.</li>

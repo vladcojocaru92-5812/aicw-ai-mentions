@@ -1,10 +1,10 @@
 /**
- * GEOX engine service (geox.md 2.0.4, point 2): the free check on Railway.
+ * MentionTally engine service (geox.md 2.0.4, point 2): the free check on Railway.
  *
- *   node dist/service/geox-service.js        (npm run service)
+ *   node dist/service/mentiontally-service.js        (npm run service)
  *
  * The site's Worker sends POST /check {"id", "domain"} with "Authorization: Bearer <ENGINE_SECRET>"; the service answers
- * 202 at once, runs geox-free-check.js and sends its AICW_GEOX_RESULT (or {"failed": true}) to
+ * 202 at once, runs mentiontally-free-check.js and sends its AICW_MENTIONTALLY_RESULT (or {"failed": true}) to
  * <WORKER_URL>/api/check/<id>/result/ with the same secret. Nothing waits on an open connection.
  *
  * Env: ENGINE_SECRET (at least 32 characters, the same as the Worker's), WORKER_URL (the site, https), OPENROUTER_API_KEY,
@@ -19,10 +19,10 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeDomain } from '../utils/geox-site.js';
+import { normalizeDomain } from '../utils/mentiontally-site.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const FREE_CHECK = path.join(HERE, '..', 'actions', 'geox-free-check.js');
+const FREE_CHECK = path.join(HERE, '..', 'actions', 'mentiontally-free-check.js');
 const SECRET = process.env.ENGINE_SECRET ?? '';
 const WORKER_URL = (process.env.WORKER_URL ?? '').replace(/\/+$/, '');
 const PARALLEL = Math.max(1, Number(process.env.ENGINE_PARALLEL) || 2);
@@ -31,7 +31,7 @@ const QUEUE_MAX = Math.max(0, Number(process.env.ENGINE_QUEUE_MAX) || 20);
 const RUN_LIMIT_MS = 4.5 * 60_000;
 const MAX_BODY = 2048;
 const DATA_DIR = path.resolve(process.env.ENGINE_DATA_DIR || path.join(HERE, '..', '..', '.tmp', 'service'));
-const RESULT_LINE = 'AICW_GEOX_RESULT:';
+const RESULT_LINE = 'AICW_MENTIONTALLY_RESULT:';
 
 if (SECRET.length < 32) throw new Error('ENGINE_SECRET must be set, at least 32 characters');
 if (!/^https:\/\/|^http:\/\/localhost[:/]/.test(`${WORKER_URL}/`)) throw new Error('WORKER_URL must be the site, https://...');
@@ -136,4 +136,4 @@ createServer((req, res) => {
     pump();
     send(202);
   });
-}).listen(Number(process.env.PORT) || 8787, () => console.error(`geox service on ${Number(process.env.PORT) || 8787}, ${PARALLEL} at once, ${QUEUE_MAX} waiting`));
+}).listen(Number(process.env.PORT) || 8787, () => console.error(`mentiontally service on ${Number(process.env.PORT) || 8787}, ${PARALLEL} at once, ${QUEUE_MAX} waiting`));

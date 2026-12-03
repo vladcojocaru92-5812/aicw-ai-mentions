@@ -1,17 +1,17 @@
 /**
- * GEOX free check (geox.md 2.0.1, 2.0.3): the one command the engine container runs per check.
+ * MentionTally free check (geox.md 2.0.1, 2.0.3): the one command the engine container runs per check.
  *
- *   node dist/actions/geox-free-check.js <domain>
+ *   node dist/actions/mentiontally-free-check.js <domain>
  *
  * Reads the site (homepage and up to 3 pages it links to), has GPT-5.4 Nano (no web search) write 6 buyer
  * questions to an AI assistant, each asking who offers a service the site offers, scans the first 2 with the
- * geox_free preset and prints one line on stdout. brand is the short business name: the site's JSON-LD name
+ * mentiontally_free preset and prints one line on stdout. brand is the short business name: the site's JSON-LD name
  * first, then its people, then the brand Nano read, without the page title's tagline (businessNames):
  *
- *   AICW_GEOX_RESULT:{"domain","brand","questions","report_questions","overall","perEngine","breakdown","technical"}
+ *   AICW_MENTIONTALLY_RESULT:{"domain","brand","questions","report_questions","overall","perEngine","breakdown","technical"}
  *
  * questions are the 2 asked; report_questions are all of them, each {"question", "service", "page"}: the $9
- * report asks them again (geox-repair-report --questions). perEngine is keyed by the names the score page
+ * report asks them again (mentiontally-repair-report --questions). perEngine is keyed by the names the score page
  * shows. Scan logs go to stderr. When the check cannot run, it exits 1 with the reason on stderr.
  */
 import { spawnSync } from 'child_process';
@@ -22,15 +22,15 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { getUserProjectConfigFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, getTargetDateFromProjectOrEnvironment, loadDataJs } from '../utils/project-utils.js';
 import { technicalSummary } from '../utils/geo-signals.js';
-import { askJson, businessNames, fold, normalizeDomain, readSiteFacts, SiteFacts, words } from '../utils/geox-site.js';
+import { askJson, businessNames, fold, normalizeDomain, readSiteFacts, SiteFacts, words } from '../utils/mentiontally-site.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const PRESET = 'geox_free';
+const PRESET = 'mentiontally_free';
 const QUESTION_MODEL = 'openai/gpt-5.4-nano';
 /** Questions the free check asks; the rest wait for the report. */
 const ASKED = 2;
 const WRITTEN = 6;
-// Keep in step with the geox_free preset.
+// Keep in step with the mentiontally_free preset.
 const ENGINE_NAMES: Record<string, string> = {
   or_openai_gpt_5_4_nano: 'GPT-5.4 Nano',
   or_perplexity_sonar_with_search: 'Perplexity Sonar',
@@ -133,7 +133,7 @@ async function main(): Promise<void> {
   const perEngine = Object.fromEntries(Object.entries(score.perEngine).map(([id, value]) => [ENGINE_NAMES[id] ?? id, value]));
   // AI bots, llms.txt, sitemap and homepage schema from fetch-geo-signals (no model call): the free page shows them.
   const technical = technicalSummary(data?.geoSignals);
-  console.log(`AICW_GEOX_RESULT:${JSON.stringify({ domain, brand, questions, report_questions: written.questions, overall: score.overall, perEngine, breakdown: score.breakdown, technical })}`);
+  console.log(`AICW_MENTIONTALLY_RESULT:${JSON.stringify({ domain, brand, questions, report_questions: written.questions, overall: score.overall, perEngine, breakdown: score.breakdown, technical })}`);
 }
 
 main().catch(error => fail(error?.message ?? String(error)));

@@ -1,10 +1,10 @@
 /**
  * The $9 repair report (geox.md 2.0.3), rendered from `repair` in the aggregated compiled data
- * (src/utils/geox-repair.ts). Everything that comes from a site or an answer is escaped. Counts are
+ * (src/utils/mentiontally-repair.ts). Everything that comes from a site or an answer is escaped. Counts are
  * "X of Y": no percentages, no list positions, no share of voice.
  */
 import { esc } from './report-score.js';
-import { GROUPS, Group, RepairData } from './geox-repair.js';
+import { GROUPS, Group, RepairData } from './mentiontally-repair.js';
 
 const GREEN = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200';
 const AMBER = 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200';
@@ -173,11 +173,11 @@ export function generateRepairHtml(repair: RepairData): string {
                 ${check('llms.txt', t.llmsTxt === null ? 'could not check' : t.llmsTxt ? 'present' : 'none (optional: no study has tied it to AI citations)')}
             </ul>`;
   const fileBlocks = repair.files.map(f => `
-            <details class="geox-block mt-4 rounded-lg border border-gray-200 dark:border-gray-700" open>
+            <details class="mentiontally-block mt-4 rounded-lg border border-gray-200 dark:border-gray-700" open>
                 <summary class="cursor-pointer px-4 py-3 font-semibold text-gray-900 dark:text-white">${esc(f.title)} <span class="font-normal text-gray-500">(${esc(f.filename)})</span></summary>
                 <div class="px-4 pb-4">
                     ${muted(esc(f.note))}
-                    <button type="button" onclick="geoxCopyBlock(this)" class="my-2 px-3 py-1.5 text-xs font-semibold rounded-md border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 bg-white dark:bg-gray-800 hover:bg-indigo-50 dark:hover:bg-indigo-950">Copy</button>
+                    <button type="button" onclick="mentiontallyCopyBlock(this)" class="my-2 px-3 py-1.5 text-xs font-semibold rounded-md border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 bg-white dark:bg-gray-800 hover:bg-indigo-50 dark:hover:bg-indigo-950">Copy</button>
                     <pre class="overflow-x-auto text-xs leading-relaxed p-3 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 whitespace-pre-wrap">${esc(f.content)}</pre>
                 </div>
             </details>`).join('');
@@ -250,8 +250,8 @@ export function generateRepairHtml(repair: RepairData): string {
 
   return `${summary}${results}${actions}${rivals}${beat}${sources}${contact}${files}${recheck}${answers}
         <script>
-        window.geoxCopyBlock = window.geoxCopyBlock || function (btn) {
-            var block = btn.closest('.geox-block');
+        window.mentiontallyCopyBlock = window.mentiontallyCopyBlock || function (btn) {
+            var block = btn.closest('.mentiontally-block');
             var pre = block && block.querySelector('pre');
             if (!pre) return;
             var text = pre.innerText;

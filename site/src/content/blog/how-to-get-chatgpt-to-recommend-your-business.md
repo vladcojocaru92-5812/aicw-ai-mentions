@@ -33,7 +33,7 @@ Two things decide whether you make that shortlist:
 - **Explicit facts on your own site.** If a buyer asks for weekend hours, an allergen-safe kitchen or a fixed monthly fee, and your page only says *"Quality service you can trust,"* ChatGPT has nothing verifiable to quote.
 - **Third-party agreement.** ChatGPT cross-checks directories, review sites and local articles to confirm that other sources describe the same business, location and services.
 
-Those same signals drive whether you are named at all, how early you appear in the list, how consistently different assistants mention you, and whether links go to your own site instead of a directory (see [how GEOX calculates your AI visibility score](/methodology/)).
+Those same signals drive whether you are named at all, how early you appear in the list, how consistently different assistants mention you, and whether links go to your own site instead of a directory (see [how MentionTally calculates your AI visibility score](/methodology/)).
 
 <figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Six steps to get ChatGPT to recommend your small business">
@@ -147,7 +147,7 @@ Skip two common distractions while you wait:
 
 ## See which fixes your site actually needs
 
-You do not need to guess which of these six steps is holding you back. The free GEOX visibility check asks AI assistants the questions a buyer in your category would ask, checks your homepage technical setup (`robots.txt` crawler blocks, sitemap, structured data and optional `llms.txt`), and shows your deterministic 0 to 100 score on the results page with no email or account required.
+You do not need to guess which of these six steps is holding you back. The free MentionTally visibility check asks AI assistants the questions a buyer in your category would ask, checks your homepage technical setup (`robots.txt` crawler blocks, sitemap, structured data and optional `llms.txt`), and shows your deterministic 0 to 100 score on the results page with no email or account required.
 
 If your score is low, the **$9 one-time repair report** opens the six buyer questions, full AI answers and cited pages behind your score, checks whether the phone, email and website in those answers match your site, lists prioritized fixes with their evidence, and includes paste-ready `robots.txt` rules and structured data where your site needs them. Because scans run through model APIs, a buyer's signed-in chat can still differ, and the report gives you the exact questions to re-check after publishing.
 

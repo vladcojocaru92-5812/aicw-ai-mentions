@@ -102,7 +102,7 @@ Note the date you finished updating your site and directories, wait two to four 
 
 ## Check your contact details across AI answers at once
 
-Inaccurate phone numbers and URLs often surface inside unbranded buyer prompts you would never think to test by hand. Start with the free GEOX visibility check to see your deterministic 0 to 100 score and check whether your site blocks AI crawlers (no email or account required).
+Inaccurate phone numbers and URLs often surface inside unbranded buyer prompts you would never think to test by hand. Start with the free MentionTally visibility check to see your deterministic 0 to 100 score and check whether your site blocks AI crawlers (no email or account required).
 
 When you want to verify what AI assistants actually print for your business, the **$9 one-time repair report** collects full answers across six buyer questions, checks the phone number, email address and website URL returned in those answers against your own website, and lists every cited URL behind the scan so you know the exact page to edit. Because scans run through model APIs, a buyer's signed-in chat can differ, and the report includes every question to re-test after publishing.
 

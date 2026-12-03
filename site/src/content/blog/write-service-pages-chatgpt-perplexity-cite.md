@@ -144,7 +144,7 @@ Also add a short visible `"Updated [Month Year]"` line whenever you refresh seas
 
 You do not need to rewrite every page on your site at once. Start with the specific buyer questions where AI assistants skip you today and fix those pages first.
 
-Run the free GEOX visibility check to see your deterministic 0 to 100 score from real buyer questions asked to AI assistants, along with a quick homepage technical check (no email or account required). When you want the exact writing brief, the **$9 one-time repair report** shows every missed buyer question and full answer behind your score, lists the competitor pages and directories cited instead of you, points to the page on your site to edit first, and includes paste-ready FAQ JSON-LD templates with your scanned questions (leaving deliberate `TODO` slots so you fill in only true business facts). You pay once, keep the report, and use the included buyer questions to check your progress after publishing.
+Run the free MentionTally visibility check to see your deterministic 0 to 100 score from real buyer questions asked to AI assistants, along with a quick homepage technical check (no email or account required). When you want the exact writing brief, the **$9 one-time repair report** shows every missed buyer question and full answer behind your score, lists the competitor pages and directories cited instead of you, points to the page on your site to edit first, and includes paste-ready FAQ JSON-LD templates with your scanned questions (leaving deliberate `TODO` slots so you fill in only true business facts). You pay once, keep the report, and use the included buyer questions to check your progress after publishing.
 
 <p class="actions">
 <a class="btn" href="/#check">Get my free score</a>

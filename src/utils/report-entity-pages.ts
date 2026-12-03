@@ -184,7 +184,7 @@ function buildJsonLd(
       "datePublished": meta.reportDate,
       "isPartOf": {
         "@type": "WebSite",
-        "name": "GEOX",
+        "name": "MentionTally",
         "url": "/"
       },
       "mainEntity": { "@id": `${absoluteCanonicalUrl}#entity` }
@@ -808,7 +808,7 @@ function generateEntityIntroHtml(
     introText += ` when they were asked the following ${questions.length} question${questions.length !== 1 ? 's' : ''}: ${questionsText}`;
   }
 
-  introText += ` on <strong>${formattedDate}</strong> by <a href="/" class="text-indigo-600 hover:underline">GEOX</a>.`;
+  introText += ` on <strong>${formattedDate}</strong> by <a href="/" class="text-indigo-600 hover:underline">MentionTally</a>.`;
 
   return `
         <section class="entity-intro bg-white dark:bg-gray-800 rounded-lg shadow p-5 mb-4">

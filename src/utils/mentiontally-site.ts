@@ -2,7 +2,7 @@ import { robotsAllows } from './geo-signals.js';
 import { lookup } from 'dns/promises';
 
 /**
- * Shared by the GEOX commands (geox-free-check, geox-repair-report): the domain guard, the site
+ * Shared by the MentionTally commands (mentiontally-free-check, mentiontally-repair-report): the domain guard, the site
  * reader the repair report compares AI answers with, and one JSON call to OpenRouter.
  */
 
@@ -53,7 +53,7 @@ export interface SiteFacts {
   links: string[];
 }
 
-const UA = 'Mozilla/5.0 (compatible; GEOX visibility check)';
+const UA = 'Mozilla/5.0 (compatible; MentionTally visibility check)';
 const MAX_PAGE_CHARS = 500_000;
 // Per page, not in total: a long homepage must not push the services page out of what the checks see.
 const MAX_PAGE_TEXT = 15_000;

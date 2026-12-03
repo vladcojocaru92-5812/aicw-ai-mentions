@@ -1,5 +1,5 @@
 ---
-name: GEOX
+name: MentionTally
 description: "Free AI visibility check for small businesses: a white page in a hairline frame, one committed green, and the score drawn as 100 hex pixels that a diagonal scan lights."
 colors:
   bg: "#ffffff"
@@ -157,13 +157,13 @@ components:
     rounded: "{rounded.month}"
 ---
 
-# Design System: GEOX
+# Design System: MentionTally
 
 ## Overview
 
 **Creative North Star: "A Score You Can Count"**
 
-GEOX draws a business's AI visibility as 100 hex pixels in a ten-by-ten grid, one per point. The earned ones are lit in Text Green and the rest stay a pale idle green-gray; on the landing the example's 41 lit pixels also draw its digits, 41. When the figure scrolls into view, a diagonal scan sweeps it once from the top-left corner and leaves the score lit. The figure sits straight on the white page, with no card or colored panel around it. Everything else exists to keep that mechanism legible: a white page, a content column held between two full-height hairlines, rules that meet the frame in small plus marks, cards with one hairline and 12px corners, and behind it all a floor of tiny pale hex tiles laid outward from the first screen's bottom-right corner and rising from the footer, thinning as they go. The score and the floor share one shape at two scales: the floor is texture, the pixels are the count.
+MentionTally draws a business's AI visibility as 100 hex pixels in a ten-by-ten grid, one per point. The earned ones are lit in Text Green and the rest stay a pale idle green-gray; on the landing the example's 41 lit pixels also draw its digits, 41. When the figure scrolls into view, a diagonal scan sweeps it once from the top-left corner and leaves the score lit. The figure sits straight on the white page, with no card or colored panel around it. Everything else exists to keep that mechanism legible: a white page, a content column held between two full-height hairlines, rules that meet the frame in small plus marks, cards with one hairline and 12px corners, and behind it all a floor of tiny pale hex tiles laid outward from the first screen's bottom-right corner and rising from the footer, thinning as they go. The score and the floor share one shape at two scales: the floor is texture, the pixels are the count.
 
 The green is committed, not sprinkled. Its solid blocks are the primary buttons and the $9 stub on the repair ticket; beyond those it rings the featured price, and its darker Text Green lights the earned pixels and carries the second tone of each two-tone headline. The rest is near-black ink on white, sage-gray secondary text and hairlines. Density is calm: sections breathe at 112px, cards are few, surfaces are flat with one soft lift.
 
@@ -309,7 +309,7 @@ Solid, unfussy, sized for a thumb.
 - **Layout:** website and email side by side in the form card, 14px apart, then the button with its one-line promise 6px below it in 14px Sage Gray; one column on phones, with the button full width.
 
 ### Navigation
-- **Masthead:** wordmark left (2×2 square mark plus "GEOX"); right, "Blog" and "Pricing" in 15px Sage Gray that turn ink on hover or when current, then the green masthead button "Free check". 28px between items, 14px on phones.
+- **Masthead:** wordmark left (2×2 square mark plus "MentionTally"); right, "Blog" and "Pricing" in 15px Sage Gray that turn ink on hover or when current, then the green masthead button "Free check". 28px between items, 14px on phones.
 - **Footer:** the same links in ink (underlined on hover) followed by plain facts in Sage Gray, centered at 13px with 24px between items.
 
 ### Score Matrix (signature)
@@ -334,7 +334,7 @@ A buyer's question and what the model answered. A Hairline-bordered white card (
 Twelve cells in one Hairline-ruled block (1px gaps over a Hairline background, 12px outer corners, the Lift). Each cell centers a 52px Hairline-bordered square (10px corners) holding the model's mark at 26px in ink (Lobe Icons, MIT, monochrome via currentColor), then the name in 15px 500.
 
 ### Year Figure
-"No subscription" drawn as two rows of 12 squares, one per month, on a white card: the monthly tracker fills all twelve, the GEOX report fills one. Paid months are Green-Black Ink, unpaid months Hairline, 3px corners, 5px gaps; a month-initial axis in 11px Sage Gray runs below. This is the one counted figure whose filled cells are not green, by rule: they count charges, not points.
+"No subscription" drawn as two rows of 12 squares, one per month, on a white card: the monthly tracker fills all twelve, the MentionTally report fills one. Paid months are Green-Black Ink, unpaid months Hairline, 3px corners, 5px gaps; a month-initial axis in 11px Sage Gray runs below. This is the one counted figure whose filled cells are not green, by rule: they count charges, not points.
 
 ### FAQ
 Rows divided by Hairline, 64px minimum height, question in 18px 500 with a 22px Text Green plus that rotates 45° to an × when open (0.25s). The answer is 16px Sage Gray, max 62ch. Native details/summary, no script.
@@ -349,7 +349,7 @@ Rows divided by Hairline, 64px minimum height, question in 18px 500 with a 22px 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep all styling in `site/src/styles/geox.css`, the single stylesheet, imported once by the base layout. Inline style is allowed only for a dynamic custom property (each score pixel's scan delay `--delay`).
+- **Do** keep all styling in `site/src/styles/mentiontally.css`, the single stylesheet, imported once by the base layout. Inline style is allowed only for a dynamic custom property (each score pixel's scan delay `--delay`).
 - **Do** draw the score as 100 hex pixels, ten by ten, straight on the white page, lit pixels in Text Green (#0b6b3a) and the rest in Idle Pixel (#d3dfd7).
 - **Do** keep solid green blocks to the buttons and the $9 stub, and use Text Green (#0b6b3a) for any green that must be read on white.
 - **Do** fill paid months in the year figure with ink (#0b0f0c), never green: those squares count charges, not points.

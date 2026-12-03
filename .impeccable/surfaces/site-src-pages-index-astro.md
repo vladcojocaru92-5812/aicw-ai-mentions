@@ -5,9 +5,9 @@ primary_target: "site/src/pages/index.astro"
 related_targets: ["site/src/pages/thanks.astro"]
 ---
 
-# GEOX landing (site/src/pages/index.astro)
+# MentionTally landing (site/src/pages/index.astro)
 
-Mode: Persuade. Visitor: a small business owner on a laptop or phone, checking whether AI recommends them. Action: leave website + email for the free score. Proof: a labeled illustrative example (Maple & Main Bakery, 41/100 Weak; missing from an example answer). The owner asked not to show Praxio or any real client. Copy: landing/landing-copy.txt, with the email form and "within a few hours" line. Payments not live: $9/$19 buttons lead to the same request form. Spec: docs/superpowers/specs/2026-12-02-geox-redesign-design.md.
+Mode: Persuade. Visitor: a small business owner on a laptop or phone, checking whether AI recommends them. Action: leave website + email for the free score. Proof: a labeled illustrative example (Maple & Main Bakery, 41/100 Weak; missing from an example answer). The owner asked not to show Praxio or any real client. Copy: landing/landing-copy.txt, with the email form and "within a few hours" line. Payments not live: $9/$19 buttons lead to the same request form. Spec: docs/superpowers/specs/2026-12-02-mentiontally-redesign-design.md.
 
 ## Direction contract
 

@@ -2,7 +2,7 @@
 title: "Do Small Businesses Need llms.txt for AI Search? The Honest Answer"
 seoTitle: "Do Small Businesses Need llms.txt for AI Search?"
 description: "Honest evidence on llms.txt for small businesses: what the file was built for, what Google, OpenAI and Perplexity actually use, and what to fix instead."
-seoDescription: "Honest evidence on llms.txt for small businesses: what Google, OpenAI and Perplexity actually use, why GEOX weights it at 0%, and what to fix first."
+seoDescription: "Honest evidence on llms.txt for small businesses: what Google, OpenAI and Perplexity actually use, why MentionTally weights it at 0%, and what to fix first."
 published: 2026-12-03
 faq:
   - q: "Does ChatGPT or Google require an llms.txt file?"
@@ -46,18 +46,18 @@ When you cut through agency blog claims and check the primary vendor documentati
 
 Why do pitch decks still point out that major AI companies publish `llms.txt` on their own domains? Because those companies run large developer API documentation sites. Publishing an `/llms.txt` index on a developer docs subdomain so coding tools can look up API endpoints is completely different from an AI search engine using `/llms.txt` to decide which plumber in your town to recommend to a homeowner.
 
-## Why GEOX checks for llms.txt and gives it 0% score weight
+## Why MentionTally checks for llms.txt and gives it 0% score weight
 
-If you run a free GEOX check on your domain, you will notice that the homepage technical check reports four quick facts: AI crawlers blocked in `robots.txt`, your sitemap, structured data on your homepage, and **`llms.txt (optional)`**.
+If you run a free MentionTally check on your domain, you will notice that the homepage technical check reports four quick facts: AI crawlers blocked in `robots.txt`, your sitemap, structured data on your homepage, and **`llms.txt (optional)`**.
 
-That `(optional)` label is deliberate. Look at [the four weighted parts that actually make up a GEOX score](/methodology/):
+That `(optional)` label is deliberate. Look at [the four weighted parts that actually make up a MentionTally score](/methodology/):
 
 1. **Mentions vs. top brand (35%)**
 2. **Appearance position (25%)**
 3. **Engine coverage (20%)**
 4. **Cited sources vs. top brand (20%)**
 
-Those four parts add up to 100%. Having or missing `/llms.txt` adds **zero points** to your visibility score. Even GEOX's own site generates an `/llms.txt` file automatically because the site is built from Markdown content collections and takes zero ongoing effort to keep synced, yet we still mark it optional for small business owners. We display it in the homepage technical check only because so many owners arrive after seeing a scary "missing `llms.txt`" error in another scanner and want to know whether they have one and whether it actually matters.
+Those four parts add up to 100%. Having or missing `/llms.txt` adds **zero points** to your visibility score. Even MentionTally's own site generates an `/llms.txt` file automatically because the site is built from Markdown content collections and takes zero ongoing effort to keep synced, yet we still mark it optional for small business owners. We display it in the homepage technical check only because so many owners arrive after seeing a scary "missing `llms.txt`" error in another scanner and want to know whether they have one and whether it actually matters.
 
 Passing a neat technical checklist feels productive, which is why some audits highlight quick-fix files like `llms.txt`. For a fuller breakdown of how technical checklists differ from real buyer answers, see [why passing a technical checklist does not guarantee AI recommendations](/compare/semrush-ai-visibility/).
 
@@ -118,7 +118,7 @@ Work down that table in order:
 
 ## Check what actually holds your site back
 
-Before changing any file on your domain, see whether AI assistants already recommend you when a buyer describes a need in your category. The free GEOX check asks AI assistants unbranded buyer questions, calculates your deterministic score from 0 to 100, and runs a homepage technical check that tests for blocked AI crawlers in `robots.txt`, your sitemap, homepage structured data and `llms.txt (optional)`. No email or account is needed.
+Before changing any file on your domain, see whether AI assistants already recommend you when a buyer describes a need in your category. The free MentionTally check asks AI assistants unbranded buyer questions, calculates your deterministic score from 0 to 100, and runs a homepage technical check that tests for blocked AI crawlers in `robots.txt`, your sitemap, homepage structured data and `llms.txt (optional)`. No email or account is needed.
 
 If your score shows a real gap, the **$9 one-time repair report** reveals the buyer questions, full answers, every cited page, contact-detail mismatches, prioritised fixes with evidence, and paste-ready `robots.txt` and JSON-LD files matched to what your site actually needs. You pay once, with no subscription and no dashboard.
 

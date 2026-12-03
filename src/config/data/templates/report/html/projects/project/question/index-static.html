@@ -6,25 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <title>{{REPORT_TITLE}} | GEOX</title>
+    <title>{{REPORT_TITLE}} | MentionTally</title>
     <meta name="description" content="AI mentions report for {{PROJECT_NAME}}: {{ENTITY_COUNT}} mentions detected across {{BOT_COUNT}} AI models including ChatGPT, Gemini, Claude, Perplexity.">
     <meta name="keywords" content="AI mentions, AI recommendations, brand visibility, ChatGPT mentions, Gemini, Claude, Perplexity">
-    <meta name="author" content="GEOX">
+    <meta name="author" content="MentionTally">
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="{{REPORT_TITLE}} | GEOX">
+    <meta property="og:title" content="{{REPORT_TITLE}} | MentionTally">
     <meta property="og:description" content="{{ENTITY_COUNT}} mentions detected across {{BOT_COUNT}} AI models. View share of voice, cited links, and link domains.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="{{CANONICAL_URL}}">
-    <meta property="og:site_name" content="GEOX">
+    <meta property="og:site_name" content="MentionTally">
     <meta property="og:locale" content="en_US">
     <meta property="article:published_time" content="{{REPORT_DATE_ISO}}">
-    <meta property="article:author" content="GEOX">
+    <meta property="article:author" content="MentionTally">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{REPORT_TITLE}} | GEOX">
+    <meta name="twitter:title" content="{{REPORT_TITLE}} | MentionTally">
     <meta name="twitter:description" content="{{ENTITY_COUNT}} mentions detected across {{BOT_COUNT}} AI models.">
 
     <!-- Canonical URL -->
@@ -571,9 +571,9 @@
         <div class="container mx-auto px-4 py-3">
             <!-- Mobile Header -->
             <div class="md:hidden flex flex-col items-center justify-center w-full space-y-2">
-                <a href="/" title="Go to GEOX"
+                <a href="/" title="Go to MentionTally"
                    class="flex flex-col items-center leading-none text-gray-900 dark:text-white hover:opacity-80 transition-opacity">
-                    <span class="text-2xl font-bold tracking-tight">GEOX</span>
+                    <span class="text-2xl font-bold tracking-tight">MentionTally</span>
                 </a>
                 <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
                     AI Mentions, Links & Domains Report for <strong class="text-gray-900 dark:text-white">{{PROJECT_NAME}}</strong>
@@ -583,9 +583,9 @@
             <!-- Desktop Header -->
             <div class="hidden md:flex flex-row items-center justify-between w-full">
                 <div class="flex flex-col">
-                    <a href="/" title="Go to GEOX"
+                    <a href="/" title="Go to MentionTally"
                        class="flex flex-col leading-none text-gray-900 dark:text-white hover:opacity-80 transition-opacity">
-                        <span class="text-3xl font-bold tracking-tight">GEOX</span>
+                        <span class="text-3xl font-bold tracking-tight">MentionTally</span>
                     </a>
                     <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
                         AI Mentions, Links & Domains Report for <strong class="text-gray-900 dark:text-white">{{PROJECT_NAME}}</strong>
@@ -610,16 +610,16 @@
 {{STATIC_METRICS_HTML}}
         </div>
 
-        <!-- GEOX: AI Visibility Score (omitted when the compiled data has no score) -->
+        <!-- MentionTally: AI Visibility Score (omitted when the compiled data has no score) -->
 {{STATIC_SCORE_HTML}}
 
-        <!-- GEOX: repair report (9 USD); when present, metrics, score and intro are left out -->
+        <!-- MentionTally: repair report (9 USD); when present, metrics, score and intro are left out -->
 {{STATIC_SOLUTION_HTML}}
 
         <!-- About This Report (SEO Introduction) -->
 {{STATIC_INTRO_HTML}}
 
-        <!-- GEOX:RAW_TABLES (left out of the repair report: share of voice, positions, percentages) -->
+        <!-- MENTIONTALLY:RAW_TABLES (left out of the repair report: share of voice, positions, percentages) -->
         <!-- Tab Navigation -->
         <div class="flex flex-wrap gap-4 mb-6 border-b border-gray-200 dark:border-gray-700">
             <button class="tab-btn active px-4 py-2 font-medium" data-target="panel-brands" onclick="switchTab(this)">
@@ -645,7 +645,7 @@
                         People, organizations, products, and brands mentioned by AI models, ranked by share of voice
                     </p>
                 </div>
-                <button type="button" onclick="exportTableToCSV('table-mentions', 'geox_mentions_{{PROJECT_NAME_SLUG}}.csv')"
+                <button type="button" onclick="exportTableToCSV('table-mentions', 'mentiontally_mentions_{{PROJECT_NAME_SLUG}}.csv')"
                     class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
                     <i class="fas fa-download"></i>
                     <span>Export CSV</span>
@@ -681,7 +681,7 @@
                         Individual cited URLs, ranked by share of voice
                     </p>
                 </div>
-                <button type="button" onclick="exportTableToCSV('table-links', 'geox_links_{{PROJECT_NAME_SLUG}}.csv')"
+                <button type="button" onclick="exportTableToCSV('table-links', 'mentiontally_links_{{PROJECT_NAME_SLUG}}.csv')"
                     class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
                     <i class="fas fa-download"></i>
                     <span>Export CSV</span>
@@ -717,7 +717,7 @@
                         Domains grouped from cited URLs, ranked by share of voice
                     </p>
                 </div>
-                <button type="button" onclick="exportTableToCSV('table-domains', 'geox_link-domains_{{PROJECT_NAME_SLUG}}.csv')"
+                <button type="button" onclick="exportTableToCSV('table-domains', 'mentiontally_link-domains_{{PROJECT_NAME_SLUG}}.csv')"
                     class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
                     <i class="fas fa-download"></i>
                     <span>Export CSV</span>
@@ -745,9 +745,9 @@
         <noscript>
             <style>#panel-links, #panel-domains { display: block !important; }</style>
         </noscript>
-        <!-- /GEOX:RAW_TABLES -->
+        <!-- /MENTIONTALLY:RAW_TABLES -->
 
-        <!-- GEOX: Beat Them battlecards (19 USD) -->
+        <!-- MentionTally: Beat Them battlecards (19 USD) -->
 {{STATIC_BATTLECARDS_HTML}}
 
         <!-- Question Links Footer (for per-question reports only) -->
@@ -764,7 +764,7 @@
             <!-- Brand + CTA Row -->
             <div class="flex flex-col md:flex-row gap-8 items-start md:items-center justify-between mb-8">
                 <div>
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">GEOX</h3>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">MentionTally</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400">AI visibility reports</p>
                 </div>
             </div>
@@ -772,7 +772,7 @@
             <!-- Copyright + Meta -->
             <div class="pt-6 border-t border-gray-200 dark:border-gray-700">
                 <p class="text-sm text-gray-600 dark:text-gray-400">
-                    &copy; <span id="currentYear"></span> GEOX.
+                    &copy; <span id="currentYear"></span> MentionTally.
                 </p>
                 <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">
                     Generated on {{REPORT_CREATED_AT_DATETIME}} | Engine v{{REPORT_ENGINE_VERSION}}
@@ -782,11 +782,11 @@
             <!-- Disclaimer -->
             <p class="text-xs text-gray-500 dark:text-gray-500 mt-6 leading-relaxed">
                 DISCLAIMER: Intellectual Property Notice: All organizations and company names, trademarks, registered trademarks, service marks, logos, brand names, trade dress, and other intellectual property displayed in this report remain the sole property of their respective owners. Use of these marks does not imply any affiliation with, sponsorship by, or endorsement from the trademark holders. Any references to third-party trademarks are made solely for identification and informational purposes.
-No Endorsement: The inclusion of any third-party content, data, links, references, or mentions in this report does not constitute, and should not be construed as, an endorsement, recommendation, or approval by GEOX of any product, service, company, organization, or viewpoint. Similarly, the absence of any entity from this report should not be interpreted as a negative assessment.
-Accuracy and Reliability: GEOX makes no representations, warranties, or guarantees—express or implied—regarding the accuracy, completeness, reliability, timeliness, or suitability of any information contained in this report. The data presented herein is derived from automated analysis of artificial intelligence systems and publicly available sources, which may contain errors, omissions, or inaccuracies. AI-generated content and responses are subject to change without notice and may vary based on numerous factors beyond our control.
-Limitation of Liability: To the fullest extent permitted by applicable law, GEOX, its affiliates, officers, directors, employees, agents, and licensors shall not be liable for any direct, indirect, incidental, special, consequential, punitive, or exemplary damages arising from or related to the use of, reliance upon, or inability to use any information contained in this report, even if advised of the possibility of such damages.
+No Endorsement: The inclusion of any third-party content, data, links, references, or mentions in this report does not constitute, and should not be construed as, an endorsement, recommendation, or approval by MentionTally of any product, service, company, organization, or viewpoint. Similarly, the absence of any entity from this report should not be interpreted as a negative assessment.
+Accuracy and Reliability: MentionTally makes no representations, warranties, or guarantees—express or implied—regarding the accuracy, completeness, reliability, timeliness, or suitability of any information contained in this report. The data presented herein is derived from automated analysis of artificial intelligence systems and publicly available sources, which may contain errors, omissions, or inaccuracies. AI-generated content and responses are subject to change without notice and may vary based on numerous factors beyond our control.
+Limitation of Liability: To the fullest extent permitted by applicable law, MentionTally, its affiliates, officers, directors, employees, agents, and licensors shall not be liable for any direct, indirect, incidental, special, consequential, punitive, or exemplary damages arising from or related to the use of, reliance upon, or inability to use any information contained in this report, even if advised of the possibility of such damages.
 No Professional Advice: The information provided in this report is for general informational and research purposes only and does not constitute legal, financial, business, marketing, or other professional advice. Users should consult qualified professionals before making any decisions based on the information contained herein.
-Third-Party Data Sources: This report may contain information obtained from or generated by third-party artificial intelligence platforms and other external sources. GEOX does not control, verify, or guarantee the content produced by such third parties and assumes no responsibility for their accuracy, policies, or practices.
+Third-Party Data Sources: This report may contain information obtained from or generated by third-party artificial intelligence platforms and other external sources. MentionTally does not control, verify, or guarantee the content produced by such third parties and assumes no responsibility for their accuracy, policies, or practices.
 Fair Use and Research Purpose: This report is provided for informational, research, and analytical purposes. Any data or analysis presented is intended to provide market insights and should not be used as the sole basis for business, investment, or strategic decisions.
 Modifications: Information in this report reflects data available at the time of generation. The report generator may change over time; regenerate reports after updating the software if you want the latest report format.
 Governing Law: This disclaimer shall be governed by and construed in accordance with applicable laws, without regard to conflicts of law principles.
@@ -855,7 +855,7 @@ By accessing or using this report, you acknowledge that you have read, understoo
             });
 
             csvRows.push('', '');
-            csvRows.push(csvCell('Created with GEOX'));
+            csvRows.push(csvCell('Created with MentionTally'));
             var csv = csvRows.join('\n');
 
             var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

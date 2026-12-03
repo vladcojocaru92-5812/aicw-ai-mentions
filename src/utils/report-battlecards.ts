@@ -1,5 +1,5 @@
 /**
- * GEOX "Beat Them" section (19 USD tier): battlecards for 1-3 competitors taken
+ * MentionTally "Beat Them" section (19 USD tier): battlecards for 1-3 competitors taken
  * from the same scan - side-by-side metrics, strengths and weaknesses derived
  * from those metrics, and a battle plan tied to the measured gaps.
  * Pattern adapted from danishashko/geo-aeo-tracker (MIT) competitor battlecards.
@@ -190,7 +190,7 @@ function cardHtml(card: Battlecard): string {
                 </div>` : '';
 
   return `
-            <article class="geox-battlecard mt-6 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+            <article class="mentiontally-battlecard mt-6 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white">${esc(you.name || 'You')} vs ${esc(competitor.name)}</h3>
                 <div class="overflow-x-auto mt-3">
                     <table class="w-full text-sm">
@@ -230,14 +230,14 @@ export function generateBattlecardsHtml(ctx: SolutionContext): string {
 
   if (competitors.length === 0) {
     return `
-        <section id="geox-beat" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-8">${header}
+        <section id="mentiontally-beat" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-8">${header}
             <p class="text-sm text-gray-700 dark:text-gray-300">No competitor mentions were recorded in this scan, so there is nothing to compare yet. Re-run the scan with competitor brands included to unlock the head-to-head teardown.</p>
         </section>`;
   }
 
   const cards = competitors.map(brand => cardHtml(buildBattlecard(ctx, brand))).join('');
   return `
-        <section id="geox-beat" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-8">${header}
+        <section id="mentiontally-beat" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-8">${header}
             <p class="text-sm text-gray-600 dark:text-gray-400">Head-to-head against ${competitors.length} competitor${competitors.length === 1 ? '' : 's'} from the same scan. Every strength, weakness and action below is derived from the measured answers, not from opinion.</p>${cards}
             <p class="mt-6 text-xs text-gray-500 dark:text-gray-400">A starting point, not a guarantee that you will outrank them. Answers were collected through provider APIs, which can differ from the signed-in consumer product.</p>
         </section>`;

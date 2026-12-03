@@ -27,7 +27,7 @@ test('main report tabs are ordered mentions, links, link domains', () => {
   assert.ok(linksIndex < domainsIndex, 'Links should be before Link Domains');
   assert.doesNotMatch(template, />Sources</);
   assert.match(template, /panel-domains/);
-  assert.match(template, /geox_link-domains_/);
+  assert.match(template, /mentiontally_link-domains_/);
   assert.match(template, /data-table-model-select/);
   assert.match(template, /All models/);
   assert.match(template, /setTableModelFilter/);
@@ -45,14 +45,14 @@ test('main report tabs are ordered mentions, links, link domains', () => {
   assert.match(template, /REPORT_QUESTIONS_JSON/);
   assert.match(template, /answer-response-markdown/);
   assert.match(template, /setAnswerTab/);
-  assert.match(template, /Created with GEOX/);
+  assert.match(template, /Created with MentionTally/);
   assert.match(reportGenerator, /truncateMiddle/);
   assert.match(reportGenerator, /data-export-value/);
   assert.doesNotMatch(template, /View all categories/);
   assert.doesNotMatch(template, /github\.com\/aichatwatch\/aicw-ai-mentions/);
 });
 
-test('customer-facing report templates carry GEOX branding and no upstream links', () => {
+test('customer-facing report templates carry MentionTally branding and no upstream links', () => {
   const templateFiles = [
     'src/config/data/templates/report/html/projects/project/question/index-static.html',
     'src/config/data/templates/report/html/projects/project/question/mention/mention-page.html',
@@ -62,7 +62,7 @@ test('customer-facing report templates carry GEOX branding and no upstream links
   for (const file of templateFiles) {
     const template = readFileSync(path.join(process.cwd(), file), 'utf8');
     assert.doesNotMatch(template, /aichatwatch\.com|AICW AI Mentions|AI Chat Watch/, file);
-    assert.match(template, /GEOX/, file);
+    assert.match(template, /MentionTally/, file);
     assert.match(template, /<meta name="robots" content="noindex, nofollow">/, file);
   }
 });

@@ -1,5 +1,5 @@
 {
-  "name": "GEOX repair report",
+  "name": "MentionTally repair report",
   "description": "Paid repair report (geox.md 2.0.3): GPT-5.4 Nano with search, Perplexity Sonar and Gemini 3 Flash with search, one run each. Entity extraction on gpt-4o-mini.",
   "models": {
     "get_answer": [

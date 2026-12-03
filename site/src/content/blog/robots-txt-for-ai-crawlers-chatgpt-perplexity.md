@@ -144,7 +144,7 @@ Run three quick checks in order:
 
 1. **Open your live `robots.txt` in a private browser window.** Visit `https://yourdomain.com/robots.txt` directly rather than trusting a CMS screen. Search the page for `# BEGIN Cloudflare Managed Content`, `Disallow`, `OAI-SearchBot`, `PerplexityBot` and `Google-Extended`.
 2. **Check your CDN and security plugins.** Review Cloudflare's AI Crawl Control policies and any WordPress security plugin toggle labeled "Block AI bots" that fails to separate search crawlers from training scrapers.
-3. **Run a free homepage technical check.** Enter your domain on [the GEOX home page](/#check). Alongside your 0 to 100 visibility score, the results page checks your live `robots.txt` for blocked AI crawlers, plus your sitemap, homepage structured data and `llms.txt (optional)`.
+3. **Run a free homepage technical check.** Enter your domain on [the MentionTally home page](/#check). Alongside your 0 to 100 visibility score, the results page checks your live `robots.txt` for blocked AI crawlers, plus your sitemap, homepage structured data and `llms.txt (optional)`.
 
 Wait before re-testing AI answers. [OpenAI](https://platform.openai.com/docs/bots) and [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) document that `robots.txt` changes take around 24 hours to register, and re-indexing takes longer. If you already use an SEO suite, see our comparison on [technical AI readiness crawls vs. buyer-answer checks](/compare/semrush-ai-visibility/).
 
@@ -158,7 +158,7 @@ Wait before re-testing AI answers. [OpenAI](https://platform.openai.com/docs/bot
 
 ## Check your robots.txt and AI visibility score in one scan
 
-The free GEOX check asks AI assistants the questions a buyer in your category would ask, calculates a deterministic score from 0 to 100 (see [how GEOX calculates your score](/methodology/)), and runs a homepage technical check listing any AI crawlers blocked in `robots.txt`. No email or account is needed.
+The free MentionTally check asks AI assistants the questions a buyer in your category would ask, calculates a deterministic score from 0 to 100 (see [how MentionTally calculates your score](/methodology/)), and runs a homepage technical check listing any AI crawlers blocked in `robots.txt`. No email or account is needed.
 
 If bots are blocked or your score is low, the **$9 one-time repair report** includes the buyer questions, full answers, cited pages, prioritised fixes with evidence, and paste-ready `robots.txt` lines and JSON-LD files where your site needs them. No subscription and no dashboard. Because scans run through APIs rather than a signed-in buyer's app, treat the report as an editing starting point and re-test after publishing.
 

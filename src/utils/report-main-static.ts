@@ -890,7 +890,7 @@ function buildJsonLd(
 ): string {
   // Build rich description for Dataset (plain text, no HTML)
   const botNamesText = meta.botNames.slice(0, 5).join(', ') + (meta.botNames.length > 5 ? ', and more' : '');
-  const richDescription = `This report was generated for entity mentions and citations about ${meta.projectName} in answers from ${meta.botsCount} AI models (namely: ${botNamesText}). AI models were asked the following questions: ${meta.questionsList}. ${meta.brandsCount} mentions and ${meta.domainsCount} link domains were detected. Top mentions detected are: ${meta.topBrandsList}. This report was generated on ${meta.formattedDate} by GEOX.`;
+  const richDescription = `This report was generated for entity mentions and citations about ${meta.projectName} in answers from ${meta.botsCount} AI models (namely: ${botNamesText}). AI models were asked the following questions: ${meta.questionsList}. ${meta.brandsCount} mentions and ${meta.domainsCount} link domains were detected. Top mentions detected are: ${meta.topBrandsList}. This report was generated on ${meta.formattedDate} by MentionTally.`;
 
   // Build absolute URL for the report (for breadcrumbs)
   const absoluteReportUrl = meta.baseUrl
@@ -907,12 +907,12 @@ function buildJsonLd(
       "@type": "WebPage",
       "@id": `${meta.canonicalUrl}#webpage`,
       "url": meta.canonicalUrl,
-      "name": `${meta.reportTitle} | GEOX`,
+      "name": `${meta.reportTitle} | MentionTally`,
       "description": `AI mentions report: ${meta.brandsCount} entities mentioned across ${meta.botsCount} AI models.`,
       "datePublished": meta.reportDate,
       "isPartOf": {
         "@type": "WebSite",
-        "name": "GEOX",
+        "name": "MentionTally",
         "url": "/"
       }
     },
@@ -924,14 +924,14 @@ function buildJsonLd(
       "reportNumber": meta.reportDate.replace(/-/g, ''),
       "author": {
         "@type": "Organization",
-        "name": "GEOX",
+        "name": "MentionTally",
         "url": "/"
       }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "GEOX", "item": "/" },
+        { "@type": "ListItem", "position": 1, "name": "MentionTally", "item": "/" },
         { "@type": "ListItem", "position": 2, "name": meta.projectName, "item": absoluteProjectUrl },
         { "@type": "ListItem", "position": 3, "name": "Report", "item": absoluteReportUrl }
       ]
@@ -1021,7 +1021,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     const questionsCount = isAggregate ? questions.length : 1;
     const botsCount = bots.length;
 
-    // The $9 repair report (geox-repair-report) leaves `repair` in the aggregated data; it names the
+    // The $9 repair report (mentiontally-repair-report) leaves `repair` in the aggregated data; it names the
     // business by its display name, never by the project's folder name.
     const repair = isAggregate && data.repair && Array.isArray(data.repair.answers) ? data.repair : null;
 
@@ -1171,7 +1171,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       topBrands: repair ? [] : topBrands
     });
 
-    // GEOX sections: score (upstream contract), repair report (9 USD), battlecards (19 USD).
+    // MentionTally sections: score (upstream contract), repair report (9 USD), battlecards (19 USD).
     // Each degrades to an empty string so a missing field never fails the report.
     const safeSection = (label: string, build: () => string): string => {
       try {
@@ -1242,7 +1242,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
       // The template's mentions report wording, head descriptions included, becomes the repair report's.
       const description = escapeHtml(`${repair.brand}: where AI assistants name you, who they name instead and what to change first.`);
       html = html
-        .replace(/<!-- GEOX:RAW_TABLES[\s\S]*?<!-- \/GEOX:RAW_TABLES -->\n?/, '')
+        .replace(/<!-- MENTIONTALLY:RAW_TABLES[\s\S]*?<!-- \/MENTIONTALLY:RAW_TABLES -->\n?/, '')
         .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, `$1${description}`)
         .replaceAll('AI Mentions, Links & Domains Report for', 'AI visibility repair report for');
     }
@@ -1254,7 +1254,7 @@ export async function generateStaticMainPage(config: StaticReportConfig): Promis
     const outputPath = path.join(outputDir, 'index.html');
     await writeFileAtomic(outputPath, html);
 
-    // GEOX free tier: score-only free.html next to the paid report (see report-free.ts).
+    // MentionTally free tier: score-only free.html next to the paid report (see report-free.ts).
     if (isAggregate) {
       const freeHtml = safeSection('free report', () => generateFreeReportHtml(solutionContext));
       if (freeHtml) await writeFileAtomic(path.join(outputDir, 'free.html'), freeHtml);

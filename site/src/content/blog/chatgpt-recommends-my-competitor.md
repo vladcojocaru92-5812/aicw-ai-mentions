@@ -123,6 +123,6 @@ Keep the limits in mind:
 
 ## See this for every competitor at once
 
-The $19 Beat Them report finds these pages for you, for up to three competitors the models named in your scan. For each one it shows who is named most on each question, lists the sources that name them and not you, and their own pages the answers cited. Opening each page and making the edit is still up to you. You can also see [how GEOX calculates your score](/methodology/) or [compare GEOX with other AI visibility tools](/compare/).
+The $19 Beat Them report finds these pages for you, for up to three competitors the models named in your scan. For each one it shows who is named most on each question, lists the sources that name them and not you, and their own pages the answers cited. Opening each page and making the edit is still up to you. You can also see [how MentionTally calculates your score](/methodology/) or [compare MentionTally with other AI visibility tools](/compare/).
 
 <p class="actions"><a class="btn" href="/#check">Start with the free check</a></p>

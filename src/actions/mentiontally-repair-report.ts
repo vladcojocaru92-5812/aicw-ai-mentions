@@ -1,16 +1,16 @@
 /**
- * GEOX repair report, $9 (geox.md 2.0.3): the command the engine runs for a paid order.
+ * MentionTally repair report, $9 (geox.md 2.0.3): the command the engine runs for a paid order.
  *
- *   node dist/actions/geox-repair-report.js <domain> --brand "<brand>" --questions '<report_questions JSON>'
- *   node dist/actions/geox-repair-report.js <domain> --project "<project>"
+ *   node dist/actions/mentiontally-repair-report.js <domain> --brand "<brand>" --questions '<report_questions JSON>'
+ *   node dist/actions/mentiontally-repair-report.js <domain> --project "<project>"
  *   add --beat to either for Beat Them ($19)
  *
- * The brand and the questions are the free check's: brand and report_questions of its AICW_GEOX_RESULT line,
+ * The brand and the questions are the free check's: brand and report_questions of its AICW_MENTIONTALLY_RESULT line,
  * up to 6, each {"question", "service", "page"} (a plain string works too). The command creates a project on
- * the geox_repair preset (3 engines, 1 run), runs the scan, analyzes the answers in code (geox-repair.ts: no
+ * the mentiontally_repair preset (3 engines, 1 run), runs the scan, analyzes the answers in code (mentiontally-repair.ts: no
  * model call after the answers and the scan's entity extraction) and renders the report. It prints one line:
  *
- *   AICW_GEOX_REPAIR:{"project","report","cost_total","cost_run","missing"} (and "beat": true|false with --beat)
+ *   AICW_MENTIONTALLY_REPAIR:{"project","report","cost_total","cost_run","missing"} (and "beat": true|false with --beat)
  *
  * --beat (Beat Them, geox.md 2.0.3): after the 6 questions, code fills in 2 comparison questions with the
  * competitor the answers named most ("<brand> or <competitor> for <service>?", "Alternatives to <competitor> in
@@ -34,12 +34,12 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { DATE_FOLDER_NAME_PATTERN_REGEX, GET_ANSWERS_DIR_FOR_QUESTION, OUTPUT_DIR, QUESTIONS_DIR } from '../config/paths.js';
 import { getUserProjectConfigFile, getUserProjectQuestionsFile } from '../config/user-paths.js';
 import { getLatestCompiledFile, loadDataJs, saveDataJs } from '../utils/project-utils.js';
-import { businessNames, normalizeDomain, readPage, readSiteFacts } from '../utils/geox-site.js';
-import { analyzeRepair, loadRepairInput, QuestionMeta, rankRivals, REPAIR_ENGINES } from '../utils/geox-repair.js';
+import { businessNames, normalizeDomain, readPage, readSiteFacts } from '../utils/mentiontally-site.js';
+import { analyzeRepair, loadRepairInput, QuestionMeta, rankRivals, REPAIR_ENGINES } from '../utils/mentiontally-repair.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CLI = path.join(HERE, '..', '..', 'bin', 'aicw-ai-mentions.js');
-const PRESET = 'geox_repair';
+const PRESET = 'mentiontally_repair';
 const MAX_QUESTIONS = 6;
 
 function fail(reason: string): never {
@@ -129,7 +129,7 @@ async function main(): Promise<void> {
     // each question's service and page stay with the project for the analysis and for reruns.
     const configFile = getUserProjectConfigFile(project);
     const config = JSON.parse(await fs.readFile(configFile, 'utf8'));
-    await fs.writeFile(configFile, JSON.stringify({ ...config, display_name: brand, ai_preset: PRESET, domain, geox_questions: questions }, null, 2));
+    await fs.writeFile(configFile, JSON.stringify({ ...config, display_name: brand, ai_preset: PRESET, domain, mentiontally_questions: questions }, null, 2));
   }
 
   // The answers, entity extraction, enrich steps, score and on-site signals.
@@ -137,7 +137,7 @@ async function main(): Promise<void> {
     date ? { ...process.env, AICW_ANSWERS_DATE: date } : process.env);
   const configFile = getUserProjectConfigFile(project);
   const config = JSON.parse(await fs.readFile(configFile, 'utf8'));
-  const meta: QuestionMeta[] = Array.isArray(config.geox_questions) ? config.geox_questions : [];
+  const meta: QuestionMeta[] = Array.isArray(config.mentiontally_questions) ? config.mentiontally_questions : [];
   const addBeat = args.beat && !meta.some(q => q.kind === 'comparison');
   // Each scan extracts entities from every answer again: Beat Them on a scanned project scans once, after its 2 questions.
   if (!(addBeat && args.project)) scan(answersDate);
@@ -153,7 +153,7 @@ async function main(): Promise<void> {
     const added = (COMPARE[site.lang] ?? COMPARE.en)(brand, rival.name, service, site.city ?? undefined).map(oneLine);
     const file = getUserProjectQuestionsFile(project);
     await fs.writeFile(file, `${(await fs.readFile(file, 'utf8')).trimEnd()}\n${added.join('\n')}\n`);
-    await fs.writeFile(configFile, JSON.stringify({ ...config, geox_questions: [...meta, ...added.map(question => ({ question, kind: 'comparison', competitor: rival.name, ...(service ? { service } : {}) }))] }, null, 2));
+    await fs.writeFile(configFile, JSON.stringify({ ...config, mentiontally_questions: [...meta, ...added.map(question => ({ question, kind: 'comparison', competitor: rival.name, ...(service ? { service } : {}) }))] }, null, 2));
     scan(await answersDateOf(project));
   }
 
@@ -169,7 +169,7 @@ async function main(): Promise<void> {
   // Answers cost what their answer.json says; the ones this call fetched were created after it started.
   const answersCost = (list: typeof input.answers) => list.reduce((sum, a) => sum + (a.cost ?? 0), 0);
   const usd = (n: number) => Number(n.toFixed(4));
-  console.log(`AICW_GEOX_REPAIR:${JSON.stringify({
+  console.log(`AICW_MENTIONTALLY_REPAIR:${JSON.stringify({
     project,
     report: path.join(OUTPUT_DIR(project), 'index.html'),
     cost_total: usd(answersCost(input.answers)),

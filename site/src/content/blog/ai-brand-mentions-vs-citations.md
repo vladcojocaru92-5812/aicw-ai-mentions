@@ -106,7 +106,7 @@ To sort your own answers this way, ask buyer questions as described in [how to c
 
 If you had to pick one for a local or service business, **a mention gets you onto the buyer's shortlist first**, because many people read the AI answer and search your name or call directly without clicking a footnote. **A citation controls where the buyer goes when they do click** and proves to the model that your own website holds the authoritative facts.
 
-The best outcome is Example 1: named early in the answer and linked to your own service page. When a competitor gets both and you do not, follow the checklist in [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/). Inside GEOX, both signals count separately: mentions vs. the top brand carry 35% of the score and cited sources carry 20% (see [how GEOX calculates your score](/methodology/)).
+The best outcome is Example 1: named early in the answer and linked to your own service page. When a competitor gets both and you do not, follow the checklist in [which pages ChatGPT cites when it recommends a competitor](/blog/chatgpt-recommends-my-competitor/). Inside MentionTally, both signals count separately: mentions vs. the top brand carry 35% of the score and cited sources carry 20% (see [how MentionTally calculates your score](/methodology/)).
 
 ## What the $9 report gives you to edit
 
@@ -135,10 +135,10 @@ The repair report sorts the scan’s answers into findings and matches paste-rea
 <figcaption>Excerpt from a repair report generated for a made-up bakery from an invented scan. The file has one entry for each of the first five scanned questions.</figcaption>
 </figure>
 
-The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, and the actions to take, each with its evidence. See [what each report costs](/#pricing), or compare GEOX with Semrush's toolkit in [Semrush AI Visibility Toolkit vs. GEOX](/compare/semrush-ai-visibility/).
+The TODO is deliberate: the report can tell you which question to answer and where, but only you know the true answer. The full report also includes the questions, answers and cited pages behind the score, and the actions to take, each with its evidence. See [what each report costs](/#pricing), or compare MentionTally with Semrush's toolkit in [Semrush AI Visibility Toolkit vs. MentionTally](/compare/semrush-ai-visibility/).
 
 ## Start with the free score
 
-The free GEOX check asks AI assistants the questions a buyer in your category would ask and shows your score from 0 to 100 on the results page. The score takes into account how often you are named, how early, and which sources the assistants cite. The check runs through the assistants’ APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free MentionTally check asks AI assistants the questions a buyer in your category would ask and shows your score from 0 to 100 on the results page. The score takes into account how often you are named, how early, and which sources the assistants cite. The check runs through the assistants’ APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

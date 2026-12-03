@@ -13,7 +13,7 @@ faq:
   - q: "Which directories does ChatGPT cite most for plumbers, dentists and restaurants?"
     a: "General listings like Yelp and Better Business Bureau show up across most local trades, alongside vertical hubs: Angi and HomeAdvisor for home contractors, Healthgrades, WebMD and Zocdoc for healthcare, Tripadvisor and local food blogs for dining and hospitality, and Super Lawyers for legal services."
   - q: "How do I see which third-party sites AI cites for my local competitors?"
-    a: "Run your buyer prompts in ChatGPT and Perplexity and open every footnote link beside competitor names. To skip manual logging across prompts, the $19 GEOX Beat Them report lists the exact third-party domains and URLs that cite up to three top competitors while omitting your business."
+    a: "Run your buyer prompts in ChatGPT and Perplexity and open every footnote link beside competitor names. To skip manual logging across prompts, the $19 MentionTally Beat Them report lists the exact third-party domains and URLs that cite up to three top competitors while omitting your business."
 related:
   - /blog/chatgpt-recommends-my-competitor/
   - /blog/ai-brand-mentions-vs-citations/
@@ -101,7 +101,7 @@ Once you have your shortlist of five to eight directories that matter for your t
 
 Checking footnotes across a dozen buyer questions and multiple AI assistants by hand takes an hour or more, and it is easy to miss a directory that only shows up on urgent or specialty prompts.
 
-Start with the free GEOX visibility check to get a deterministic 0 to 100 score from real buyer questions asked to AI assistants, plus a quick technical check of your homepage (no email or account required). To see the exact web pages behind your score, the **$9 one-time repair report** lists every cited URL across six buyer questions and flags whether each source names your business.
+Start with the free MentionTally visibility check to get a deterministic 0 to 100 score from real buyer questions asked to AI assistants, plus a quick technical check of your homepage (no email or account required). To see the exact web pages behind your score, the **$9 one-time repair report** lists every cited URL across six buyer questions and flags whether each source names your business.
 
 If one or two local competitors keep showing up ahead of you, the **$19 Beat Them report** compares your business side by side against up to three competitors the assistants named, lists their cited pages and prints a dedicated **Sources to win** list of the exact third-party directories and articles that cite your rivals while leaving you out. You can [see a sample Beat Them report](/sample/beat-them/) before running your free check.
 

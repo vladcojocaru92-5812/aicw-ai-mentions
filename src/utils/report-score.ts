@@ -131,7 +131,7 @@ export function generateScoreHtml(
                         </tr>`).join('');
 
   return `
-        <section id="geox-score" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-8">
+        <section id="mentiontally-score" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-8">
             <div class="section-header">
                 <i class="fas fa-gauge-high text-xl"></i>
                 <h2>AI Visibility Score</h2>

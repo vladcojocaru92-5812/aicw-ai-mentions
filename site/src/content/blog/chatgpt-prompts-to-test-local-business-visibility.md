@@ -116,6 +116,6 @@ Fifteen questions on one day are a sample. Answers vary between runs, between as
 
 ## Let us ask the questions
 
-The free GEOX check asks AI assistants the questions a buyer in your category would ask, and turns the answers into a deterministic score from 0 to 100, with one score per assistant (see [how GEOX calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can weigh DIY testing against the report in [manual check vs. GEOX](/compare/manual-ai-visibility-check/). The check runs through the assistants' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
+The free MentionTally check asks AI assistants the questions a buyer in your category would ask, and turns the answers into a deterministic score from 0 to 100, with one score per assistant (see [how MentionTally calculates your score](/methodology/)). Your score appears on the results page. The answers and cited pages behind the score come in the $9 repair report, or you can weigh DIY testing against the report in [manual check vs. MentionTally](/compare/manual-ai-visibility-check/). The check runs through the assistants' APIs, so the answers can differ from what a buyer sees in the ChatGPT app.
 
 <a class="btn" href="/#check">Check my visibility for free</a>

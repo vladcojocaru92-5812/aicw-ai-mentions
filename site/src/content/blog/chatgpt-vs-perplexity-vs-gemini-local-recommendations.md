@@ -10,8 +10,8 @@ faq:
   - q: "Which AI assistant is most important for a small local business?"
     a: "You do not have to bet on just one, because the core fixes overlap. Clean crawlable service pages, accurate Google Business Profile details and consistent local directories raise your odds across ChatGPT, Perplexity and Gemini at the same time."
   - q: "What is a good AI visibility score out of 100?"
-    a: "On GEOX's 0 to 100 scale, 50 to 74 (Present) means AI assistants name you reliably on some buyer questions while still leaving clear citation or constraint gaps, and 75 to 100 (Strong) means you are named early and consistently across tested assistants with strong cited sources."
-  - q: "Why does GEOX weight engine coverage at 20% of the score?"
+    a: "On MentionTally's 0 to 100 scale, 50 to 74 (Present) means AI assistants name you reliably on some buyer questions while still leaving clear citation or constraint gaps, and 75 to 100 (Strong) means you are named early and consistently across tested assistants with strong cited sources."
+  - q: "Why does MentionTally weight engine coverage at 20% of the score?"
     a: "Because real buyers split across different assistants. Scoring well on one assistant while disappearing completely on another leaves a major blind spot, so engine coverage rewards businesses that show up across every tested assistant rather than relying on one."
 related:
   - /methodology/
@@ -76,7 +76,7 @@ Four technical and content differences create lopsided scores between assistants
 
 ## What is a good AI visibility score for a small business?
 
-Raw scores only make sense when you know how they are calculated. On GEOX, every 0 to 100 score is computed deterministically in code from saved answers, with no AI model judging tone or sentiment, using [four weighted parts](/methodology/):
+Raw scores only make sense when you know how they are calculated. On MentionTally, every 0 to 100 score is computed deterministically in code from saved answers, with no AI model judging tone or sentiment, using [four weighted parts](/methodology/):
 
 - **Mentions vs. top brand (35%):** how often your business is named relative to the most-mentioned brand in the scan.
 - **Appearance position (25%):** how early you appear (1st scores 100, dropping 20 points per rank down to 0 at 6th or later; assistants that omit you contribute 0).
@@ -86,7 +86,7 @@ Raw scores only make sense when you know how they are calculated. On GEOX, every
 The combined score maps to four plain-language bands:
 
 <figure>
-<div class="table-scroll" tabindex="0" role="region" aria-label="GEOX AI visibility score bands explained">
+<div class="table-scroll" tabindex="0" role="region" aria-label="MentionTally AI visibility score bands explained">
 <table>
 <thead><tr><th>Score</th><th>Band</th><th>What it means for a small business</th></tr></thead>
 <tbody>
@@ -97,7 +97,7 @@ The combined score maps to four plain-language bands:
 </tbody>
 </table>
 </div>
-<figcaption>Deterministic 0 to 100 score bands documented in GEOX's scoring methodology.</figcaption>
+<figcaption>Deterministic 0 to 100 score bands documented in MentionTally's scoring methodology.</figcaption>
 </figure>
 
 Notice why a split result hurts your overall number. Suppose one assistant scores you 55 (`Present`), while another assistant never mentions you (`0`). Because **Engine coverage (20%)** drops sharply and the missing assistant contributes `0` to your average **Appearance position (25%)**, a single blind spot can pull your overall score down into the **Weak (25 to 49)** band.
@@ -115,8 +115,8 @@ You do not need three separate retainers or a monthly daily-tracking dashboard t
 
 ## See your multi-assistant visibility score for free
 
-The free GEOX check asks AI assistants the unbranded buyer questions for your category, calculates your deterministic 0 to 100 overall score alongside a separate score per assistant, and runs a homepage technical check for blocked crawlers in `robots.txt`, sitemap and structured data. No email or account is needed.
+The free MentionTally check asks AI assistants the unbranded buyer questions for your category, calculates your deterministic 0 to 100 overall score alongside a separate score per assistant, and runs a homepage technical check for blocked crawlers in `robots.txt`, sitemap and structured data. No email or account is needed.
 
-When you want to see why one assistant named you and another skipped you, the **$9 one-time repair report** shows every buyer question, full answer, cited page, contact-detail check, prioritised edit and paste-ready `robots.txt` and JSON-LD file. If a few rivals own the shortlist across assistants, the **$19 one-time Beat Them report** adds two head-to-head questions and puts your top three named competitors side by side with the third-party sources that name them and omit you. One payment, no subscription and no dashboard. Because GEOX scans through APIs rather than a buyer's signed-in app, answers can differ from consumer chats shaped by history and device GPS. Use your report to guide concrete site edits, then re-check after publishing.
+When you want to see why one assistant named you and another skipped you, the **$9 one-time repair report** shows every buyer question, full answer, cited page, contact-detail check, prioritised edit and paste-ready `robots.txt` and JSON-LD file. If a few rivals own the shortlist across assistants, the **$19 one-time Beat Them report** adds two head-to-head questions and puts your top three named competitors side by side with the third-party sources that name them and omit you. One payment, no subscription and no dashboard. Because MentionTally scans through APIs rather than a buyer's signed-in app, answers can differ from consumer chats shaped by history and device GPS. Use your report to guide concrete site edits, then re-check after publishing.
 
 <p class="actions"><a class="btn" href="/#check">Check my visibility for free</a><a class="btn ghost" href="/?plan=repair#check">Get the $9 repair report</a></p>

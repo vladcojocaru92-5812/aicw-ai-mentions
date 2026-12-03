@@ -5,7 +5,7 @@ import { AGGREGATED_DIR_NAME } from '../config/constants.js';
 import { logger } from '../utils/compact-logger.js';
 import { waitForEnterInInteractiveMode, getModuleNameFromUrl } from '../utils/misc-utils.js';
 import { getTargetDateFromProjectOrEnvironment, validateAndLoadProject, loadDataJs, saveDataJs, getLatestCompiledFile } from '../utils/project-utils.js';
-import { fetchPublic } from '../utils/geox-site.js';
+import { fetchPublic } from '../utils/mentiontally-site.js';
 import { PipelineCriticalError } from '../utils/pipeline-errors.js';
 import { assembleGeoSignals, parseRobots, parseSitemap, resolveTargetUrl, robotsBlocksAll } from '../utils/geo-signals.js';
 import type { FetchOutcome, SitemapFetchResult, SitemapUrl } from '../utils/geo-signals.js';
@@ -54,7 +54,7 @@ async function readBodyCapped(res: Response, maxBytes: number): Promise<{ text: 
   return { text: Buffer.concat(chunks).toString('utf8'), truncated: false };
 }
 
-// The site is often one a visitor typed in (GEOX checks): every request and redirect stays on that site and on
+// The site is often one a visitor typed in (MentionTally checks): every request and redirect stays on that site and on
 // public addresses, sitemaps from robots.txt included.
 let site = '';
 
@@ -127,7 +127,7 @@ async function main(): Promise<void> {
   }
   const targetDate = await getTargetDateFromProjectOrEnvironment(project);
 
-  // Without --url or AICW_GEO_SIGNALS_URL, the site is the project's domain (set by the GEOX checks).
+  // Without --url or AICW_GEO_SIGNALS_URL, the site is the project's domain (set by the MentionTally checks).
   const url = resolveTargetUrl(argv, process.env) ?? (projectConfig.domain ? `https://${projectConfig.domain}` : null);
   if (!url) {
     logger.warn('No target URL configured. Pass --url https://brand-site, set AICW_GEO_SIGNALS_URL or add domain to project.json. Skipping GEO signals.');
