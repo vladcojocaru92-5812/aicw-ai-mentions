@@ -16,8 +16,7 @@
 		{
 			"binding": "DB",
 			"database_name": "mentiontally",
-			// Local dev works with this placeholder. Before deploy: `npx wrangler d1 create mentiontally` and paste the real id.
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "fb2e438c-626d-4847-9e3c-9d63640debab",
 			"migrations_dir": "migrations"
 		}
 	],

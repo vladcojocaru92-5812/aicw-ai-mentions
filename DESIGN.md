@@ -255,7 +255,7 @@ Ink on white with one committed green family and a mint kept for light and spark
 
 **The closing call.** The landing ends with a centered primary button and a fine line, padded 128px over 112px, standing inside the hex tiles that rise from the footer. It is not a green block.
 
-**The masthead** is sticky, white, 68px tall (60px on phones), closed by a hairline with plus marks. **The footer** is a white strip above a hairline: links and facts centered in 13px Sage Gray, wrapping freely.
+**The masthead** is sticky, white, 68px tall (60px on phones), closed by a hairline with plus marks. On phones under 560px it holds the wordmark, the "Free check" button and a 44px menu button; the three links drop down under the bar as a white panel with hairlines between them, and the menu button turns into a cross. **The footer** is white, under a hairline with plus marks: the wordmark, one line on what the site sells and four gray social marks on the left, then three link lists (Product, Guides, Legal), each under a Label; a hairline closes it over the small print in 13px Sage Gray. Two columns on phones.
 
 ## Elevation & Depth
 
@@ -306,11 +306,11 @@ Solid, unfussy, sized for a thumb.
 - **Hover:** the border darkens to Sage Gray.
 - **Focus:** the border turns Text Green with the 2px ring at 1px offset; the caret is Text Green.
 - **Error:** after the visitor has interacted (`:user-invalid`), the border turns Invalid Red.
-- **Layout:** website and email side by side in the form card, 14px apart, then the button with its one-line promise 6px below it in 14px Sage Gray; one column on phones, with the button full width.
+- **Layout:** the website field and the button on one line in the form card, 12px apart and both 52px tall, with the one-line promise 10px below in 14px Sage Gray; one column on phones, with the button full width. Turnstile's box is drawn only when it has to ask, between the field and the promise.
 
 ### Navigation
 - **Masthead:** wordmark left (2×2 square mark plus "MentionTally"); right, "Blog" and "Pricing" in 15px Sage Gray that turn ink on hover or when current, then the green masthead button "Free check". 28px between items, 14px on phones.
-- **Footer:** the same links in ink (underlined on hover) followed by plain facts in Sage Gray, centered at 13px with 24px between items.
+- **Footer:** link lists in 15px ink (underlined on hover) under a Label each, 10px between links; social marks 20px in Sage Gray, 18px apart, links only once the profile exists; small print 13px Sage Gray, name left and facts right.
 
 ### Score Matrix (signature)
 The mechanism made visible, drawn straight on the page. Left, an SVG (viewBox 160 × 160) of 100 hex pixels in a 10 × 10 grid: one pointy-top hexagon path (`#score-pixel`) reused at x × 16, y × 16. Lit pixels are points earned, in Text Green; the rest are Idle Pixel. The score is the count of lit pixels, and on the landing the 41 lit pixels also draw the digits 41. Right, the facts in a column 14px apart: the "AI visibility" label over the business name (15px 500 ink); the verdict "Weak" in the Verdict style with "41/100" beside it; engine scores (14px, names in Sage Gray, values tabular ink) under a Hairline rule; and the stamp "Example · illustrative bakery and numbers" in 13px Sage Gray. A Fine note sits below the figure.

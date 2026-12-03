@@ -1,8 +1,13 @@
 ---
 // The Turnstile widget inside a form that posts to /api/check/: it adds the cf-turnstile-response field the server checks.
 // The site key is public. PUBLIC_TURNSTILE_SITE_KEY is set at build time; without it, Cloudflare's test key, which a
-// production secret refuses (no check runs until the real key is in).
+// production secret refuses (no check runs until the real key is in). interaction-only: the box is drawn only when
+// Cloudflare has to ask the visitor something; otherwise the check runs unseen.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 ---
-<div class="cf-turnstile" data-sitekey={siteKey} data-size="flexible"></div>
+<div class="cf-turnstile" data-sitekey={siteKey} data-size="flexible" data-appearance="interaction-only" data-before-interactive-callback="turnstileAsks"></div>
+<script is:inline>
+  // The box is about to appear: give it room (.cf-turnstile.asks in the stylesheet).
+  window.turnstileAsks = () => document.querySelector('.cf-turnstile').classList.add('asks');
+</script>
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
