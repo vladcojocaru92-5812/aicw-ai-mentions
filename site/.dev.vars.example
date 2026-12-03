@@ -5,3 +5,6 @@ IP_HASH_KEY=dev-only-not-a-secret
 # The engine service (src/service/mentiontally-service.ts), when you run it locally; without these, dev makes up a score.
 # ENGINE_URL=http://localhost:8787
 # ENGINE_SECRET=<the same 32+ characters as the service's ENGINE_SECRET>
+# Optional Stripe test keys; without STRIPE_SECRET_KEY, /api/request/ stays on the concierge D1 flow.
+# STRIPE_SECRET_KEY=sk_test_...
+# STRIPE_WEBHOOK_SECRET=whsec_...
