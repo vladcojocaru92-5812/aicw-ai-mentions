@@ -35,8 +35,8 @@ type LoadedOrder = {
 const MAX_REPORT_ATTEMPTS = 3;
 
 async function dispatchReport(
-  engineUrl: string,
-  engineSecret: string,
+  engineUrl: string | undefined,
+  engineSecret: string | undefined,
   payload: {
     workflowId: string;
     attempt: number;

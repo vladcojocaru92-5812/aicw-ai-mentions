@@ -1,7 +1,12 @@
-// Optional secrets and settings not listed in wrangler.jsonc secrets.required,
-// because the site deploys before Stripe is live (the concierge D1 flow runs without STRIPE_SECRET_KEY).
+// Worker secrets (set with `wrangler secret put` or locally in .dev.vars).
+// Declared here rather than wrangler.jsonc secrets.required so Stripe secrets stay optional before launch
+// and Wrangler local dev loads all keys from .dev.vars.
 declare namespace Cloudflare {
   interface Env {
+    TURNSTILE_SECRET_KEY?: string;
+    IP_HASH_KEY?: string;
+    ENGINE_URL?: string;
+    ENGINE_SECRET?: string;
     STRIPE_SECRET_KEY?: string;
     STRIPE_WEBHOOK_SECRET?: string;
     STRIPE_PRICE_REPAIR?: string;
