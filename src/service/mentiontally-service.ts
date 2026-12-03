@@ -38,7 +38,7 @@ const REPORT_PARALLEL = Math.max(1, Number(process.env.ENGINE_REPORT_PARALLEL) |
 const REPORT_QUEUE_MAX = Math.max(0, Number(process.env.ENGINE_REPORT_QUEUE_MAX) || 20);
 // The Worker marks a check failed after 5 minutes; past that, a result is no use.
 const CHECK_RUN_LIMIT_MS = 4.5 * 60_000;
-// The delivery Workflow waits up to 15 minutes per attempt before retrying.
+// The delivery Workflow waits up to 45 minutes per attempt (to cover queueing plus the 12-minute run limit).
 const REPORT_RUN_LIMIT_MS = 12 * 60_000;
 const MAX_CHECK_BODY = 2048;
 const MAX_REPORT_BODY = 32_768;
@@ -94,11 +94,10 @@ function pump(): void {
 function pumpReports(): void {
   while (reportRunning < REPORT_PARALLEL && reportWaiting.length) {
     const job = reportWaiting.shift()!;
-    const key = `${job.workflowId}:${job.attempt}`;
     reportRunning++;
     runReport(job).catch((error) => console.error(`report ${job.workflowId}#${job.attempt}: ${error?.message ?? error}`)).finally(() => {
       reportRunning--;
-      knownReports.delete(key);
+      knownReports.delete(job.workflowId);
       pumpReports();
     });
   }
@@ -319,10 +318,10 @@ createServer((req, res) => {
 
     const reportJob = parseReportJob(json);
     if (!reportJob) return send(400);
-    const key = `${reportJob.workflowId}:${reportJob.attempt}`;
-    if (knownReports.has(key)) return send(202);
+    // Dedup by workflowId (one key per order) so a Workflow retry never starts a second paid run while attempt 1 is still active.
+    if (knownReports.has(reportJob.workflowId)) return send(202);
     if (reportWaiting.length >= REPORT_QUEUE_MAX) return send(503, 'busy');
-    knownReports.add(key);
+    knownReports.add(reportJob.workflowId);
     reportWaiting.push(reportJob);
     pumpReports();
     return send(202);

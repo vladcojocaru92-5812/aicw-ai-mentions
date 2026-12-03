@@ -15,6 +15,7 @@ export type ReportWorkflowParams = {
 };
 
 export type ReportDonePayload = {
+  attempt?: number;
   ok: boolean;
   reportId?: string;
   error?: string;
@@ -74,7 +75,7 @@ export class ReportWorkflow extends WorkflowEntrypoint<Env, ReportWorkflowParams
         timeout: '30 seconds',
       }, async (): Promise<LoadedOrder> => {
         const order = await this.env.DB.prepare(
-          'SELECT id, brand, domain, email, plan, check_id, report_id, delivered_at FROM requests WHERE id = ?'
+          'SELECT id, brand, domain, email, plan, check_id, report_id, paid_at, delivered_at FROM requests WHERE id = ?'
         ).bind(orderId).first<{
           id: number;
           brand: string;
@@ -83,9 +84,11 @@ export class ReportWorkflow extends WorkflowEntrypoint<Env, ReportWorkflowParams
           plan: string;
           check_id: string | null;
           report_id: string | null;
+          paid_at: string | null;
           delivered_at: string | null;
         }>();
         if (!order) throw new NonRetryableError(`Order #${orderId} not found`);
+        if (!order.paid_at) throw new NonRetryableError(`Order #${orderId} is not marked paid`);
         if (order.plan !== 'repair' && order.plan !== 'beat') {
           throw new NonRetryableError(`Order #${orderId} has unsupported plan "${order.plan}"`);
         }
@@ -128,34 +131,45 @@ export class ReportWorkflow extends WorkflowEntrypoint<Env, ReportWorkflowParams
       }
 
       // Step (a): generate the report on Railway and upload the report folder into R2 under a random 128-bit id.
+      // One reportId and one workflowId dedup key per order: if attempt 1 is still queued/running on Railway when a
+      // retry fires, Railway deduplicates on workflowId instead of starting a second paid scan, and any attempt's
+      // report_done event wakes the current wait.
       uploadedReportId = loadedOrder.reportId;
       if (!uploadedReportId) {
+        const targetReportId = await step.do('init-report-id', async () => newCheckId());
         let lastError = 'Report generation failed';
         for (let attempt = 1; attempt <= MAX_REPORT_ATTEMPTS; attempt++) {
-          const candidateId = await step.do(`start-report-${attempt}`, {
+          const state = await step.do(`start-report-${attempt}`, {
             retries: { limit: 3, delay: '15 seconds', backoff: 'exponential' },
             timeout: '30 seconds',
-          }, async () => {
-            const id = newCheckId();
+          }, async (): Promise<'uploaded' | 'dispatched'> => {
+            if (attempt > 1 && await this.env.REPORTS.head(`${targetReportId}/index.html`)) {
+              return 'uploaded';
+            }
             await dispatchReport(this.env.ENGINE_URL, this.env.ENGINE_SECRET, {
               workflowId: event.instanceId,
               attempt,
-              reportId: id,
+              reportId: targetReportId,
               domain: loadedOrder!.domain,
               brand: loadedOrder!.brand,
               questions: loadedOrder!.questions,
               beat: loadedOrder!.plan === 'beat',
             });
-            return id;
+            return 'dispatched';
           });
+
+          if (state === 'uploaded') {
+            uploadedReportId = targetReportId;
+            break;
+          }
 
           try {
             const done = await step.waitForEvent<ReportDonePayload>(`wait-report-${attempt}`, {
-              type: `report_done_${attempt}`,
-              timeout: '15 minutes',
+              type: 'report_done',
+              timeout: '45 minutes',
             });
             if (done.payload?.ok) {
-              const id = done.payload.reportId && isCheckId(done.payload.reportId) ? done.payload.reportId : candidateId;
+              const id = done.payload.reportId && isCheckId(done.payload.reportId) ? done.payload.reportId : targetReportId;
               const verified = await step.do(`verify-report-${attempt}`, {
                 retries: { limit: 2, delay: '5 seconds' },
                 timeout: '15 seconds',

@@ -36,8 +36,9 @@ export const POST: APIRoute = async ({ params, request }) => {
   if (!instance) return new Response(null, { status: 409 });
 
   await instance.sendEvent({
-    type: `report_done_${attempt}`,
+    type: 'report_done',
     payload: {
+      attempt,
       ok: body.ok,
       ...(typeof body.reportId === 'string' ? { reportId: body.reportId } : {}),
       ...(typeof body.error === 'string' ? { error: body.error.slice(0, 500) } : {}),
