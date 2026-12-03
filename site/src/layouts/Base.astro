@@ -104,10 +104,10 @@ const compared = (await getCollection('compare'))
         <nav aria-label="Main navigation">
           <!-- On phones the links are a popover the menu button opens; on wider screens they sit in the bar. -->
           <div id="menu" class="mast-links" popover>
-            <a href="/blog/" aria-current={blogCurrent}>Blog</a>
             <a href="/reports/" aria-current={reportsCurrent}>Reports</a>
-            <a href="/compare/" aria-current={compareCurrent}>Compare</a>
             <a href="/#pricing">Pricing</a>
+            <a href="/compare/" aria-current={compareCurrent}>Compare</a>
+            <a href="/blog/" aria-current={blogCurrent}>Blog</a>
           </div>
           <a class="btn pill" href="/#check" data-plan="free">Free check</a>
           <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
