@@ -61,7 +61,8 @@ export async function sendReportEmail(binding: SendEmail, input: ReportEmailInpu
 export type FailureAlertInput = {
   from?: string;
   to?: string;
-  orderId: number;
+  subject?: string;
+  orderId: number | string;
   sessionId: string;
   error: string;
   domain?: string;
@@ -76,7 +77,7 @@ export async function sendFailureAlert(binding: SendEmail, input: FailureAlertIn
   const fromEmail = input.from || DEFAULT_FROM_EMAIL;
   const toEmail = input.to || DEFAULT_ALERT_EMAIL;
   const lines = [
-    `MentionTally report delivery failed after all retries.`,
+    'MentionTally report delivery alert.',
     '',
     `Order ID: ${input.orderId}`,
     `Stripe Session: ${input.sessionId}`,
@@ -93,7 +94,7 @@ export async function sendFailureAlert(binding: SendEmail, input: FailureAlertIn
   await binding.send({
     from: { name: 'MentionTally Alerts', email: fromEmail },
     to: toEmail,
-    subject: `[MentionTally] Report delivery failed for order #${input.orderId}`,
+    subject: input.subject || `[MentionTally] Report delivery failed for order #${input.orderId}`,
     text: lines.join('\n'),
   });
 }
