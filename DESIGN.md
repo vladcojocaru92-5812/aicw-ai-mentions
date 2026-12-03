@@ -1,10 +1,11 @@
 ---
 name: MentionTally
-description: "Free AI visibility check for small businesses: the product's own screens on a warm gray ground, white cards in a hairline frame, green only where you act."
+description: "Free AI visibility check for small businesses: the product's own screens on a warm gray ground, white cards in a hairline frame, a pale green highlighter on headlines and a forest green where you act."
 colors:
-  green: "#0b8043"
-  green-hover: "#096e3a"
-  green-text: "#0b6b3a"
+  green: "#397e49"
+  green-hover: "#2f6b3d"
+  green-text: "#2e6a3c"
+  mark: "#d9e9da"
   tag-amber: "#faf0dd"
   tag-amber-ink: "#7d520a"
   tag-violet: "#efebfb"
@@ -27,7 +28,7 @@ colors:
   on-dark: "#f6f6f5"
   on-dark-2: "#a8a8a4"
   error: "#b42318"
-  mark-mint: "#86efac"
+  mark-mint: "#a9d3b1"
 typography:
   display:
     fontFamily: "'Funnel Sans', system-ui, sans-serif"
@@ -254,28 +255,29 @@ components:
 
 MentionTally makes its case with its own screens. The page is a warm gray ground held in a 1200px column between two full-height hairlines, with a hairline ruled right across the page above every section. White product cards sit on it, each with one hairline, 14px corners and a soft offset shadow. Inside the cards are real pieces of the product: an AI answer that streams in and leaves the owner's brand out, the score assistant by assistant, the parts that make it up, the actions a report hands over, the file to paste. A fragment that illustrates the product is always shown as part of something larger. It fades out at the foot of its card, or a step card's ground-colored window crops it so only its top edge shows. The visitor's own result on the score page sits in closed panels, because nothing about real data should look cut off.
 
-Ink is near-black, the second tone of every headline is gray, and data stays in ink and gray with muted pastel tags for categories. Green belongs to action alone: buttons, links that take you somewhere, the focus ring. The only other colours on the page are the AI assistants' own marks, shown in their makers' colours. Every page ends in one near-black band that holds the last call and the footer. Funnel Sans is the only face: weight 500 and tight (never past -0.04em) for headlines and numbers, 400 for reading. Density is calm: sections breathe at 120px, cards sit 12px apart, and motion happens once (the answer streams in, bars fill, a tally counts up) and then holds still.
+Ink is near-black, the second part of every headline sits on a pale green highlighter band, and data stays in ink and gray with muted pastel tags for categories. Saturated green belongs to action alone: buttons, links that take you somewhere, the focus ring. The only other colours on the page are the AI assistants' own marks, shown in their makers' colours. Every page ends in one near-black band that holds the last call and the footer. Funnel Sans is the only face: weight 500 and tight (never past -0.04em) for headlines and numbers, 400 for reading. Density is calm: sections breathe at 120px, cards sit 12px apart, and motion happens once (the answer streams in, bars fill, a tally counts up) and then holds still.
 
-This system fully replaces the retired "A Score You Can Count" world (white page, hex pixel score grid, hex tile floor, pixel separators, Funnel Display, green headline tones), which the owner chose to drop. It also rules out a hero split into copy beside a decorative figure. The site is light only (`color-scheme: light`). Every example is invented, uses reserved `.example` domains and is labeled as an example where it appears. No real client or real scan is ever shown.
+This system fully replaces the retired "A Score You Can Count" world (white page, hex pixel score grid, hex tile floor, pixel separators, Funnel Display, headline words set in green), which the owner chose to drop. On 2026-12-03 the owner also dropped the gray second headline tone, because it read too close to Peec AI, and pinned a screenshot with the highlighter band and a muted forest green button. It also rules out a hero split into copy beside a decorative figure. The site is light only (`color-scheme: light`). Every example is invented, uses reserved `.example` domains and is labeled as an example where it appears. No real client or real scan is ever shown.
 
 **Key Characteristics:**
 - Warm gray ground, a 1200px column inside a two-hairline frame, hairlines ruled across the full width between sections.
 - White cards with one hairline, 14px corners and the soft Lift shadow.
 - Illustrative fragments fade at a card's foot or are cropped by a step card's window; the visitor's own data sits in closed panels.
-- Green only on actions; data in ink and gray, categories in muted pastel tags.
-- Two-tone headlines, ink then gray, weight 500, centered over what follows.
+- Forest green only on actions; data in ink and gray, categories in muted pastel tags.
+- Headlines in ink, weight 500, centered over what follows, their second part on the pale green highlighter band.
 - AI assistants shown by their makers' marks in their makers' colours.
 - One near-black band closes every page: the last call and the footer.
 - Invented, labeled examples only.
 
 ## Colors
 
-Warm neutral grays around near-black ink, one action green, three muted category pastels, and a near-black band to close each page.
+Warm neutral grays around near-black ink, one forest action green, one pale highlighter green, three muted category pastels, and a near-black band to close each page.
 
 ### Primary
-- **Action Green** (#0b8043): the fill of every primary button, including the masthead's "Free check", and the accent of native controls (`accent-color`). White text on it reads 5.0:1. Nothing the visitor cannot press is ever filled with it.
-- **Pressed Green** (#096e3a): primary button hover only.
-- **Link Green** (#0b6b3a): green that has to be read as text, or that marks where the keyboard is. Action links ("How the score works"), links in leads, plan copy, report contents and articles, the 2px focus ring and the input caret. 6.1:1 on the ground, 6.6:1 on white.
+- **Action Green** (#397e49): the fill of every primary button, including the masthead's "Free check", and the accent of native controls (`accent-color`). White text on it reads 4.9:1. Nothing the visitor cannot press is ever filled with it.
+- **Pressed Green** (#2f6b3d): primary button hover only.
+- **Link Green** (#2e6a3c): green that has to be read as text, or that marks where the keyboard is. Action links ("How the score works"), links in leads, plan copy, report contents and articles, the 2px focus ring and the input caret. 6.0:1 on the ground, 6.5:1 on white.
+- **Highlighter Green** (#d9e9da): the band behind the second part of a headline, and the text selection. Ink on it reads 14.6:1. It is never a fill for data, tags, cards or buttons.
 
 ### Tertiary
 - **Directory Amber** (#faf0dd, ink #7d520a): the tag for a cited page that is a directory or listing.
@@ -291,20 +293,20 @@ All three pairs read above 6:1. They mark what kind of thing a data point is, ne
 - **Sunk Gray** (#efefed): the fill inside data. Neutral tags, chat bubbles, rank and position chips, bar tracks, unpaid months and inline code.
 - **Near-Black Ink** (#141414): headings, interface text and data marks, such as bars, named-dots, paid months and the report's six tally squares. Also the rule above a table total, the first action in an action list and the ring of the featured plan.
 - **Reading Ink** (#262625): article body text, a step softer than the headings above it.
-- **Second-Tone Gray** (#646462): the second tone of headlines, plus leads, card descriptions, labels, captions, table heads and inactive nav links. 5.5:1 on the ground.
+- **Second-Tone Gray** (#646462): leads, card descriptions, labels, captions, table heads and inactive nav links. 5.5:1 on the ground.
 - **Quiet Gray** (#a3a3a0): never used for text (2.5:1). Only the dashed outline of a missing brand, the ring of a not-named dot, the outline of the "not in this answer" chip, bullet markers, breadcrumb slashes and the order field's hover border.
 - **Hairline** (#e6e6e3): the frame, section rules, card borders and row dividers.
 - **Strong Hairline** (#d4d4d0): the ghost button's inset outline, the order field's border, FAQ and reading-page rules, the tracker's wall of tally squares and the scrollbar thumb.
 - **Closing Black** (#161616): the band that holds the closing call and the footer.
 - **Band Raised** (#202020) and **Band Hairline** (#2e2e2d): ghost buttons, model tiles and rules inside the band.
-- **Band Ink** (#f6f6f5) and **Band Gray** (#a8a8a4): the headline, labels and hovered links on the band (Band Ink); the second tone, leads, footer links and small print (Band Gray, 7.6:1).
+- **Band Ink** (#f6f6f5) and **Band Gray** (#a8a8a4): the headline, labels and hovered links on the band (Band Ink); leads, footer links and small print (Band Gray, 7.6:1).
 - **Field Red** (#b42318): validation only. It marks the border of an invalid field and the note under the check bar when the address is missing. Nothing else is red.
-- **Mark Mint** (#86efac): the fourth square of the wordmark and the favicon, and nowhere else.
+- **Mark Mint** (#a9d3b1): the fourth square of the wordmark and the favicon, and nowhere else.
 
-Text selection uses a pale green wash (#d5ead9) under ink text.
+Text selection uses Highlighter Green under ink text.
 
 ### Named Rules
-**The Green Means Act Rule.** Green marks something the visitor can press or follow, and where the keyboard is. Data, headlines and their second tones, tags, bars, scores, verdicts and decoration never use it. The wordmark's squares are the one exception.
+**The Green Means Act Rule.** Action and Link Green mark something the visitor can press or follow, and where the keyboard is. Data, headlines, tags, bars, scores, verdicts and decoration never use them. The wordmark's squares are the one exception. Highlighter Green is the headline band and the selection only.
 
 **The Quiet Data Rule.** Data is drawn in ink on Sunk Gray: bars, dots, position chips, months and tally squares. A category gets a muted pastel tag, and a neutral fact gets a Sunk Gray tag. A weak score is set in the same ink as a strong one.
 
@@ -335,7 +337,7 @@ Text selection uses a pale green wash (#d5ead9) under ink text.
 - **Wordmark** (600, 19px, -0.03em; 17px on phones), beside the 16px two-by-two square mark.
 
 ### Named Rules
-**The Two-Tone Rule.** A display or headline sets its second part in Second-Tone Gray (Band Gray on the dark band) by wrapping words already in it in a span. From 561px up, the gray part takes its own line. No words are added just to make a second tone, and green never carries it. Article titles split at the first colon or full stop ("vs." does not count). A headline with no natural second part stays one tone ("Before you buy").
+**The Marker Rule.** A display or headline keeps all its words in ink and sets its second part on the Highlighter Green band by wrapping words already in it in a span (`.h-2`). From 561px up, the marked part takes its own line and the band hugs it (0.1em over, 0.06em under, 0.08em each side, pulled back so its text lines up with the line above); the band sits below the line above, so its descenders stay whole. On phones the band runs inline, line by line, starting 0.2em below the font's top for the same reason. On the dark band the marked part stays ink on the same pale band. No words are added just to make a second part. Article titles split at the first colon or full stop ("vs." does not count). A headline with no natural second part stays one tone ("Before you buy").
 
 **The Tracking Floor Rule.** Headlines and numerals are weight 500 and never tracked tighter than -0.04em. The face ships 400 to 600, so nothing is set heavier than 600.
 
@@ -349,7 +351,7 @@ Text selection uses a pale green wash (#d5ead9) under ink text.
 
 **Rhythm.** Sections are padded 120px top and bottom (88px from 960px down, 72px on phones). A headline is followed by its lead at 20px, actions sit 32px below, and the grid of cards starts 64px below the head (48px on phones). Cards sit 12px apart everywhere.
 
-**Section heads.** Every section head is centered over what follows: a two-tone headline, an optional lead, and optional actions centered as a row. A two-column split (1fr and 1fr, 72px apart, vertically centered) puts the headline, lead and a ghost action beside a working figure, the year of payments. That split is never used for the hero.
+**Section heads.** Every section head is centered over what follows: a marked headline (The Marker Rule), an optional lead, and optional actions centered as a row. A two-column split (1fr and 1fr, 72px apart, vertically centered) puts the headline, lead and a ghost action beside a working figure, the year of payments. That split is never used for the hero.
 
 **The hero.** Centered and padded 40px from the masthead (64px from 960px down, 36px on phones). It holds the display headline, a lead 16px below and the check bar 24px below that, at most 560px wide. A Fine note follows. Then, 32px down and the full column wide, comes the answer window, with a Fine note under it saying the example is made up. Last is the strip of assistant chips under a Label, padded 56px over 88px. On a laptop the top half of the answer window shows above the fold. On phones the field and button stack and the answer column starts right under them.
 
@@ -361,7 +363,7 @@ Text selection uses a pale green wash (#d5ead9) under ink text.
 
 **The masthead** is sticky, on the ground, at least 64px tall (60px on phones) and closed by a Hairline. The wordmark sits left. On the right are Blog, Reports, Compare and Pricing in 15px gray, 28px apart, then the green "Free check". Below 561px the masthead holds the wordmark, "Free check" and a 44px menu button. The links drop down under the bar as a ground-colored panel with the Lift and hairlines between links, and the menu button turns into a cross.
 
-**Breakpoints.** 960px (two columns become one, the answer window loses its rank column) and 560px (phone layout, the answer window loses its question rail). Wider rules apply from 561px (the second tone breaks onto its own line), 961px (two-up index lists) and 1180px (the contents rail).
+**Breakpoints.** 960px (two columns become one, the answer window loses its rank column) and 560px (phone layout, the answer window loses its question rail). Wider rules apply from 561px (the marked part of a headline takes its own line), 961px (two-up index lists) and 1180px (the contents rail).
 
 ## Elevation & Depth
 
@@ -375,12 +377,12 @@ The system is hybrid. Tone does most of the layering (ground, Card White, Panel 
 - **Ring** (`box-shadow: inset 0 0 0 1px #d4d4d0, 0 1px 2px rgba(20, 20, 20, 0.04)`): the ghost button's outline, drawn inside so it does not change the size. Assistant chips and the current question in the answer window take the same ring in Hairline.
 - **Featured ring** (`border: 1px solid #141414; box-shadow: inset 0 0 0 1px #141414` plus the Raise): the plan the visitor is pointed to.
 - **First action** (`box-shadow: 0 12px 24px -12px rgba(20, 20, 20, 0.5)`): the filled first row of an action list.
-- **Focus** (`outline: 2px solid #0b6b3a; outline-offset: 3px`): every focusable element. The offset is 0 on the check field. On the dark band the ring turns Band Ink, because Link Green falls below 3:1 on Closing Black.
+- **Focus** (`outline: 2px solid #2e6a3c; outline-offset: 3px`): every focusable element. The offset is 0 on the check field. On the dark band the ring turns Band Ink, because Link Green falls below 3:1 on Closing Black.
 
 ### Named Rules
 **The Two Heights Rule.** Cards take the Lift and the featured plan takes the Raise. Example windows on the Wallpaper take the window shadow (a 0.5px dark ring, a close 2px shadow and a soft drop). There is no other level.
 
-**The Desktop Rule.** Every illustrative piece of the product is shown as a macOS window on the Wallpaper, a soft peach, periwinkle and lavender gradient (`--wallpaper`) that is decoration only and never carries data. The hero is a full window on a 22px desk whose lower edge crops it. Step cards and free-check cards open on a Wallpaper window (272px, 312px for the free check, 248px on phones) holding a small window cropped at the hairline. The year figure and the tally sit whole on a small desk (32px of Wallpaper on every side, 16px on phones). Report examples sit on a Wallpaper band. A small window has 11px corners, a 36px bar on #fafaf9 with 10px traffic lights (#ff5f57, #febc2e, #28c840), a 12.5px gray title and, where the content is invented, the Example tag at its right. Traffic-light colours belong to the window chrome only. A closed white panel with a border on all four sides means real data, and is used only for the visitor's own result.
+**The Desktop Rule.** Every illustrative piece of the product is shown as a macOS window on the Wallpaper, a soft sage, mint and leaf-green gradient (`--wallpaper`, owner's request on 2026-12-03, replacing peach and lavender) that is decoration only and never carries data. Window shadows take a green-gray tint (rgba(25, 50, 32)). The hero is a full window on a 22px desk whose lower edge crops it. Step cards and free-check cards open on a Wallpaper window (272px, 312px for the free check, 248px on phones) holding a small window cropped at the hairline. The year figure and the tally sit whole on a small desk (32px of Wallpaper on every side, 16px on phones). Report examples sit on a Wallpaper band. A small window has 11px corners, a 36px bar on #fafaf9 with 10px traffic lights (#ff5f57, #febc2e, #28c840), a 12.5px gray title and, where the content is invented, the Example tag at its right. Traffic-light colours belong to the window chrome only. A closed white panel with a border on all four sides means real data, and is used only for the visitor's own result.
 
 ## Shapes
 
@@ -463,11 +465,11 @@ Two ways of counting money and questions in squares.
 One 800px column under a centered headline. Rows are ruled in Strong Hairline and at least 64px tall, with the question at 17px 500 and a 20px gray chevron that turns 180 degrees when open (0.25s). The answer is 16px/1.6 gray, max 64ch. Native details and summary, no script.
 
 ### Closing Band and Footer (signature)
-- **Closing band:** Closing Black, padded 120px over 96px (80px over 64px on phones). Everything is centered: a two-tone headline in Band Ink and Band Gray (max 20ch), a lead in Band Gray, the primary button and a ghost button on the band. On the landing a Band Hairline (max 560px) follows, then a 13px Band Gray label "Asked with web search" over one row of 40px chips (Band Raised, 10px corners, Band Hairline ring), each with the model's mark in its maker's colour and its name at 15px 500; Gemini adds "in reports" at 13px Band Gray.
+- **Closing band:** Closing Black, padded 120px over 96px (80px over 64px on phones). Everything is centered: a headline in Band Ink whose marked part stays ink on the Highlighter Green band (max 20ch), a lead in Band Gray, the primary button and a ghost button on the band. On the landing a Band Hairline (max 560px) follows, then a 13px Band Gray label "Asked with web search" over one row of 40px chips (Band Raised, 10px corners, Band Hairline ring), each with the model's mark in its maker's colour and its name at 15px 500; Gemini adds "in reports" at 13px Band Gray.
 - **Footer:** the same surface continues below. On the left are the wordmark in Band Ink, one line in Band Gray and a row of 20px social marks (Facebook, X, Discord, Capterra) in Band Gray, 18px apart; the owner keeps them, and each becomes a link when its profile exists. Then come three link lists (Product, Compare with every comparison listed by the other tool's name, Legal), each under a Label in Band Ink, with 15px Band Gray links that go to Band Ink on hover. A Band Hairline closes it over 13px small print, the copyright left and "One brand per report · No subscription" right. The columns run 1.4, 0.8, 1.2 and 0.8, and collapse to two on phones. Pages without a closing call go straight from the ground into the footer.
 
 ### Reading Pages
-- **Header:** breadcrumbs, a two-tone headline, a lead and a Fine dateline ("Published · Updated · min read"), closed by a Strong Hairline 40px below.
+- **Header:** breadcrumbs, a marked headline, a lead and a Fine dateline ("Published · Updated · min read"), closed by a Strong Hairline 40px below.
 - **Prose:** 18px/1.65 Reading Ink at 68ch. Headings are 30px and 21px at 500. Links are Link Green 500 with a 1px underline that thickens to 2px on hover. Ordered-list markers are ink 600 and bullets Quiet Gray. Blockquotes are white cards with the Lift at 19px 500. Inline code sits on Sunk Gray, and code blocks are white hairline boxes in 13px mono.
 - **Article answer card:** a buyer question and an invented answer as a white card with the Lift. A 13px head row ("Buyer question" / "Example answer") sits over a hairline. The question is a right-aligned chat bubble, the answer is 16px with superscript citation numbers, and the sources sit in a hairline list with Sunk Gray number chips. A dashed missing-brand row on Panel Tint closes it, with the brand at 600 and the outcome in 13px gray.
 - **Tables:** inside a white scroll container (12px corners, the Lift) that shows a soft shadow on the side still to scroll. The head row is on Panel Tint at 13px gray and the rows are ruled in Hairline. On phones each row stacks into a block with every value under its column name.
@@ -477,7 +479,7 @@ One 800px column under a centered headline. Rows are ruled in Strong Hairline an
 
 ### Do:
 - **Do** keep all styling in `site/src/styles/mentiontally.css`, the single stylesheet imported once by `Base.astro`. Inline style is only for a dynamic custom property (`--t` stream delays, `--w` bar widths, `--i` month order).
-- **Do** keep green to actions: Action Green (#0b8043) fills buttons, and Link Green (#0b6b3a) is for action links, the focus ring and the caret.
+- **Do** keep saturated green to actions: Action Green (#397e49) fills buttons, and Link Green (#2e6a3c) is for action links, the focus ring and the caret. Highlighter Green (#d9e9da) is the headline band and the selection.
 - **Do** set a headline in two tones when its copy has a natural second part, with the gray span on words already there.
 - **Do** center every section head over what follows.
 - **Do** show the product through its own fragments. An illustrative fragment fades at a card's foot or is cropped by a step card's window. The visitor's own data sits in closed flat panels.
@@ -488,7 +490,8 @@ One 800px column under a centered headline. Rows are ruled in Strong Hairline an
 - **Do** honor reduced motion: the answer stream, bar fills, the tally and the year figure show their final state.
 
 ### Don't:
-- **Don't** use green for data, headlines, second tones, tags, bars, scores or decoration.
+- **Don't** use green for data, headline text, tags, bars, scores or decoration; the Highlighter band behind a headline's second part is the one green a headline gets.
+- **Don't** bring back the gray second headline tone: the owner dropped it on 2026-12-03 as too close to Peec AI.
 - **Don't** colour a score, a verdict or a missing brand by status: no red for weak, no green for good.
 - **Don't** use an em dash anywhere in the copy.
 - **Don't** put an eyebrow or kicker above a headline. A Label names a figure, list or fragment, never a section.
@@ -500,4 +503,4 @@ One 800px column under a centered headline. Rows are ruled in Strong Hairline an
 - **Don't** add a third shadow level, a coloured glow or a hard offset shadow.
 - **Don't** add a second stylesheet, `<style>` blocks in components, or a CSS framework.
 - **Don't** split the hero into copy beside a decorative figure.
-- **Don't** bring back the retired world: a white page, the hex pixel score, the hex tile floor, pixel separators, Funnel Display or green headline tones.
+- **Don't** bring back the retired world: a white page, the hex pixel score, the hex tile floor, pixel separators, Funnel Display or headline words set in green.
