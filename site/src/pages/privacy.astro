@@ -8,13 +8,14 @@ import {
 
 const title = 'Privacy Policy | MentionTally';
 const description = 'What data MentionTally holds when you check a website domain or buy a one-time report, which providers process it, and how to use your privacy rights.';
-const updated = '2026-12-02';
+const updated = '2026-12-03';
 
 const processors = [
   ['Cloudflare', 'Hosting, database, file storage and Turnstile bot protection', 'Checked domains, scan results, order emails, keyed IP hashes and Turnstile checks'],
   ['OpenRouter', 'AI answers from OpenAI, Perplexity and Google models', 'Buyer questions and the checked domain’s public info (never the buyer’s email)'],
-  ['Stripe', 'One-time payment processing', 'Checkout and payment details (we never see card details)'],
-  ['Email delivery provider', 'Delivering paid report links by email', 'Buyer email address and private report link'],
+  ['Railway', 'Running the AI checks and building paid reports', 'Checked domains, buyer questions and scan results (never the buyer’s email)'],
+  ['Stripe (Link)', 'One-time payments as merchant of record: payment, receipt, invoice, sales tax and VAT', 'Name, email, billing address and payment details (we never see card details)'],
+  ['Cloudflare Email Service', 'Delivering paid report links and answering email', 'Buyer email address and private report link'],
 ];
 
 const toc = [
@@ -59,7 +60,7 @@ const schemas = [
         <Breadcrumbs items={breadcrumbs} />
         <h1 class="headline">Privacy Policy</h1>
         <p class="lead">What data MentionTally holds when you check a domain or buy a one-time report, who processes it, and how to ask for access or deletion.</p>
-        <p class="fine">Updated <time datetime={updated}>December 2, 2026</time></p>
+        <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
       </header>
 
       <nav class="toc" aria-label="On this page">
@@ -75,8 +76,8 @@ const schemas = [
         <p>When you enter a website domain on MentionTally, we read public pages of that site, ask AI assistants buyer questions through the OpenRouter API (models from OpenAI, Perplexity and Google), and show an AI visibility score on a page with an unguessable link. Paid reports ($9 repair report and $19 Beat Them report) are one-time purchases with no subscription and no account, delivered by email as a private link.</p>
 
         <h2 id="who-runs-mentiontally">Who runs MentionTally</h2>
-        <p>MentionTally is run by an individual based in Romania (EU): [OPERATOR NAME], [ADDRESS], Romania.</p>
-        <p>You can reach us about privacy at [CONTACT EMAIL].</p>
+        <p>MentionTally is based in Romania (EU).</p>
+        <p>You can reach us about privacy at <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a>.</p>
 
         <h2 id="data-we-hold">What data we hold</h2>
         <p>We store only what we need to run domain checks, prevent abuse and deliver paid reports:</p>
@@ -128,15 +129,15 @@ const schemas = [
 
         <h2 id="retention">How long we keep data</h2>
         <p>We keep scan data, keyed IP hashes and order email addresses for 12 months.</p>
-        <p>You can ask us to delete your personal data earlier by emailing [CONTACT EMAIL].</p>
+        <p>You can ask us to delete your personal data earlier by emailing <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a>.</p>
 
         <h2 id="your-rights">Your privacy rights</h2>
         <p>Under GDPR, you have the right to ask for access to your personal data, correction of inaccurate data, deletion of your data, and to object to processing based on legitimate interest.</p>
-        <p>Send any request to [CONTACT EMAIL]. You also have the right to complain to the Romanian data protection authority, ANSPDCP.</p>
-        <p>California residents can ask for access to or deletion of their personal data in the same way by emailing [CONTACT EMAIL]. We do not sell personal data.</p>
+        <p>Send any request to <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a>. You also have the right to complain to the Romanian data protection authority, ANSPDCP.</p>
+        <p>California residents can ask for access to or deletion of their personal data in the same way by emailing <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a>. We do not sell personal data.</p>
 
         <h2 id="contact">Contact</h2>
-        <p>Email [CONTACT EMAIL] or write to [OPERATOR NAME], [ADDRESS], Romania.</p>
+        <p>Email <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a>.</p>
         <p>See also our <a href="/terms/">Terms of Use</a>, <a href="/security/">Security</a> and <a href="/imprint/">Imprint</a> pages.</p>
       </div>
     </article>
