@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/config/data/templates/navigation/project-detail.html"
+        ],
+        "createdAt": "2026-12-03T12:08:03.159Z",
+        "reason": "agent decided: the detector does not run the Tailwind CDN script, so every role reads 16px; the classes set h2 30/36px, h1 and h3 18/20px, body 14/16px"
+      }
+    ]
+  }
+}
