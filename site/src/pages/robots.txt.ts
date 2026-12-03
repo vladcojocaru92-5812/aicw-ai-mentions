@@ -20,8 +20,9 @@ export const GET: APIRoute = ({ site }) => {
     'Disallow: /api/',
     'Disallow: /thanks/',
     'Disallow: /score/',
+    'Disallow: /r/',
     '',
-    ...AI_CRAWLERS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /thanks/', 'Disallow: /score/', '']),
+    ...AI_CRAWLERS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /thanks/', 'Disallow: /score/', 'Disallow: /r/', '']),
   ];
 
   if (site) {
