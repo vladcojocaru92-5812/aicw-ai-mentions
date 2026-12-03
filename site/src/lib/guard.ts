@@ -1,6 +1,8 @@
 // What stands between a visitor and a paid model call (geox.md 2.0.4, point 1): Turnstile checked on the server, 3 checks a
 // day from an address, a daily cap for everyone, and the same domain within a day gets the check it already has.
 export const CHECKS_PER_IP = 3;
+// Max Stripe Checkout sessions one address (/64 for IPv6) can start in 24 hours.
+export const ORDERS_PER_IP = 10;
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -56,4 +58,19 @@ export async function reserveCheck(db: D1Database, id: string, domain: string, i
   if (existing) return { ok: false, existing: existing.id, reason: 'domain' };
   const fromIp = await db.prepare(`SELECT COUNT(*) AS n FROM checks WHERE ip_hash = ? AND created_at > ${day}`).bind(ipHash).first<{ n: number }>();
   return { ok: false, existing: null, reason: (fromIp?.n ?? 0) >= CHECKS_PER_IP ? 'ip' : 'cap' };
+}
+
+/** Reserves a paid checkout order atomically in D1, capped per keyed IP hash over the last 24 hours. */
+export async function reserveOrder(
+  db: D1Database,
+  order: { brand: string; domain: string; email: string; plan: string; checkId: string | null; ipHash: string },
+): Promise<{ ok: true; id: number } | { ok: false }> {
+  const day = "datetime('now', '-1 day')";
+  const done = await db.prepare(`INSERT INTO requests (brand, domain, email, plan, check_id, ip_hash)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6
+    WHERE (SELECT COUNT(*) FROM requests WHERE ip_hash = ?6 AND created_at > ${day}) < ?7`)
+    .bind(order.brand, order.domain, order.email, order.plan, order.checkId, order.ipHash, ORDERS_PER_IP).run();
+  if (done.meta.changes !== 1) return { ok: false };
+  const id = Number(done.meta.last_row_id);
+  return Number.isInteger(id) && id > 0 ? { ok: true, id } : { ok: false };
 }

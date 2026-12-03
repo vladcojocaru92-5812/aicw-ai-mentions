@@ -20,15 +20,34 @@
 			"migrations_dir": "migrations"
 		}
 	],
+	"r2_buckets": [
+		{
+			"binding": "REPORTS",
+			"bucket_name": "mentiontally-reports"
+		}
+	],
+	"workflows": [
+		{
+			"name": "mentiontally-report",
+			"binding": "REPORT_WORKFLOW",
+			"class_name": "ReportWorkflow"
+		}
+	],
+	"send_email": [
+		{
+			"name": "EMAIL"
+		}
+	],
 	// The free checks everyone together can start in 24 hours (each one costs up to $0.08 in model calls). Required:
-	// without it no check runs.
+	// without it no check runs. SITE_URL is used by background workflows to build private report links.
 	"vars": {
-		"FREE_CHECKS_PER_DAY": "50"
+		"FREE_CHECKS_PER_DAY": "50",
+		"SITE_URL": "https://mentiontally.com"
 	},
-	// Set with `npx wrangler secret put <name>` (README.md); locally in .dev.vars. Dev runs without ENGINE_*.
-	"secrets": {
-		"required": ["TURNSTILE_SECRET_KEY", "IP_HASH_KEY", "ENGINE_URL", "ENGINE_SECRET"]
-	},
+	// Secrets (TURNSTILE_SECRET_KEY, IP_HASH_KEY, ENGINE_URL, ENGINE_SECRET, plus optional STRIPE_*):
+	// set with `npx wrangler secret put <name>` (README.md) or locally in .dev.vars.
+	// ponytail: omit secrets.required because Wrangler 4 silently drops any .dev.vars key not listed there,
+	// and Stripe secrets must stay optional until the live account is approved.
 	"observability": {
 		"enabled": true
 	}

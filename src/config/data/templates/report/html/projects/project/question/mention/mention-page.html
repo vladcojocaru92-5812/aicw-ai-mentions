@@ -547,13 +547,15 @@ By accessing or using this report, you acknowledge that you have read, understoo
     </script>
     <!-- Dark mode init + Year -->
     <script>
-        if (localStorage.getItem('aicwDarkMode') === 'true') {
-            document.documentElement.classList.add('dark');
-        }
+        try {
+            if (localStorage.getItem('aicwDarkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
         // Toggle dark mode
         function toggleDarkMode() {
             const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('aicwDarkMode', isDark.toString());
+            try { localStorage.setItem('aicwDarkMode', isDark.toString()); } catch (e) {}
         }
         // Set current year in footer
         var yearEl = document.getElementById('currentYear');
