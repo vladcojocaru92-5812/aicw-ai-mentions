@@ -815,15 +815,17 @@ By accessing or using this report, you acknowledge that you have read, understoo
         // Set current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Apply dark mode on page load
-        if (localStorage.getItem('aicwDarkMode') === 'true') {
-            document.documentElement.classList.add('dark');
-        }
+        // Apply dark mode on page load (guarded because CSP sandboxed reports have no localStorage)
+        try {
+            if (localStorage.getItem('aicwDarkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
 
         // Toggle dark mode
         function toggleDarkMode() {
             const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('aicwDarkMode', isDark.toString());
+            try { localStorage.setItem('aicwDarkMode', isDark.toString()); } catch (e) {}
         }
 
         // Tab switching

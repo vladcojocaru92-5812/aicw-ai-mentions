@@ -5,6 +5,8 @@ import { contentTypeForPath, sanitizeReportPath } from './report-files.ts';
 
 const NOINDEX_META = '<meta name="robots" content="noindex" />';
 const HAS_NOINDEX_META = /<meta\s+[^>]*(?:name=["']robots["'][^>]*content=["'][^"']*noindex|content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["'])/i;
+// Reports render LLM answers and scraped pages on our origin: isolate them in an opaque-origin sandbox.
+const REPORT_CSP = 'sandbox allow-scripts allow-popups';
 
 function ensureNoindexMeta(html: string): string {
   if (HAS_NOINDEX_META.test(html)) return html;
@@ -62,6 +64,7 @@ export async function serveReport(request: Request, bucket: R2Bucket | undefined
       status: 200,
       headers: {
         'Content-Type': head.httpMetadata?.contentType || contentTypeForPath(relPath),
+        'Content-Security-Policy': REPORT_CSP,
         'X-Robots-Tag': 'noindex',
         'Cache-Control': 'private, no-store',
         'Referrer-Policy': 'no-referrer',
@@ -75,6 +78,7 @@ export async function serveReport(request: Request, bucket: R2Bucket | undefined
 
   const headers = new Headers({
     'Content-Type': obj.httpMetadata?.contentType || contentTypeForPath(relPath),
+    'Content-Security-Policy': REPORT_CSP,
     'X-Robots-Tag': 'noindex',
     'Cache-Control': 'private, no-store',
     'Referrer-Policy': 'no-referrer',
