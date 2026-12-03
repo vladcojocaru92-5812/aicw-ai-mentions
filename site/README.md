@@ -22,8 +22,9 @@ npx wrangler secret put IP_HASH_KEY              # any long random string: opens
 PUBLIC_TURNSTILE_SITE_KEY=<site key> npm run build && npx wrangler deploy
 ```
 
-**Retention:** every day at 03:17 UTC (`triggers.crons` in `wrangler.jsonc`, `src/worker.ts`) the Worker deletes R2 reports
-in `mentiontally-reports` older than 12 months, then deletes expired checks and requests in D1, as the privacy page says.
+**Retention and alerts:** every day at 03:17 UTC (`triggers.crons` in `wrangler.jsonc`, `src/worker.ts`) the Worker logs
+and re-alerts `hello@mentiontally.com` for any paid order still undelivered after 1 hour, then deletes R2 reports in
+`mentiontally-reports` and expired checks and requests in D1 older than 12 months, as the privacy page says.
 `npx wrangler deploy` sets the schedule; nothing else to do.
 
 ## The engine service on Railway (geox.md 2.0.4, points 2 and 6)
@@ -65,8 +66,10 @@ repo root. Every check or report then calls OpenRouter: it costs money.
 ## Payments and automated report delivery (geox.md 2.0.4, points 5-7)
 
 Without `STRIPE_SECRET_KEY` on the Worker, `POST /api/request/` keeps using the concierge D1 flow below and redirects to
-`/thanks/`. Set the Stripe secrets below only when you are ready to turn on hosted Checkout with Managed Payments (Stripe
-as Merchant of Record).
+`/thanks/`. Once `STRIPE_SECRET_KEY` is set, Checkout requires `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_REPAIR`/`STRIPE_PRICE_BEAT`
+and `IP_HASH_KEY` (returning 503 if any is missing, so buyers are never charged while webhooks cannot be verified) and limits
+checkout sessions per IP hash over 24 hours. Set the Stripe secrets below only when you are ready to turn on hosted Checkout
+with Managed Payments (Stripe as Merchant of Record).
 
 ### 1. Cloudflare R2, D1 migration and Email Sending
 

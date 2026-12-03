@@ -1,8 +1,64 @@
-// The privacy page keeps scan data, keyed IP hashes, order emails and paid reports for 12 months:
-// every day the cron (src/worker.ts) deletes R2 reports older than 12 months, then deletes the
-// expired checks and requests in D1 (geox.md 2.0.4, point 6).
+// Daily cron tasks (src/worker.ts):
+//   1. Alert hello@mentiontally.com and log any paid order still undelivered after 1 hour.
+//   2. Delete R2 reports and D1 checks/requests older than 12 months (geox.md 2.0.4, point 6).
+import { sendFailureAlert } from './email.ts';
+
 const OLDER = "created_at < datetime('now', '-12 months')";
+const STUCK_PAID = "paid_at IS NOT NULL AND delivered_at IS NULL AND paid_at < datetime('now', '-1 hour')";
 const R2_DELETE_BATCH = 1000;
+
+type StuckOrder = {
+  id: number;
+  brand: string;
+  domain: string;
+  email: string;
+  plan: string;
+  check_id: string | null;
+  report_id: string | null;
+  stripe_session_id: string | null;
+  paid_at: string;
+  error: string | null;
+};
+
+/** Logs every paid order undelivered for over an hour and re-sends the failure alert email. */
+export async function alertUndeliveredOrders(
+  db: D1Database,
+  email: SendEmail | undefined,
+  opts: { from?: string; to?: string } = {},
+): Promise<number> {
+  const rows = await db.prepare(
+    `SELECT id, brand, domain, email, plan, check_id, report_id, stripe_session_id, paid_at, error
+     FROM requests WHERE ${STUCK_PAID} ORDER BY paid_at ASC`
+  ).all<StuckOrder>();
+
+  const stuck = rows.results ?? [];
+  for (const row of stuck) {
+    const detail = row.error
+      ? `Paid at ${row.paid_at} and still undelivered after 1 hour. Last error: ${row.error}`
+      : `Paid at ${row.paid_at} and still undelivered after 1 hour (no error recorded).`;
+    console.error(`undelivered paid order #${row.id} (${row.domain}, session ${row.stripe_session_id ?? 'none'}): ${detail}`);
+    if (!email) continue;
+    try {
+      await sendFailureAlert(email, {
+        from: opts.from,
+        to: opts.to,
+        subject: `[MentionTally] Undelivered paid order #${row.id} (${row.domain})`,
+        orderId: row.id,
+        sessionId: row.stripe_session_id ?? 'unknown',
+        domain: row.domain,
+        brand: row.brand,
+        plan: row.plan,
+        email: row.email,
+        checkId: row.check_id,
+        reportId: row.report_id,
+        error: detail,
+      });
+    } catch (err) {
+      console.error(`undelivered alert email failed for order #${row.id}:`, err instanceof Error ? err.message : String(err));
+    }
+  }
+  return stuck.length;
+}
 
 async function deleteKeys(bucket: R2Bucket, keys: string[]): Promise<void> {
   for (let i = 0; i < keys.length; i += R2_DELETE_BATCH) {

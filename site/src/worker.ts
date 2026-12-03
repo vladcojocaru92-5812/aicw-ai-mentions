@@ -2,7 +2,7 @@
 // the daily 12-month cleanup (triggers.crons in wrangler.jsonc) and the delivery Workflow.
 import server from '@astrojs/cloudflare/entrypoints/server';
 import { serveReport } from './lib/report-serve.ts';
-import { deleteOldData } from './lib/retention.ts';
+import { alertUndeliveredOrders, deleteOldData } from './lib/retention.ts';
 
 export { ReportWorkflow } from './lib/report-workflow.ts';
 
@@ -13,6 +13,13 @@ export default {
     return server.fetch(request, env, ctx);
   },
   async scheduled(_controller, env, ctx) {
-    ctx.waitUntil(deleteOldData(env.DB, env.REPORTS));
+    ctx.waitUntil((async () => {
+      try {
+        await alertUndeliveredOrders(env.DB, env.EMAIL, { from: env.REPORT_FROM_EMAIL, to: env.ALERT_EMAIL });
+      } catch (err) {
+        console.error('undelivered order sweep failed:', err instanceof Error ? err.message : String(err));
+      }
+      await deleteOldData(env.DB, env.REPORTS);
+    })());
   },
 } satisfies ExportedHandler<Env>;
