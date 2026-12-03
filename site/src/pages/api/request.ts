@@ -38,6 +38,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return text('Run a free visibility check for your website before ordering a report.', 400);
   }
 
+  const priceId = plan === 'beat' ? env.STRIPE_PRICE_BEAT : env.STRIPE_PRICE_REPAIR;
+  if (!priceId) return text('Checkout is not configured for this report right now.', 503);
+
   const orderBrand = check.brand || brand;
   const orderDomain = check.domain || domain;
   const inserted = await env.DB.prepare('INSERT INTO requests (brand, domain, email, plan, check_id) VALUES (?, ?, ?, ?, ?)')
@@ -48,13 +51,13 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   try {
     const session = await createCheckoutSession({
       secretKey: env.STRIPE_SECRET_KEY,
+      priceId,
       orderId,
       plan,
       domain: orderDomain,
       email,
       checkId,
       origin: new URL(request.url).origin,
-      priceId: plan === 'beat' ? env.STRIPE_PRICE_BEAT : env.STRIPE_PRICE_REPAIR,
     });
     await env.DB.prepare('UPDATE requests SET stripe_session_id = ? WHERE id = ?').bind(session.id, orderId).run();
     return redirect(session.url, 303);

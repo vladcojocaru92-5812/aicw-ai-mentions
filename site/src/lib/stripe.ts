@@ -5,45 +5,29 @@ import type { Plan } from './request.ts';
 const CHECKOUT_API = 'https://api.stripe.com/v1/checkout/sessions';
 // Managed Payments on Checkout reached GA in 2026-04-22.dahlia.
 export const STRIPE_API_VERSION = '2026-04-22.dahlia';
-// Electronically Delivered Information Services - Business Use (eligible for Managed Payments).
-export const MANAGED_PAYMENTS_TAX_CODE = 'txcd_10701410';
 export const WEBHOOK_TOLERANCE_SECONDS = 300;
-
-export const PLAN_CATALOG: Record<Plan, { amount: number; name: (domain: string) => string; description: string }> = {
-  repair: {
-    amount: 900,
-    name: (domain) => `MentionTally Repair Report (${domain})`,
-    description: 'One-time AI visibility repair report: six buyer questions, cited pages, actions and full answers.',
-  },
-  beat: {
-    amount: 1900,
-    name: (domain) => `MentionTally Beat Them Report (${domain})`,
-    description: 'One-time AI visibility repair report plus two comparison questions and your top three competitors.',
-  },
-};
 
 export type CheckoutInput = {
   secretKey: string;
+  priceId: string;
   orderId: number;
   plan: Plan;
   domain: string;
   email: string;
   checkId: string | null;
   origin: string;
-  priceId?: string;
 };
 
 export type CheckoutSession = { id: string; url: string };
 
 /**
  * Creates a one-time Stripe Checkout Session with Managed Payments enabled, idempotent per orderId.
- * Managed Payments handles tax, payment methods, receipts, invoices and standard checkout copy,
- * so automatic_tax, tax_id_collection, payment_method_types, custom_text, invoice_creation and
- * shipping parameters are intentionally omitted.
+ * Uses pre-created Stripe Price IDs (carrying tax_code txcd_10701410). Managed Payments handles tax,
+ * payment methods, receipts, invoices and standard checkout copy, so automatic_tax, tax_id_collection,
+ * payment_method_types, custom_text, invoice_creation and shipping parameters are intentionally omitted.
  */
 export async function createCheckoutSession(input: CheckoutInput): Promise<CheckoutSession> {
   const origin = input.origin.replace(/\/+$/, '');
-  const item = PLAN_CATALOG[input.plan];
   const form = new URLSearchParams();
   form.set('mode', 'payment');
   form.set('managed_payments[enabled]', 'true');
@@ -51,22 +35,12 @@ export async function createCheckoutSession(input: CheckoutInput): Promise<Check
   form.set('customer_email', input.email);
   form.set('success_url', `${origin}/thanks/?paid=1&session_id={CHECKOUT_SESSION_ID}`);
   form.set('cancel_url', input.checkId ? `${origin}/score/${input.checkId}/` : `${origin}/`);
+  form.set('line_items[0][price]', input.priceId);
+  form.set('line_items[0][quantity]', '1');
   form.set('metadata[order_id]', String(input.orderId));
   form.set('metadata[plan]', input.plan);
   form.set('metadata[domain]', input.domain);
   if (input.checkId) form.set('metadata[check_id]', input.checkId);
-
-  if (input.priceId) {
-    form.set('line_items[0][price]', input.priceId);
-    form.set('line_items[0][quantity]', '1');
-  } else {
-    form.set('line_items[0][price_data][currency]', 'usd');
-    form.set('line_items[0][price_data][unit_amount]', String(item.amount));
-    form.set('line_items[0][price_data][product_data][name]', item.name(input.domain));
-    form.set('line_items[0][price_data][product_data][description]', item.description);
-    form.set('line_items[0][price_data][product_data][tax_code]', MANAGED_PAYMENTS_TAX_CODE);
-    form.set('line_items[0][quantity]', '1');
-  }
 
   const res = await fetch(CHECKOUT_API, {
     method: 'POST',
