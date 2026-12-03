@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import { absoluteUrl, buildBreadcrumbSchema } from '../lib/seo.ts';
+
+const title = 'One-Time AI Visibility Reports: $9 and $19 | MentionTally';
+const description = 'What the $9 repair report and the $19 Beat Them report contain, why they cost less than a monthly AI visibility tracker, and when a subscription is the better buy.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Paid reports', path: '/reports/' },
+];
+const pageUrl = absoluteUrl('/reports/', Astro.site);
+const schemas = [
+  { '@type': 'WebPage', name: 'Paid reports', description, inLanguage: 'en', ...(pageUrl && { url: pageUrl }) },
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+];
+
+const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+
+// Prices and limits in the right column are the ones on the comparison pages, with the dates they were seen.
+const versus = [
+  ['You pay', '$9 or $19, once', 'Every month. The trackers we compared start between EUR 29 and $99 a month (seen Nov 30 and Dec 2, 2026).'],
+  ['You get', 'One report: the actions to take, with the answers and pages behind each', 'A dashboard that keeps updating'],
+  ['Questions', 'Six buyer questions, eight in Beat Them', 'From 20 prompts to more than 1,000, depending on the plan'],
+  ['Over time', 'One snapshot. Order a new report after you publish changes.', 'A history you can chart, day after day'],
+  ['Account', 'None. The report opens from a private link.', 'A sign-up and a login'],
+];
+---
+
+<Base title={title} description={description} schemas={schemas}>
+  <main>
+    <section class="wrap pitch" aria-labelledby="headline">
+      <div>
+        <h1 id="headline" class="display">Ask once. <span class="h-2">Pay once.</span></h1>
+        <p class="lead">A tracker asks its prompts again every day and bills you every month. A MentionTally report asks the questions your buyers would ask, once, and tells you what to change on your site. That is why it costs $9.</p>
+        <div class="close-actions">
+          <a class="btn" href="/?plan=repair#check">Get my repair report for $9</a>
+          <a class="btn ghost" href="/#check">Start with the free check</a>
+        </div>
+      </div>
+
+      <figure class="paper tally" aria-label="Six questions asked once, beside 9,125 checks a year from a tracker that asks 25 prompts every day">
+        <div class="tally-row">
+          <p>Repair report</p><p class="year-sum">6 questions, asked once</p>
+          <canvas data-squares="6" aria-hidden="true"></canvas>
+        </div>
+        <div class="tally-row">
+          <p>Daily tracker, 25 prompts</p><p class="year-sum"><span data-count>9,125</span> checks a year</p>
+          <canvas data-squares="9125" aria-hidden="true"></canvas>
+        </div>
+        <figcaption class="fine">Illustration. One square is one question asked on one day. Trackers differ in how many prompts they follow and how often they ask.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="get">
+      <div class="wrap">
+        <h2 id="get" class="headline">What you get <span class="h-2">for $9 and for $19</span></h2>
+        <p class="lead">Both reports start from your free score and are about one brand: yours.</p>
+
+        <div class="ticket-wrap">
+          <div class="ticket">
+            <div class="ticket-main">
+              <p class="printed-head">Repair report</p>
+              <div class="ticket-item">
+                <h3>Six buyer questions, every answer in full</h3>
+                <p>Six questions a buyer in your category would ask, put to AI assistants with web search. You read each answer as it was given.</p>
+              </div>
+              <div class="ticket-item">
+                <h3>Who is named and which pages are cited</h3>
+                <p>Where you are named, who is named instead, the pages the answers cite and whether those pages name you.</p>
+              </div>
+              <div class="ticket-item">
+                <h3>Actions with the evidence for each</h3>
+                <p>The actions to take, each with the answers and pages behind it, and paste-ready files where your site needs them, such as FAQ markup with your questions or structured data.</p>
+              </div>
+            </div>
+            <p class="ticket-stub"><span class="amount">$9</span><span>once</span></p>
+          </div>
+
+          <div class="ticket">
+            <div class="ticket-main">
+              <p class="printed-head">Beat Them report</p>
+              <div class="ticket-item">
+                <h3>Everything in the repair report</h3>
+                <p>The six questions, the answers, the cited pages, the actions and the files.</p>
+              </div>
+              <div class="ticket-item">
+                <h3>Two head-to-head questions</h3>
+                <p>Two more questions that put you beside the competitors the assistants name.</p>
+              </div>
+              <div class="ticket-item">
+                <h3>Your three most named competitors, side by side</h3>
+                <p>Who is named most on each question, the sources that name them and not you, and their pages the answers cite. <a href="/sample/beat-them/">See a sample Beat Them report</a>.</p>
+              </div>
+            </div>
+            <p class="ticket-stub plain"><span class="amount">$19</span><span>once</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why">
+      <div class="wrap">
+        <h2 id="why" class="headline">Why it costs $9 <span class="h-2">and not a monthly fee</span></h2>
+        <dl class="reasons">
+          <div>
+            <dt>It runs once</dt>
+            <dd>A report pays for one run: six questions put to three AI models. A tracker repeats its calls every day, for every prompt it follows.</dd>
+          </div>
+          <div>
+            <dt>There is no software to keep</dt>
+            <dd>No account, no dashboard, no seats. The report is a page you open from a link and keep.</dd>
+          </div>
+          <div>
+            <dt>Rules do the scoring</dt>
+            <dd>The score and the findings are worked out from the answers by fixed rules. No analyst writes them, and no AI grades the AI.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="versus">
+      <div class="wrap">
+        <h2 id="versus" class="headline">A report <span class="h-2">or a tracker?</span></h2>
+        <div class="paper versus">
+          <table>
+            <thead>
+              <tr><td></td><th scope="col">MentionTally report</th><th scope="col">Monthly tracker</th></tr>
+            </thead>
+            <tbody>
+              {versus.map(([row, ours, theirs]) => <tr><th scope="row">{row}</th><td>{ours}</td><td>{theirs}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine versus-note">Tool by tool, with dated prices: <a href="/compare/">see the comparisons</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="subscribe">
+      <div class="wrap split">
+        <div>
+          <h2 id="subscribe" class="headline">When a subscription <span class="h-2">is worth paying for</span></h2>
+          <p class="lead">A one-time report is not the right tool for everyone. Pay for a tracker if:</p>
+          <ul class="worth">
+            <li>You publish new pages every week and want to see whether each one changes the answers.</li>
+            <li>You follow dozens of prompts, or several brands at once.</li>
+            <li>You need daily history, trend charts or sentiment. MentionTally does not measure sentiment.</li>
+            <li>Someone on your team will open the dashboard every week.</li>
+          </ul>
+          <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
+          <div class="close-actions">
+            <a class="btn" href="/#check">Check my visibility for free</a>
+            <a class="btn ghost" href="/compare/">Compare the trackers</a>
+          </div>
+        </div>
+        <figure class="paper year">
+          <div class="year-row"><p>Monthly tracker</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class="paid" style={`--i:${i}`}></span>)}</div><p class="year-sum">12 charges a year</p></div>
+          <div class="year-row"><p>MentionTally repair report</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class={i === 0 ? 'paid' : undefined}></span>)}</div><p class="year-sum">$9 once</p></div>
+          <div class="year-row year-axis" aria-hidden="true"><span></span><div class="months">{months.map((m) => <span>{m}</span>)}</div><span></span></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline slot="end">
+    // The tally: one square per question asked on one day, 125 to a row. The report's six are there at once; the
+    // tracker's 9,125 fill in when the figure comes into view, and its number counts up with them.
+    (() => {
+      const COLS = 125;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counter = document.querySelector('[data-count]');
+      const draw = (canvas, upTo) => {
+        const total = Number(canvas.dataset.squares);
+        const cell = canvas.clientWidth / COLS, rows = Math.ceil(total / COLS), dpr = Math.min(devicePixelRatio, 2);
+        canvas.style.height = `${rows * cell}px`;
+        canvas.width = canvas.clientWidth * dpr; canvas.height = rows * cell * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = getComputedStyle(canvas).color;
+        for (let i = 0; i < Math.min(upTo, total); i++) ctx.fillRect((i % COLS) * cell, Math.floor(i / COLS) * cell, cell * 0.72, cell * 0.72);
+      };
+      const shown = new Map();
+      const paint = () => { for (const [canvas, n] of shown) draw(canvas, n); };
+      for (const canvas of document.querySelectorAll('.tally canvas')) {
+        const total = Number(canvas.dataset.squares);
+        const small = total < COLS;
+        shown.set(canvas, small || still ? total : 0);
+        if (small || still) continue;
+        new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          const start = performance.now();
+          const step = (now) => {
+            const t = Math.min((now - start) / 2600, 1);
+            const n = Math.round(total * (1 - (1 - t) ** 3));
+            shown.set(canvas, n);
+            draw(canvas, n);
+            counter.textContent = n.toLocaleString('en-US');
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }, { threshold: 0.35 }).observe(canvas);
+      }
+      paint();
+      addEventListener('resize', paint);
+      // The year: the tracker's twelve charges land one month at a time when the figure comes into view.
+      const year = document.querySelector('.year');
+      if (!still) {
+        year.classList.add('wait');
+        new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          year.classList.replace('wait', 'go');
+        }, { threshold: 0.6 }).observe(year);
+      }
+    })();
+  </script>
+</Base>

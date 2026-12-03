@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Core pages',
     '',
     `- [Home: Free AI Visibility Checker for Small Businesses](${link('/')}): Request a free AI visibility score and see pricing for the $9 repair report and $19 Beat Them report.`,
+    `- [Paid Reports](${link('/reports/')}): What the $9 repair report and the $19 Beat Them report contain, why they are priced once instead of monthly, and when a subscription tracker is the better buy.`,
     `- [Scoring Methodology](${link('/methodology/')}): Full breakdown of the deterministic 0 to 100 visibility score formula (35% mentions, 25% position, 20% coverage, 20% citations), score bands, worked example, and scan limits.`,
     `- [AI Visibility Guides](${link('/blog/')}): Plain how-tos for checking what ChatGPT and other AI assistants say about a small business and deciding which page to edit.`,
     `- [AI Visibility Tools Compared](${link('/compare/')}): Side-by-side comparisons of MentionTally with other AI visibility checkers and manual checks.`,
