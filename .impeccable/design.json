@@ -729,12 +729,12 @@
       },
       {
         "name": "The Two Heights Rule",
-        "body": "Anything that lifts takes the Lift. Only the hero's answer window and the featured plan take the Raise. There is no third level.",
+        "body": "Cards take the Lift and the featured plan takes the Raise. Example windows on the Wallpaper take the window shadow (a 0.5px dark ring, a close 2px shadow and a soft drop). There is no other level.",
         "section": "elevation"
       },
       {
-        "name": "The Fragment Rule",
-        "body": "An illustrative fragment is always shown as part of something larger. At a card's foot it bleeds off the bottom edge, with no bottom border, and its last 72px fade to transparent (64px on phones). The hero's answer window fades its last 64px into the ground. In a step card the fragment fills a fixed ground-colored window that crops it at a hairline. A closed panel with a border on all four sides means real data, and is used only for the visitor's own result.",
+        "name": "The Desktop Rule",
+        "body": "Every illustrative piece of the product is shown as a macOS window on the Wallpaper, a soft peach, periwinkle and lavender gradient (`--wallpaper`) that is decoration only and never carries data. The hero is a full window on a 22px desk whose lower edge crops it. Step cards and free-check cards open on a Wallpaper window (272px, 312px for the free check, 248px on phones) holding a small window cropped at the hairline. The year figure and the tally sit whole on a small desk (32px of Wallpaper on every side, 16px on phones). Report examples sit on a Wallpaper band. A small window has 11px corners, a 36px bar on #fafaf9 with 10px traffic lights (#ff5f57, #febc2e, #28c840), a 12.5px gray title and, where the content is invented, the Example tag at its right. Traffic-light colours belong to the window chrome only. A closed white panel with a border on all four sides means real data, and is used only for the visitor's own result.",
         "section": "elevation"
       },
       {

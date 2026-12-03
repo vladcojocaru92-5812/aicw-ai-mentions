@@ -40,7 +40,9 @@ const versus = [
       </div>
 
       <div class="wrap">
-        <figure class="card tally" aria-label="Six questions asked once, beside 9,125 checks a year from a tracker that asks 25 prompts every day">
+        <div class="desk tally-desk">
+        <figure class="win tally" aria-label="Six questions asked once, beside 9,125 checks a year from a tracker that asks 25 prompts every day">
+          <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Questions asked in a year</span></p>
           <div class="tally-row">
             <p>Repair report</p><p class="year-sum">6 questions, asked once</p>
             <canvas data-squares="6" aria-hidden="true"></canvas>
@@ -51,6 +53,7 @@ const versus = [
           </div>
           <figcaption class="fine">Illustration. One square is one question asked on one day. Trackers differ in how many prompts they follow and how often they ask.</figcaption>
         </figure>
+        </div>
       </div>
     </section>
 
@@ -65,12 +68,14 @@ const versus = [
           <article class="card report">
             <div class="report-head"><h3>Repair report</h3><p class="amount">$9<small>once</small></p></div>
             <figure class="report-frag" aria-label="Example: the first actions a repair report lists for an illustrative bakery">
-              <p class="frag-head"><span>Actions, in order</span><span class="tag line">Example</span></p>
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Actions, in order</span><span class="tag line">Example</span></p>
               <ol class="todo">
                 <li class="first"><div><b>Add a custom cakes page</b><span>Lost on 2 questions; a competitor’s page was cited</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
                 <li><div><b>Get listed on citymenus.example</b><span>Cited in 3 answers that left you out</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
                 <li><div><b>Let GPTBot read your site</b><span>Blocked in robots.txt</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
               </ol>
+              </div>
             </figure>
             <dl class="report-items">
               <div><dt>Six buyer questions, every answer in full</dt><dd>Six questions a buyer in your category would ask, put to AI assistants with web search. You read each answer as it was given.</dd></div>
@@ -82,7 +87,8 @@ const versus = [
           <article class="card report">
             <div class="report-head"><h3>Beat Them report</h3><p class="amount">$19<small>once</small></p></div>
             <figure class="report-frag" aria-label="Example: where an illustrative bakery and its two most named competitors appear on three questions">
-              <p class="frag-head"><span>Side by side</span><span class="tag line">Example</span></p>
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Side by side</span><span class="tag line">Example</span></p>
               <table class="ftable">
                 <thead><tr><th scope="col">Question</th><th scope="col">You</th><th scope="col">Sugar Street</th><th scope="col">Flour Room</th></tr></thead>
                 <tbody>
@@ -91,6 +97,7 @@ const versus = [
                   <tr><th scope="row">Gluten-free bread nearby</th><td><span class="pos no" title="Not named">–<span class="sr">Not named</span></span></td><td><span class="pos">2nd</span></td><td><span class="pos">1st</span></td></tr>
                 </tbody>
               </table>
+              </div>
             </figure>
             <dl class="report-items">
               <div><dt>Everything in the repair report</dt><dd>The six questions, the answers, the cited pages, the actions and the files.</dd></div>
@@ -155,23 +162,24 @@ const versus = [
             <li>Someone on your team will open the dashboard every week.</li>
           </ul>
         </div>
-        <figure class="card year" aria-label="A monthly tracker charges twelve times a year; the repair report charges once">
+        <div class="desk sm">
+        <figure class="win year" aria-label="A monthly tracker charges twelve times a year; the repair report charges once">
+          <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Charges over a year</span></p>
           <div class="year-row"><p>Monthly tracker</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class="paid" style={`--i:${i}`}></span>)}</div><p class="year-sum">12 charges a year</p></div>
           <div class="year-row"><p>MentionTally repair report</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class={i === 0 ? 'paid' : undefined}></span>)}</div><p class="year-sum">$9 once</p></div>
           <div class="year-row year-axis" aria-hidden="true"><span></span><div class="months">{months.map((m) => <span>{m}</span>)}</div><span></span></div>
         </figure>
+        </div>
       </div>
     </section>
 
     <section class="close" aria-labelledby="start">
       <div class="wrap close-block">
-        <div>
-          <h2 id="start" class="headline">Know what to fix <span class="h-2">this month</span></h2>
-          <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
-          <div class="actions">
-            <a class="btn" href="/#check">Check my visibility for free</a>
-            <a class="btn ghost" href="/compare/">Compare the trackers</a>
-          </div>
+        <h2 id="start" class="headline">Know what to fix <span class="h-2">this month</span></h2>
+        <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
+        <div class="actions">
+          <a class="btn" href="/#check">Check my visibility for free</a>
+          <a class="btn ghost" href="/compare/">Compare the trackers</a>
         </div>
       </div>
     </section>

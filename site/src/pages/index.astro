@@ -94,10 +94,11 @@ const asked = [
       </div>
 
       <div class="wrap stage">
-        <figure class="card app" aria-label="Example: an AI assistant answers a buyer’s question and leaves out Maple &amp; Main Bakery, an illustrative bakery">
+        <div class="desk">
+        <figure class="app" aria-label="Example: an AI assistant answers a buyer’s question and leaves out Maple &amp; Main Bakery, an illustrative bakery">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <div class="app-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="title">Maple &amp; Main Bakery · scan of mapleandmain.example</span>
+            <p class="title"><b>Maple &amp; Main Bakery</b><span>Scan of mapleandmain.example</span></p>
             <span class="tag line">Example</span>
           </div>
           <div class="app-body">
@@ -136,6 +137,7 @@ const asked = [
             </div>
           </div>
         </figure>
+        </div>
         <p class="fine stage-note">Illustrative example with made-up bakeries.</p>
       </div>
 
@@ -162,19 +164,23 @@ const asked = [
           <p class="lead">We ask AI assistants questions a buyer might ask when looking for a business like yours. Your free score reflects how often your brand comes up, how early it appears in the answer and which sources they cite.</p>
         </div>
 
-        <div class="bento">
+        <div class="bento steps tall">
           <article class="card span-7">
             <div class="card-copy">
               <h3>One score from 0 to 100, and one per assistant</h3>
               <p>Counted from the answers by fixed rules. No AI grades the AI.</p>
             </div>
-            <div class="frag scorecard stack">
-              <p class="who"><span>AI visibility · Maple &amp; Main</span><span>Example</span></p>
-              <p class="big"><strong>41</strong><span><b>Weak</b>out of 100</span></p>
-              <dl class="engine-bars">
-                <div><dt>AI assistant 1</dt><dd>34</dd><span class="bar"><i style="--w:34%"></i></span></div>
-                <div><dt>AI assistant 2</dt><dd>48</dd><span class="bar"><i style="--w:48%"></i></span></div>
-              </dl>
+            <div class="frag-art">
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>AI visibility · Maple &amp; Main</span><span class="tag line">Example</span></p>
+                <div class="frag scorecard stack">
+                  <p class="big"><strong>41</strong><span><b>Weak</b>out of 100</span></p>
+                  <dl class="engine-bars">
+                    <div><dt>AI assistant 1</dt><dd>34</dd><span class="bar"><i style="--w:34%"></i></span></div>
+                    <div><dt>AI assistant 2</dt><dd>48</dd><span class="bar"><i style="--w:48%"></i></span></div>
+                  </dl>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -183,16 +189,21 @@ const asked = [
               <h3>What a crawler finds on your site</h3>
               <p>A technical check alongside the answers, with no model call.</p>
             </div>
-            <div class="frag">
-              <table class="ftable">
-                <tbody>
-                  {technical.map(([label, value, ok]) => (
-                    <tr><th scope="row">{label}</th><td><span class="check-state">{value}{ok
-                      ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-label="Fine"><path d="m3.5 8.5 3 3 6-7" /></svg>
-                      : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-label="Worth a look"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v4M8 10.75v.5" stroke-linecap="round" /></svg>}</span></td></tr>
-                  ))}
-                </tbody>
-              </table>
+            <div class="frag-art">
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Technical check</span></p>
+                <div class="frag">
+                  <table class="ftable">
+                    <tbody>
+                      {technical.map(([label, value, ok]) => (
+                        <tr><th scope="row">{label}</th><td><span class="check-state">{value}{ok
+                          ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-label="Fine"><path d="m3.5 8.5 3 3 6-7" /></svg>
+                          : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-label="Worth a look"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v4M8 10.75v.5" stroke-linecap="round" /></svg>}</span></td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -201,12 +212,17 @@ const asked = [
               <h3>The parts that make it up</h3>
               <p>Four parts, each scored from 0 to 100, with their weights. <a class="go" href="/methodology/">How the score works</a></p>
             </div>
-            <div class="frag">
-              <table class="ftable">
-                <thead><tr><th scope="col">Part</th><th scope="col">Weight</th><th scope="col">Score</th></tr></thead>
-                <tbody>{parts.map(([part, weight, value]) => <tr><th scope="row">{part}</th><td class="soft">{weight}</td><td>{value}</td></tr>)}</tbody>
-                <tfoot><tr><th scope="row">Weighted together</th><td></td><td>41</td></tr></tfoot>
-              </table>
+            <div class="frag-art">
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Score parts</span></p>
+                <div class="frag">
+                  <table class="ftable">
+                    <thead><tr><th scope="col">Part</th><th scope="col">Weight</th><th scope="col">Score</th></tr></thead>
+                    <tbody>{parts.map(([part, weight, value]) => <tr><th scope="row">{part}</th><td class="soft">{weight}</td><td>{value}</td></tr>)}</tbody>
+                    <tfoot><tr><th scope="row">Weighted together</th><td></td><td>41</td></tr></tfoot>
+                  </table>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -215,15 +231,20 @@ const asked = [
               <h3>Every question, every assistant</h3>
               <p>The questions we asked and where your brand came up in each answer.</p>
             </div>
-            <div class="frag">
-              <table class="ftable">
-                <thead><tr><th scope="col">Question</th><th scope="col">Assistant 1</th><th scope="col">Assistant 2</th></tr></thead>
-                <tbody>
-                  {questions.map(([q], i) => (
-                    <tr><th scope="row">{q}</th>{positions[i].map((p) => <td>{p ? <span class="pos">{ordinal(p)}</span> : <span class="pos no" title="Not named">–<span class="sr">Not named</span></span>}</td>)}</tr>
-                  ))}
-                </tbody>
-              </table>
+            <div class="frag-art">
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Questions by assistant</span></p>
+                <div class="frag">
+                  <table class="ftable">
+                    <thead><tr><th scope="col">Question</th><th scope="col">Assistant 1</th><th scope="col">Assistant 2</th></tr></thead>
+                    <tbody>
+                      {questions.map(([q], i) => (
+                        <tr><th scope="row">{q}</th>{positions[i].map((p) => <td>{p ? <span class="pos">{ordinal(p)}</span> : <span class="pos no" title="Not named">–<span class="sr">Not named</span></span>}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -245,13 +266,16 @@ const asked = [
               <p>The buyer’s question, the brands named instead of you and the pages the answer cited.</p>
             </div>
             <div class="frag-art">
-              <div class="frag finding">
-                <h4>Not named on 4 of 6 questions</h4>
-                <dl>
-                  <div><dt>Question</dt><dd>Which bakeries make the best custom birthday cakes near me?</dd></div>
-                  <div><dt>Named instead</dt><dd><span class="tag">Sugar Street Bakery</span><span class="tag">The Flour Room</span></dd></div>
-                  <div><dt>Pages cited</dt><dd><span>citymenus.example</span><span class="tag amber">Directory</span></dd><dd><span>sugarstreet.example/cakes</span><span class="tag violet">Competitor</span></dd></div>
-                </dl>
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Repair report · Findings</span></p>
+                <div class="frag finding">
+                  <h4>Not named on 4 of 6 questions</h4>
+                  <dl>
+                    <div><dt>Question</dt><dd>Which bakeries make the best custom birthday cakes near me?</dd></div>
+                    <div><dt>Named instead</dt><dd><span class="tag">Sugar Street Bakery</span><span class="tag">The Flour Room</span></dd></div>
+                    <div><dt>Pages cited</dt><dd><span>citymenus.example</span><span class="tag amber">Directory</span></dd><dd><span>sugarstreet.example/cakes</span><span class="tag violet">Competitor</span></dd></div>
+                  </dl>
+                </div>
               </div>
             </div>
           </article>
@@ -262,12 +286,15 @@ const asked = [
               <p>Actions in order, from a page for a question you lost to a crawler you blocked.</p>
             </div>
             <div class="frag-art">
-              <ol class="frag todo">
-                <li class="first"><div><b>Add a custom cakes page</b><span>Lost on 2 questions; a competitor’s page was cited</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
-                <li><div><b>Get listed on citymenus.example</b><span>Cited in 3 answers that left you out</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
-                <li><div><b>Let GPTBot read your site</b><span>Blocked in robots.txt</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
-                <li><div><b>Correct your phone number</b><span>One answer gives an old one</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
-              </ol>
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Repair report · Actions</span></p>
+                <ol class="frag todo">
+                  <li class="first"><div><b>Add a custom cakes page</b><span>Lost on 2 questions; a competitor’s page was cited</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+                  <li><div><b>Get listed on citymenus.example</b><span>Cited in 3 answers that left you out</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+                  <li><div><b>Let GPTBot read your site</b><span>Blocked in robots.txt</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+                  <li><div><b>Correct your phone number</b><span>One answer gives an old one</span></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+                </ol>
+              </div>
             </div>
           </article>
 
@@ -277,17 +304,19 @@ const asked = [
               <p>Paste-ready robots.txt rules, FAQ markup, titles and descriptions.</p>
             </div>
             <div class="frag-art">
-              <div class="frag file">
-                <p class="file-head"><span>robots.txt</span><span>Paste at the end</span></p>
-                <pre><span class="c"># Let AI assistants read your site</span>
-  User-agent: GPTBot
-  Allow: /
-  
-  User-agent: OAI-SearchBot
-  Allow: /
-  
-  User-agent: PerplexityBot
-  Allow: /</pre>
+              <div class="win">
+                <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>robots.txt</span><span class="win-note">Paste at the end</span></p>
+                <div class="frag file">
+                  <pre><span class="c"># Let AI assistants read your site</span>
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /</pre>
+                </div>
               </div>
             </div>
           </article>
@@ -302,11 +331,14 @@ const asked = [
           <p class="lead">AI visibility trackers usually bill you every month. With MentionTally you pay once for a report you keep, and nothing renews.</p>
           <div class="actions"><a class="btn ghost" href="/reports/">What’s in the paid reports</a></div>
         </div>
-        <figure class="card year" aria-label="A monthly tracker charges twelve times a year; the repair report charges once">
+        <div class="desk sm">
+        <figure class="win year" aria-label="A monthly tracker charges twelve times a year; the repair report charges once">
+          <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Charges over a year</span></p>
           <div class="year-row"><p>Monthly tracker</p><div class="months" aria-hidden="true">{months.map(() => <span class="paid"></span>)}</div><p class="year-sum">12 charges a year</p></div>
           <div class="year-row"><p>MentionTally repair report</p><div class="months" aria-hidden="true">{months.map((_, i) => <span class={i === 0 ? 'paid' : undefined}></span>)}</div><p class="year-sum">$9 once</p></div>
           <div class="year-row year-axis" aria-hidden="true"><span></span><div class="months">{months.map((m) => <span>{m}</span>)}</div><span></span></div>
         </figure>
+        </div>
       </div>
     </section>
 
@@ -355,19 +387,22 @@ const asked = [
 
     <section class="close" aria-labelledby="start">
       <div class="wrap close-block">
-        <div>
-          <h2 id="start" class="headline">Find out what AI says <span class="h-2">about your business</span></h2>
-          <p class="lead">Enter your website and get a score from 0 to 100, assistant by assistant. No account or credit card needed.</p>
-          <div class="actions">
-            <a class="btn" href="#check" data-plan="free">Check my visibility for free</a>
-            <a class="btn ghost" href="/methodology/">How the score works</a>
-          </div>
+        <h2 id="start" class="headline">Find out what AI says <span class="h-2">about your business</span></h2>
+        <p class="lead">Enter your website and get a score from 0 to 100, assistant by assistant. No account or credit card needed.</p>
+        <div class="actions">
+          <a class="btn" href="#check" data-plan="free">Check my visibility for free</a>
+          <a class="btn ghost" href="/methodology/">How the score works</a>
         </div>
         <div class="models-asked">
+          <p>Asked with web search</p>
           <ul>
-            {models.map(([name, d]) => <li><svg role="img" aria-label={name} width="24" height="24" viewBox="0 0 24 24" fill={name === 'Perplexity' ? '#2fb3c4' : name === 'Google Gemini' ? 'url(#gemini-fill)' : 'currentColor'}><title>{name}</title><path d={d} /></svg></li>)}
+            {models.map(([name, d]) => (
+              <li>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill={name === 'Perplexity' ? '#2fb3c4' : name === 'Google Gemini' ? 'url(#gemini-fill)' : 'currentColor'}><path d={d} /></svg>
+                {name}{name === 'Google Gemini' && <small>in reports</small>}
+              </li>
+            ))}
           </ul>
-          <p>The free check asks OpenAI and Perplexity models with web search. Paid reports add Google Gemini.</p>
         </div>
       </div>
     </section>
