@@ -101,7 +101,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
   .mast { display: flex; justify-content: space-between; gap: 12px; }
   .mast nav { display: flex; gap: 12px; }
   .mast .wordmark { font-size: 19px; gap: 8px; }
-  .mast .wordmark svg { width: 18px; height: 18px; }
+  .mast .wordmark svg { width: 20px; height: 20px; }
   .mast nav .pill { min-height: 40px; padding: 0 14px; font-size: 15px; }
   .burger { display: grid; }
   .mast-links { display: none; }
