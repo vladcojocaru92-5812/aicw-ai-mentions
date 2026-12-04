@@ -3,6 +3,7 @@ import { env } from 'cloudflare:workers';
 import Base from '../../layouts/Base.astro';
 import Turnstile from '../../components/Turnstile.astro';
 import { readCheck, verdict } from '../../lib/check.ts';
+import { asked } from '../../lib/assistants.ts';
 
 export const prerender = false;
 
@@ -16,6 +17,9 @@ const labels = domain.split('.');
 const score = result?.overall ?? 0;
 const engines: [string, number | null][] = result ? Object.entries(result.perEngine) : [['GPT-5.4 Nano', null], ['Perplexity Sonar', null]];
 const percent = (weight: number) => `${Math.round(weight * 100)}%`;
+// While the check runs: the two assistants the scan asks sit in the middle, the others buyers use circle round them.
+const core = ['ChatGPT', 'Perplexity'];
+const orbit = asked.filter(({ name }) => !core.includes(name));
 // The technical check (no model call): what a crawler finds on the site. null = could not check.
 const tech = result?.technical;
 const unknown = 'Could not check';
@@ -69,7 +73,23 @@ const offers = [
             {result && <p class="big"><strong>{score}</strong><span><b>{verdict(score)}</b>out of 100</span></p>}
             {status === 'running' && <p class="big"><strong>–</strong><span><b>Checking</b>about a minute</span></p>}
             {status === 'failed' && <p class="big"><strong>–</strong><span><b>No score</b>check failed</span></p>}
-            {status !== 'failed' && (
+            {status === 'running' && (
+              <div class="orbit-wrap">
+                <div class="orbit" aria-hidden="true">
+                  <ul>
+                    {orbit.map(({ name, d, fill }, i) => (
+                      <li style={`--i:${i};--a:${(i * 360) / orbit.length}deg`}><span><svg width="22" height="22" viewBox="0 0 24 24">
+                        {name === 'Gemini' && <defs><linearGradient id="gemini-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f8ae0" /><stop offset="0.45" stop-color="#7b6fd0" /><stop offset="0.75" stop-color="#c26a92" /><stop offset="1" stop-color="#e0674f" /></linearGradient></defs>}
+                        <path d={d} fill={fill} />
+                      </svg></span></li>
+                    ))}
+                  </ul>
+                  <p>{asked.filter(({ name }) => core.includes(name)).map(({ d, fill }) => <span><svg width="26" height="26" viewBox="0 0 24 24"><path d={d} fill={fill} /></svg></span>)}</p>
+                </div>
+                <p class="orbit-note">Asking {engines.map(([name]) => name).join(' and ')}</p>
+              </div>
+            )}
+            {!!result && (
               <dl class="engine-bars">
                 {engines.map(([name, value]) => (
                   <div><dt>{name}</dt><dd>{value ?? <span class="muted">Asking</span>}</dd><span class="bar"><i style={`--w:${value ?? 0}%`}></i></span></div>
