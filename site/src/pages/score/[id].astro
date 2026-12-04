@@ -98,7 +98,7 @@ const offers = [
             {!!result && (
               <dl class="engine-bars">
                 {engines.map(([name, value]) => (
-                  <div><dt>{name}</dt><dd>{value ?? <span class="muted">Asking</span>}</dd><span class="bar"><i style={`--w:${value ?? 0}%`}></i></span></div>
+                  <div><dt>{name}</dt><dd>{value ?? <span class="muted">Asking</span>}</dd><dd class="bar" aria-hidden="true"><i style={`--w:${value ?? 0}%`}></i></dd></div>
                 ))}
               </dl>
             )}
