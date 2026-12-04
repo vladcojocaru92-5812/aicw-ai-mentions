@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+
+export const prerender = false;
+
+// Where /api/check/ sends a free check it cannot run (api/check.ts), on the same sky as the thanks page.
+// A site already checked today always opens (lib/guard.ts), which is the way on for a visitor at the limit.
+const PROBLEMS = {
+  ip: ['You have used today’s 3 free checks.', 'Try again tomorrow.', 'The free check asks real AI assistants, so each address gets 3 a day. A site you already checked today does not count again: enter it on the home page and its score opens.'],
+  cap: ['Today’s free checks are all used.', 'Try again tomorrow.', 'We cap the free checks each day while MentionTally is new. A site you already checked today still opens: enter it on the home page.'],
+  person: ['We could not confirm you are a person.', 'Try once more.', 'Go back to the home page, reload it and run the check again.'],
+  domain: ['That does not look like a website.', 'Try one like acme.com.', 'Enter just the address of your site, without spaces or the rest of the link.'],
+  off: ['The free check is paused.', 'Try again later.', 'If you need a report now, write to hello@mentiontally.com.'],
+} as const;
+const why = Astro.url.searchParams.get('why') ?? '';
+const [said, next, lead] = PROBLEMS[why as keyof typeof PROBLEMS] ?? PROBLEMS.off;
+---
+
+<Base title="Free check | MentionTally" noindex>
+  <main class="sky received">
+    <div class="wrap">
+      <h1 class="display">{said} <span class="h-2">{next}</span></h1>
+      <p class="lead">{lead}</p>
+      <a class="btn ghost" href="/#check">Back to the check</a>
+    </div>
+  </main>
+</Base>
