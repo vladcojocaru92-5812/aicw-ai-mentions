@@ -5,6 +5,12 @@
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	// Astro's server plus the daily cleanup of data older than 12 months (src/lib/retention.ts).
 	"main": "./src/worker.ts",
+	// www -> apex 301 is a zone Redirect Rule, not Worker code: static assets never reach the Worker.
+	"workers_dev": false,
+	"routes": [
+		{ "pattern": "mentiontally.com", "custom_domain": true },
+		{ "pattern": "www.mentiontally.com", "custom_domain": true }
+	],
 	"triggers": {
 		"crons": ["17 3 * * *"]
 	},

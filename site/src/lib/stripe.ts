@@ -31,6 +31,14 @@ export async function createCheckoutSession(input: CheckoutInput): Promise<Check
   const form = new URLSearchParams();
   form.set('mode', 'payment');
   form.set('managed_payments[enabled]', 'true');
+  // Checkout Studio settings. Its automatic_tax[enabled]=false is left out: Managed Payments rejects it and enables tax itself.
+  form.set('ui_mode', 'hosted_page');
+  form.set('billing_address_collection', 'auto');
+  form.set('phone_number_collection[enabled]', 'false');
+  form.set('allow_promotion_codes', 'false');
+  form.set('submit_type', 'auto');
+  form.set('integration_identifier', 'hosted_web_0001');
+  form.set('origin_context', 'web');
   form.set('client_reference_id', String(input.orderId));
   form.set('customer_email', input.email);
   form.set('success_url', `${origin}/thanks/?paid=1&session_id={CHECKOUT_SESSION_ID}`);
