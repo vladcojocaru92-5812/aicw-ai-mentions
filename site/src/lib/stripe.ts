@@ -35,7 +35,7 @@ export async function createCheckoutSession(input: CheckoutInput): Promise<Check
   form.set('ui_mode', 'hosted_page');
   form.set('billing_address_collection', 'auto');
   form.set('phone_number_collection[enabled]', 'false');
-  form.set('allow_promotion_codes', 'false');
+  form.set('allow_promotion_codes', 'true');
   form.set('submit_type', 'auto');
   form.set('integration_identifier', 'hosted_web_0001');
   form.set('origin_context', 'web');

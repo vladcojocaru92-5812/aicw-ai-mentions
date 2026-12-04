@@ -2,7 +2,7 @@ import { isoDate } from './dates.ts';
 
 export const SITE_NAME = 'MentionTally';
 export const DEFAULT_OG_IMAGE = '/og-image.png';
-export const DEFAULT_OG_ALT = 'MentionTally AI visibility checker showing an example 41 out of 100 hex-pixel score.';
+export const DEFAULT_OG_ALT = 'MentionTally: Does your brand show up in AI recommendations? An example scan of a bakery, with the buyer questions and the brands AI assistants named.';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 

@@ -92,7 +92,7 @@ const compared = (await getCollection('compare'))
   {description && <meta name="twitter:description" content={description} />}
   <meta name="twitter:image" content={ogImageUrl} />
   <meta name="twitter:image:alt" content={ogImageAlt} />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=hex" />
   <link rel="preload" href="/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   {schemaGraph && <script type="application/ld+json" set:html={serializeJsonLd(schemaGraph)} />}
   <slot name="head" />

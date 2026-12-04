@@ -95,7 +95,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const shouldFulfill =
-    (event.type === 'checkout.session.completed' && session.payment_status === 'paid')
+    // no_payment_required = a 100%-off promotion code made the total $0 (no PaymentIntent).
+    (event.type === 'checkout.session.completed' && (session.payment_status === 'paid' || session.payment_status === 'no_payment_required'))
     || event.type === 'checkout.session.async_payment_succeeded';
   if (!shouldFulfill) return new Response(null, { status: 200 });
 

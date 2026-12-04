@@ -29,7 +29,7 @@ Set from Checkout Studio.
 | ui_mode | hosted_page |
 | billing_address_collection | auto |
 | phone_number_collection.enabled | false |
-| allow_promotion_codes | false |
+| allow_promotion_codes | true (promotion code MENTIONFREE, 100% off, live production test) |
 | submit_type | auto |
 | integration_identifier | hosted_web_0001 |
 | origin_context | web |
