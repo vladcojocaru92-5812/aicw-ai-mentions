@@ -1,6 +1,6 @@
-// What stands between a visitor and a paid model call (geox.md 2.0.4, point 1): Turnstile checked on the server, 3 checks a
-// day from an address, a daily cap for everyone, and the same domain within a day gets the check it already has.
-export const CHECKS_PER_IP = 3;
+// What stands between a visitor and a paid model call (geox.md 2.0.4, point 1): Turnstile checked on the server, 1 check a
+// day from an address (failed ones do not count), a daily fuse for everyone, and the same domain within a day gets the check it already has.
+export const CHECKS_PER_IP = 1;
 // Max Stripe Checkout sessions one address (/64 for IPv6) can start in 24 hours.
 export const ORDERS_PER_IP = 10;
 
@@ -43,20 +43,21 @@ export async function hashIp(ip: string, key: string): Promise<string> {
 export type Reserved = { ok: true } | { ok: false; existing: string | null; reason: 'domain' | 'ip' | 'cap' };
 
 /**
- * Reserves a check in one statement, so 10 requests at once cannot all pass "3 a day": D1 runs one statement at a
+ * Reserves a check in one statement, so 10 requests at once cannot all pass "1 a day": D1 runs one statement at a
  * time. Nothing is reserved when the domain has a check from the last 24 hours that did not fail (it gets that one),
- * when the address has had 3, or when everyone together has had the day's cap.
+ * when the address has had 1 that did not fail (so "Check again" after a failure works), or when everyone together has
+ * had the day's cap. The cap counts failed checks too: they may have spent model calls.
  */
 export async function reserveCheck(db: D1Database, id: string, domain: string, ipHash: string, cap: number): Promise<Reserved> {
   const day = "datetime('now', '-1 day')";
   const done = await db.prepare(`INSERT INTO checks (id, domain, ip_hash) SELECT ?1, ?2, ?3
     WHERE NOT EXISTS (SELECT 1 FROM checks WHERE domain = ?2 AND status != 'failed' AND created_at > ${day})
-      AND (SELECT COUNT(*) FROM checks WHERE ip_hash = ?3 AND created_at > ${day}) < ?4
+      AND (SELECT COUNT(*) FROM checks WHERE ip_hash = ?3 AND status != 'failed' AND created_at > ${day}) < ?4
       AND (SELECT COUNT(*) FROM checks WHERE created_at > ${day}) < ?5`).bind(id, domain, ipHash, CHECKS_PER_IP, cap).run();
   if (done.meta.changes === 1) return { ok: true };
   const existing = await db.prepare(`SELECT id FROM checks WHERE domain = ? AND status != 'failed' AND created_at > ${day} ORDER BY created_at DESC LIMIT 1`).bind(domain).first<{ id: string }>();
   if (existing) return { ok: false, existing: existing.id, reason: 'domain' };
-  const fromIp = await db.prepare(`SELECT COUNT(*) AS n FROM checks WHERE ip_hash = ? AND created_at > ${day}`).bind(ipHash).first<{ n: number }>();
+  const fromIp = await db.prepare(`SELECT COUNT(*) AS n FROM checks WHERE ip_hash = ? AND status != 'failed' AND created_at > ${day}`).bind(ipHash).first<{ n: number }>();
   return { ok: false, existing: null, reason: (fromIp?.n ?? 0) >= CHECKS_PER_IP ? 'ip' : 'cap' };
 }
 

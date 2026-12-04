@@ -606,6 +606,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .order-email { grid-column: 1 / -1; display: grid; gap: 8px; padding: 24px 32px; font-size: 14px; font-weight: 500; }
 .order-email input { max-width: 420px; }
 .order .plan { border-radius: 14px; }
+.order.single .plan { grid-column: 1 / -1; }
 
 /* Sky: thanks page. The whole content area is the hero sky, anchored like the hero's so its clear upper part sits
    behind the white message and the clouds below it. One column shows only the sky's clear left edge: anchored at the

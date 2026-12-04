@@ -47,7 +47,7 @@
 	// The free checks everyone together can start in 24 hours (each one costs up to $0.08 in model calls). Required:
 	// without it no check runs. SITE_URL is used by background workflows to build private report links.
 	"vars": {
-		"FREE_CHECKS_PER_DAY": "50",
+		"FREE_CHECKS_PER_DAY": "1000",
 		"SITE_URL": "https://mentiontally.com"
 	},
 	// Secrets (TURNSTILE_SECRET_KEY, IP_HASH_KEY, ENGINE_URL, ENGINE_SECRET, plus optional STRIPE_*):

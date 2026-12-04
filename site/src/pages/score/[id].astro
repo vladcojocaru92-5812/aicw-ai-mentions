@@ -36,12 +36,14 @@ const techRows: [string, string][] = tech ? [
   ['llms.txt (optional)', tech.llmsTxt === null ? unknown : tech.llmsTxt ? 'Found' : 'Not found'],
 ] : [];
 
+// From "Strong" (75) the site does not need repairing: no $9 offer, only Beat Them to compare with competitors.
+const strong = !!result && verdict(score) === 'Strong';
 // The offer the visitor clicked on the landing leads; the repair report otherwise.
-const lead = Astro.url.searchParams.get('plan') === 'beat' ? 'beat' : 'repair';
+const lead = strong || Astro.url.searchParams.get('plan') === 'beat' ? 'beat' : 'repair';
 const offers = [
   { plan: 'repair', name: 'Your AI visibility repair report', amount: '$9', button: 'Get my repair report for $9', text: 'Six buyer questions asked to AI assistants with web search: where you are named, who is named instead, the pages they cite and whether those name you, your contact details as the answers give them, the actions to take with the evidence for each, and every answer in full.' },
   { plan: 'beat', name: 'Beat Them report', amount: '$19', button: 'Get Beat Them for $19', text: 'Everything in the repair report, plus two head-to-head questions and your three most named competitors side by side: who is named most on each question, the sources that name them and not you, and their pages the answers cite.' },
-];
+].filter((offer) => !strong || offer.plan === 'beat');
 ---
 <Base title={`${domain}: AI visibility score | MentionTally`} noindex>
   <main>
@@ -113,7 +115,7 @@ const offers = [
           <article class="card span-12 named">
             <div class="card-copy">
               <h2 class="card-title">Who the answers named</h2>
-              <p>{answers ? `The ${answers} answers` : 'The answers'} named {named.others} other {named.others === 1 ? 'brand' : 'brands'}. The one named most came up {times(named.top[0] ?? 0)}; {named.you ? `you came up ${times(named.you)}` : 'you never came up'}. The repair report names every one, with the answers and the pages they were cited from.</p>
+              <p>{answers ? `The ${answers} answers` : 'The answers'} named {named.others} other {named.others === 1 ? 'brand' : 'brands'}. The one named most came up {times(named.top[0] ?? 0)}; {named.you ? `you came up ${times(named.you)}` : 'you never came up'}. {strong ? 'Beat Them' : 'The repair report'} names every one, with the answers and the pages they were cited from.</p>
             </div>
             <div class="frag flat">
               <table class="rank-table">
@@ -184,11 +186,20 @@ const offers = [
       <section class="section" aria-labelledby="report">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="report" class="headline">The answers behind <span class="h-2">your {score}</span></h2>
-            <p class="lead">Your free score counts what the models said. A report shows it: the questions, the answers, the pages they cited and the first edit worth making on your website.</p>
+            {strong ? (
+              <>
+                <h2 id="report" class="headline">You’re in good shape. <span class="h-2">No repair needed.</span></h2>
+                <p class="lead">A {score} means AI assistants already name you. You don’t need the repair report. If you want to see how you compare, Beat Them puts your three most named competitors side by side.</p>
+              </>
+            ) : (
+              <>
+                <h2 id="report" class="headline">The answers behind <span class="h-2">your {score}</span></h2>
+                <p class="lead">Your free score counts what the models said. A report shows it: the questions, the answers, the pages they cited and the first edit worth making on your website.</p>
+              </>
+            )}
           </div>
 
-          <form class="order" method="post" action="/api/request/">
+          <form class:list={['order', { single: strong }]} method="post" action="/api/request/">
             <label class="card order-email">Email for your report
               <input name="email" type="email" required maxlength="254" placeholder="you@yourbrand.com" autocomplete="email" />
             </label>
