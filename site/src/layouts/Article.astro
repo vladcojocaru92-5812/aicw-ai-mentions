@@ -132,67 +132,86 @@ if (relatedCards.length === 0) {
   modifiedTime={isoDate(updated ?? published)}
   schemas={schemas}
 >
-  <main class="wrap reading">
+  <main>
     <article>
-      <header class="post-head">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">{first} {second && <span class="h-2">{second}</span>}</h1>
-        <p class="lead">{description}</p>
-        <p class="fine">
-          Published <time datetime={isoDate(published)}>{printDate(published)}</time>
-          {updated && <> · Updated <time datetime={isoDate(updated)}>{printDate(updated)}</time></>}
-          {verified && <> · Details checked <time datetime={isoDate(verified)}>{printDate(verified)}</time></>}
-          {' '}· {readMinutes} min read
-        </p>
+      <header class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 class="headline">{first} {second && <span class="h-2">{second}</span>}</h1>
+            <p class="lead">{description}</p>
+            <p class="fine">
+              Published <time datetime={isoDate(published)}>{printDate(published)}</time>
+              {updated && <> · Updated <time datetime={isoDate(updated)}>{printDate(updated)}</time></>}
+              {verified && <> · Details checked <time datetime={isoDate(verified)}>{printDate(verified)}</time></>}
+              {' '}· {readMinutes} min read
+            </p>
+          </div>
+        </div>
       </header>
 
-      {toc.length >= 4 && (
-        <nav class="toc" aria-label="On this page">
-          <p class="label">On this page</p>
-          <ol>
-            {toc.map((heading) => (
-              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
-            ))}
-          </ol>
-        </nav>
-      )}
+      <div class="wrap reading">
+        <div class="reading-body">
+          {toc.length >= 4 && (
+            <nav class="toc" aria-label="On this page">
+              <p class="label">On this page</p>
+              <ol>
+                {toc.map((heading) => (
+                  <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+                ))}
+              </ol>
+            </nav>
+          )}
 
-      <div class="prose">
-        <Content />
-        {isComparison && (
-          <p><a href="/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit">See a sample finding from the $9 repair report</a></p>
+          <div class="prose">
+            <Content />
+            {isComparison && (
+              <p><a href="/blog/ai-brand-mentions-vs-citations/#what-the-9-report-gives-you-to-edit">See a sample finding from the $9 repair report</a></p>
+            )}
+          </div>
+
+          {faq.length > 0 && (
+            <section class="article-faq" aria-labelledby="article-faq-head">
+              <h2 id="article-faq-head">Frequently asked questions</h2>
+              <div class="faq-list">
+                {faq.map(({ q, a }) => (
+                  <details>
+                    <summary>{q}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <aside class="card check-card" aria-label="Free check">
+            <div class="sky strip" aria-hidden="true"></div>
+            <div class="check-card-body">
+              <div>
+                <p class="check-card-title">Does your brand show up in AI recommendations?</p>
+                <p class="muted">See your score here. No email or account needed.</p>
+              </div>
+              <a class="btn" href="/#check">Get my free score</a>
+            </div>
+          </aside>
+        </div>
+
+        {relatedCards.length > 0 && (
+          <aside class="related" aria-labelledby="related-head">
+            <h2 id="related-head" class="list-head">{isComparison ? 'Related comparisons and guides' : 'Keep reading'}</h2>
+            <ul class="post-list">
+              {relatedCards.map((card) => (
+                <li>
+                  <h3><a href={card.href}>{card.title}</a></h3>
+                  <p>{card.description}</p>
+                  <span class="kind">{card.kind}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         )}
       </div>
-
-      {faq.length > 0 && (
-        <section class="article-faq" aria-labelledby="article-faq-head">
-          <h2 id="article-faq-head">Frequently asked questions</h2>
-          <div class="faq-list">
-            {faq.map(({ q, a }) => (
-              <details>
-                <summary>{q}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
     </article>
-
-    {relatedCards.length > 0 && (
-      <aside class="related" aria-labelledby="related-head">
-        <h2 id="related-head" class="list-head">{isComparison ? 'Related comparisons and guides' : 'Keep reading'}</h2>
-        <ul class="post-list">
-          {relatedCards.map((card) => (
-            <li>
-              <h3><a href={card.href}>{card.title}</a></h3>
-              <p>{card.description}</p>
-              <span class="kind">{card.kind}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )}
   </main>
 
   <script is:inline slot="end">

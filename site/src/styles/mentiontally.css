@@ -33,11 +33,11 @@
   --green-text: #2e6a3c;
   /* The highlighter: a pale green band behind the second part of a headline. */
   --mark: #d9e9da;
-  --dark: #161616;
-  --dark-2: #202020;
-  --dark-line: #2e2e2d;
-  --on-dark: #f6f6f5;
-  --on-dark-2: #a8a8a4;
+  /* The night sky that closes every page: the raster's darkest blue, a light hairline, and text tinted from the sky. */
+  --night: #1b2838;
+  --night-line: rgba(243, 239, 230, 0.16);
+  --on-night: #f6f6f5;
+  --on-night-2: #c3ccd6;
   --error: #b42318;
   /* Data tags: what kind of page a source is. Muted, and never green: green means an action. */
   --tag-blue: #e9effb; --tag-blue-ink: #2d4f97;
@@ -47,12 +47,6 @@
   --lift: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12);
   --raise: 0 1px 2px rgba(20, 20, 20, 0.05), 0 32px 64px -32px rgba(20, 20, 20, 0.22);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  /* The desktop every example window sits on: a soft macOS-like wallpaper in sage and mint. Decoration only, never data. */
-  --wallpaper:
-    radial-gradient(55% 75% at 12% 18%, #dcebd3 0%, rgba(220, 235, 211, 0) 70%),
-    radial-gradient(50% 70% at 88% 12%, #c6e2d6 0%, rgba(198, 226, 214, 0) 70%),
-    radial-gradient(70% 90% at 68% 105%, #b7d5bd 0%, rgba(183, 213, 189, 0) 70%),
-    linear-gradient(160deg, #e5eee0, #d6e7da);
   color-scheme: light;
   accent-color: var(--green);
 }
@@ -71,24 +65,52 @@ a { color: inherit; text-underline-offset: 0.22em; }
 /* The frame: two hairlines down the page at the column edges; sections are ruled right across. */
 .window { position: relative; display: flex; flex-direction: column; min-height: 100vh; overflow-x: clip; }
 .window > main { flex: 1; }
-.window::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: var(--frame-w); transform: translateX(-50%); border-inline: 1px solid var(--line); pointer-events: none; }
+/* The lines start where the sky windows do, 16px under the masthead, so they never show between the two. */
+.window::before { content: ""; position: absolute; inset: calc(var(--mast-h) + 16px) auto 0 50%; width: var(--frame-w); transform: translateX(-50%); border-inline: 1px solid var(--line); pointer-events: none; }
 .wrap { width: min(1200px, 100% - 96px); margin-inline: auto; }
 .section { position: relative; padding-block: 120px; border-top: 1px solid var(--line); }
 
-/* Masthead */
-.mast-bar { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
-.mast { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+/* Masthead: on the ground above the sky windows, its content edges (--mast-x) over the sky's text column, the
+   .sky .wrap edges, at every width. No rule under it at rest, so nothing runs into the sky's top edge; once the page
+   scrolls under it, a hairline (scroll-state queries; elsewhere it stays clean). */
+.window { --mast-h: 76px; --mast-x: max(48px, 50% - 600px); }
+.mast-bar { position: sticky; top: 0; z-index: 10; background: var(--ground); container: mast / scroll-state; }
+@container mast scroll-state(stuck: top) { .mast { box-shadow: 0 1px 0 var(--line); } }
+/* Wordmark left, the four links on the page's centre axis (the axis of the centred section heads), Free check right:
+   equal side columns keep the links centred whatever the wordmark and the button measure. */
+.mast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: var(--mast-h); padding-inline: var(--mast-x); }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; }
 .wordmark svg { flex: none; }
-.mast nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.mast .wordmark { justify-self: start; font-size: 22px; }
+.mast nav { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: center; font-size: 17px; }
 .mast nav a { text-decoration: none; color: var(--ink-2); transition: color 0.2s var(--ease); }
 .mast nav a:hover, .mast nav a[aria-current] { color: var(--ink); }
-.mast nav .pill { min-height: 38px; padding: 0 16px; font-size: 15px; color: #fff; }
+.mast nav .pill { justify-self: end; min-height: 44px; padding: 0 20px; font-size: 16px; color: #fff; }
 .mast nav .pill:hover { color: #fff; }
-.mast-links { display: contents; }
-.burger { display: none; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; place-items: center; }
+/* In the bar the menu's popover is a plain row: its own box (fixed, framed, filled) undone. */
+.mast-links { display: flex; gap: 32px; position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+/* margin-right: the menu icon's drawn lines end on the content edge. */
+.burger { display: none; width: 44px; height: 44px; margin-right: -13px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; place-items: center; }
 .burger .cross, #menu:popover-open ~ .burger .bars { display: none; }
 #menu:popover-open ~ .burger .cross { display: inline; }
+@media (max-width: 960px) { .window { --mast-x: 40px; } }
+/* Centred, the links keep at least 48px clear of the wordmark and the button down to 801px (measured: 55px there);
+   under that the wordmark, the button and a menu button, the links dropping down under the bar. */
+@media (max-width: 800px) {
+  .window { --mast-h: 64px; }
+  .mast { display: flex; justify-content: space-between; gap: 12px; }
+  .mast nav { display: flex; gap: 12px; }
+  .mast .wordmark { font-size: 19px; gap: 8px; }
+  .mast .wordmark svg { width: 18px; height: 18px; }
+  .mast nav .pill { min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .burger { display: grid; }
+  .mast-links { display: none; }
+  /* gap: 0, or the bar row's 32px gap opens between the menu's rows. Rows 56px, text centred. */
+  .mast-links:popover-open { display: grid; gap: 0; position: fixed; inset: var(--mast-h) 0 auto; width: auto; margin: 0; padding: 0 var(--mast-x) 4px; border: 0; border-bottom: 1px solid var(--line); background: var(--ground); box-shadow: var(--lift); }
+  .mast nav .mast-links a { display: flex; align-items: center; min-height: 56px; font-size: 17px; color: var(--ink); }
+  .mast-links a + a { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) { .window { --mast-x: 32px; } }
 
 /* Type: one face, set tight at the top. The second part of a headline stays ink and sits on the highlighter band. */
 .display { font-size: clamp(42px, 4.4vw, 64px); line-height: 1.02; font-weight: 500; letter-spacing: -0.04em; text-wrap: balance; }
@@ -98,7 +120,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 /* On wider screens the marked part takes its own line and the band hugs it; it sits under the line above, so descenders stay whole. */
 @media (min-width: 561px) {
   :is(.display, .headline) .h-2 { display: table; margin-left: -0.08em; padding: 0.1em 0.08em 0.06em; background: var(--mark); }
-  :is(.hero-head, .sec-head, .close-block) .h-2 { margin-inline: auto; }
+  .sec-head .h-2 { margin-inline: auto; }
 }
 .lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--ink-2); max-width: 56ch; text-wrap: pretty; }
 .headline + .lead { margin-top: 20px; }
@@ -132,12 +154,73 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .tag.violet { background: var(--tag-violet); color: var(--tag-violet-ink); }
 .tag.line { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
 
-/* Hero: the question, the free check, then the product at work. */
-.hero { padding-block: 40px 0; }
-.hero-head { display: grid; justify-items: center; text-align: center; }
-.hero-head .display { max-width: 20ch; }
+/* The pixel sky: a window inset from the page edges. Each sky is a 420px-wide raster in three colours and a shade
+   (site/scripts/sky.py, one preset per image), scaled up without smoothing. Its layer runs wider than the window and
+   covers it, 4x on a laptop, so pixels match from sky to sky. A variant sets the image (--sky) and its anchor (--sky-at). */
+.sky { --sky-w: max(118%, 1680px); position: relative; z-index: 0; overflow: hidden; border-radius: 16px; background: #49708c; }
+.sky::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--sky-w); background: var(--sky) var(--sky-at, 0 100%) / cover no-repeat; image-rendering: pixelated; }
+/* Link Green is about 1.2:1 on Sky Blue: rings on the sky are white; on the white cards and windows inside it they stay green. */
+.sky :focus-visible { outline-color: #fff; }
+.sky :is(.card, .app) :focus-visible { outline-color: var(--green-text); }
+@media (prefers-reduced-motion: no-preference) {
+  /* It drifts at most 260px: further left, the hero's clouds reach its white text on some widths (measured from 360 to 1920).
+     ponytail: steps() moves it about a CSS pixel at a time, so it repaints a few times a second, not every frame. */
+  .sky::before { animation: drift 80s steps(260) infinite alternate; }
+  @keyframes drift { to { left: max(100% - var(--sky-w), -260px); } }
+}
+
+/* Hero: the question and the free check on the sky, the product window rising out of its lower edge. */
+.hero { padding: 16px 16px 0; }
+/* Anchored at the top, so the clear upper sky sits behind the text and the cloud mass behind the window. */
+.hero .sky { --sky: url("/sky.png"); --sky-at: 0 0; padding-top: clamp(32px, 5vw, 72px); }
+/* Inside the sky the column lines up with the masthead's. */
+.sky .wrap { width: min(1200px, 100% - 64px); }
+/* The headline, check bar and note on the left; the lead at the top right. Body text sits over clear sky only. */
+.hero-head { display: grid; grid-template-columns: minmax(0, 820px) minmax(0, 330px); justify-content: space-between; column-gap: 48px; align-items: start; }
+.hero-head > * { grid-column: 1; }
+/* Sized so "Does your brand show up" (10.7em wide) holds one line and the marked part takes the next. */
+.hero .display { font-size: clamp(44px, 9.1vw - 44px, 76px); line-height: 1.06; letter-spacing: -0.035em; color: #fff; }
+.hero-head .lead { grid-column: 2; grid-row: 1; color: #fff; }
+.hero .checkbar { margin-top: 40px; }
+.hero .check-note { color: #fff; font-size: 15px; }
+/* On the sky a missing address shows on a white tag, where Field Red still reads. */
+.hero .check-note.ask { width: fit-content; padding: 2px 8px; border-radius: 6px; background: var(--surface); color: var(--error); }
 .display + .lead { margin-top: 16px; }
 #check, #repair, #pricing, .prose h2[id], #comparisons { scroll-margin-top: 88px; }
+
+/* Sky: inner page strip (reports, blog, compare, methodology, legal, sample) and article free-check card. */
+.sky.strip { --sky: url("/sky-strip.png"); --sky-at: 0 100%; }
+.strip-head { padding: 16px 16px 0; }
+.strip-head .sky { --sky-at: 56% 100%; padding-block: clamp(32px, 4vw, 52px) clamp(48px, 5.5vw, 76px); }
+.strip-head :is(.display, .headline, .lead, .fine) { color: #fff; }
+.strip-head .headline { max-width: 26ch; }
+.strip-head :is(.display, .headline) + .lead { margin-top: 20px; }
+.strip-head .lead strong, .strip-head .lead a { color: #fff; }
+.strip-head .fine { margin-top: 18px; max-width: 64ch; }
+.strip-head .crumbs { color: #fff; }
+.strip-head .crumbs a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.55); }
+.strip-head .crumbs a:hover { color: #fff; text-decoration-color: #fff; }
+.strip-head .crumbs li + li::before { color: rgba(255, 255, 255, 0.72); }
+.strip-head .btn:not(.ghost) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.22), 0 2px 6px rgba(20, 30, 40, 0.24); }
+.strip-head .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
+.strip-head .btn.ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.strip-head :focus-visible { outline-color: #fff; }
+.pitch:has(> .strip-head) { padding-block: 0 88px; }
+.reading-body > .toc:first-child { margin-top: 0; }
+.reading-body > .prose:first-child, .reading > :is(.prose, .index-list):first-child { padding-top: 0; }
+.check-card { margin-top: 56px; max-width: 68ch; overflow: hidden; }
+.check-card .sky { height: 72px; border-radius: 0; }
+.check-card .sky::before { inset: 0; width: auto; background: var(--sky) 100% 100% / 1680px auto no-repeat; animation: none; }
+.check-card-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 28px; padding: 24px 28px; }
+.check-card-body > div { flex: 1 1 280px; display: grid; gap: 6px; }
+.check-card-title { font-size: 20px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.check-card-body .muted { font-size: 15px; line-height: 1.5; }
+@media (max-width: 560px) {
+  .strip-head .sky { padding-block: 28px 36px; }
+  .pitch:has(> .strip-head) { padding-block: 0 64px; }
+  .check-card-body { padding: 20px; }
+  .check-card-body .btn { width: 100%; }
+}
 
 /* The free check: website and button in one bar; Turnstile's box opens under them only when it has to ask. */
 .checkbar { width: min(100%, 560px); margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "field send" "guard guard"; gap: 0 8px; padding: 8px; text-align: left; }
@@ -157,21 +240,30 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .order input:user-invalid { border-color: var(--error); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-/* The answer window: the questions on the left, one answer in the middle, who got named on the right. */
-.stage { margin-top: 32px; }
-.stage-note { margin: 18px auto 0; max-width: 72ch; text-align: center; }
-/* The assistants buyers ask, each in its maker's colour; the closing band's model tiles use the same marks. */
-.assistants { display: grid; justify-items: center; gap: 18px; padding-block: 56px 88px; text-align: center; }
-.assistants ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; list-style: none; }
-.assistants li { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 14px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(20, 20, 20, 0.04); font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+/* The answer window: the questions on the left, one answer in the middle, who got named on the right.
+   On wide screens it leans back in perspective and the sky's lower edge crops it. */
+.stage { position: relative; height: clamp(300px, 33vw, 470px); margin-top: clamp(40px, 5vw, 72px); perspective: 2400px; }
+/* Under the sky: the example's note, a caption at the window's right edge; then the assistants on the ground. */
+.stage-note { margin-top: 10px; text-align: right; }
+.ground { padding-block: 24px 56px; }
+/* The assistants buyers ask: one white card across the column, eight equal cells split by hairlines (the card's line
+   showing through a 1px gap), each mark in its maker's colour over its name. The closing band's model tiles use the same marks. */
+.assistants .label { text-align: center; font-size: 15px; text-wrap: balance; }
+.assistants ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px; margin-top: 16px; padding: 0; list-style: none; overflow: hidden; background: var(--line); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--lift); }
+.assistants li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 8px 22px; background: var(--surface); font-size: 17px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
 .assistants li svg { flex: none; }
-/* The example runs as a macOS window on a soft wallpaper; the desk's lower edge crops the window like a screenshot. */
-.desk { position: relative; overflow: hidden; padding: 36px 48px 0; border-radius: 22px; background: var(--wallpaper); box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.06); }
-/* Small desks hold a whole window, with wallpaper on every side. */
+/* The example runs as a macOS window on a pixel sky; the desk's lower edge crops the window like a screenshot. */
+.desk { position: relative; overflow: hidden; padding: 36px 48px 0; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.06); }
+/* Every example window sits on a still pixel sky: sky.png from its clear top-left, 4x like every sky, no drift (a page has
+   one moving sky). The raster sits on its own layer so image-rendering stays out of the windows. */
+:is(.desk, .steps .frag-art, .report-frag) { position: relative; isolation: isolate; background: #49708c; }
+:is(.desk, .steps .frag-art, .report-frag)::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/sky.png") var(--sky-at, 0 0) / 1680px auto no-repeat; image-rendering: pixelated; }
+/* Small desks hold a whole window, with sky on every side. */
 .desk.sm { padding: 32px; border-radius: 18px; }
 .tally-desk { margin-top: 64px; padding: 40px 48px; }
-.app { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; grid-template-rows: auto 1fr; margin-bottom: -24px; overflow: hidden; border-radius: 14px; background: transparent; text-align: left;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(25, 50, 32, 0.08), 0 30px 70px -12px rgba(25, 50, 32, 0.38); }
+.app { position: absolute; top: 0; left: clamp(0px, 14%, 200px); right: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 14px; background: transparent; text-align: left;
+  transform: rotateX(9deg) rotateZ(-4deg); transform-origin: 0 0;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(20, 30, 40, 0.1), 0 40px 80px -32px rgba(20, 30, 40, 0.45); }
 .app-body { display: contents; }
 .dots { position: absolute; top: 18px; left: 18px; z-index: 1; display: flex; gap: 8px; }
 .dots i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14); }
@@ -179,25 +271,24 @@ a { color: inherit; text-underline-offset: 0.22em; }
 :is(.dots, .lights) i:nth-child(2) { background: #febc2e; }
 :is(.dots, .lights) i:nth-child(3) { background: #28c840; }
 /* A small macOS window: traffic lights and a title over one piece of the product. */
-.win { overflow: hidden; border-radius: 11px; background: var(--surface); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(25, 50, 32, 0.07), 0 22px 48px -14px rgba(25, 50, 32, 0.34); }
+.win { overflow: hidden; border-radius: 11px; background: var(--surface); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(20, 30, 40, 0.08), 0 22px 48px -14px rgba(20, 30, 40, 0.4); }
 .win-bar { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; background: #fafaf9; border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .win-bar > span:not(.lights):not(.tag):not(.win-note) { overflow: hidden; text-overflow: ellipsis; }
 .win-bar :is(.tag, .win-note) { margin-left: auto; }
 .win-note { font-weight: 400; }
 .lights { flex: none; display: flex; gap: 6px; margin-right: 4px; }
 .lights i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14); }
-.app-bar { grid-column: 2 / -1; grid-row: 1; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px 0 28px; background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid var(--line); }
+.app-bar { grid-column: 2 / -1; grid-row: 1; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px 0 28px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .app-bar .title { display: grid; line-height: 1.25; }
 .app-bar .title b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .app-bar .title span { font-size: 12px; color: var(--ink-2); }
 .app-bar .tag { margin-left: auto; }
-/* Sidebar: a translucent material over the wallpaper, full height, the window controls at its top. */
-.app-side { grid-column: 1; grid-row: 1 / -1; padding: 56px 10px 18px; background: rgba(238, 236, 236, 0.66); -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%); border-right: 1px solid rgba(20, 20, 20, 0.08); }
+/* Sidebar: a solid rail, full height, the window controls at its top (a translucent one shows the sky as noise). */
+.app-side { grid-column: 1; grid-row: 1 / -1; padding: 56px 10px 18px; background: #efeeed; border-right: 1px solid rgba(20, 20, 20, 0.08); }
 .app-main { grid-column: 2; grid-row: 2; background: var(--surface); }
 .app-rank { grid-column: 3; grid-row: 2; background: var(--surface); }
-@media (prefers-reduced-transparency: reduce) { .app-side { background: #efeeed; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .app-side .label, .app-rank .label { padding: 0 10px 8px; }
-.app-side .label { font-size: 12px; font-weight: 600; color: rgba(20, 20, 20, 0.5); }
+.app-side .label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .qlist { padding: 0; list-style: none; display: grid; gap: 1px; font-size: 13.5px; }
 .qlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; color: #3d3d3b; }
 .qlist li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -208,7 +299,9 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .app-main { padding: 22px 28px 48px; display: grid; align-content: start; gap: 14px; }
 .bubble { justify-self: end; max-width: 85%; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--sunk); font-size: 16px; font-weight: 500; line-height: 1.4; }
 .reply { display: grid; gap: 12px; font-size: 15px; }
-.reply-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.reply-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+/* The reply line stays whole; when the window is narrow the missing chip drops under it. */
+.reply-meta > span:not(.tag) { white-space: nowrap; }
 .reply-meta svg { color: var(--ink); }
 /* The answer's verdict for the owner, at its top, so it shows above the fold on a laptop. */
 .missing-chip { margin-left: auto; box-shadow: inset 0 0 0 1px var(--ink-3); background: var(--surface); color: var(--ink); }
@@ -256,7 +349,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 /* Steps: each card opens on a window into the report, its top edge showing, then a short title and one line under it, so the titles line up. */
 .bento.steps > .card { gap: 0; padding: 0; }
 .steps .card-copy { padding: 24px 28px 30px; }
-.steps .frag-art { order: -1; height: 272px; padding: 28px 28px 0; overflow: hidden; background: var(--wallpaper); border-bottom: 1px solid var(--line); }
+.steps .frag-art { order: -1; height: 272px; padding: 28px 28px 0; overflow: hidden; border-bottom: 1px solid var(--line); }
 .steps.tall .frag-art { height: 312px; }
 .steps .frag-art > .win { height: calc(100% + 12px); }
 .frag-art .win > .frag { height: auto; margin: 0; padding: 16px 18px 20px; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-mask-image: none; mask-image: none; }
@@ -362,38 +455,42 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .faq-list details[open] summary svg { transform: rotate(180deg); }
 .faq-list details p { padding-bottom: 22px; max-width: 64ch; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 
-/* The dark band: the last call and the footer, one surface at the end of every page. */
-.close, .foot-bar { background: var(--dark); color: var(--on-dark); }
-.close { padding-block: 120px 96px; border-top: 1px solid var(--dark); }
-.close .headline { color: var(--on-dark); max-width: 20ch; }
-.close .lead { color: var(--on-dark-2); }
-.close-block { display: grid; justify-items: center; text-align: center; }
-.close-block .lead { margin-inline: auto; }
-.close-block .actions { justify-content: center; }
-.close .btn.ghost { background: var(--dark-2); color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--dark-line); }
-.close .btn.ghost:hover { background: #2a2a2a; }
+/* Sky: night closing band. One night sky (sky-night.png) closes every page: the page's last call (slot="close"), when it
+   has one, then the footer. Its clouds are dim, so the light text holds 6:1 even over the brightest cloud pixel. */
+/* The ground under the window hides the frame lines, so they stop where the night begins. */
+.foot-bar { position: relative; padding: 0 16px 16px; background: var(--ground); }
+/* Anchored at the top: its stars sit only in the raster's top 14 rows (56px at 4x, 74px at 1920 wide), inside the window's
+   top padding, so no star ever crosses text. Dim clouds fill the rest, so a window of any height ends on clouds. */
+.sky.night { --sky: url("/sky-night.png"); --sky-at: 0 0; background-color: var(--night); color: var(--on-night); }
+.close { padding-top: clamp(72px, 7vw, 104px); }
+/* The call sits left, as on the hero: headline and lead, the actions at the right on wide screens. */
+.close-block { display: grid; grid-template-columns: minmax(0, 720px) auto; justify-content: space-between; align-items: end; column-gap: 48px; }
+.close-block > * { grid-column: 1; }
+.close-block .actions { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.close .headline { color: #fff; }
+.close .lead { color: var(--on-night-2); }
+.close .btn.ghost { background: var(--night); color: var(--on-night); box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.4); }
+.close .btn.ghost:hover { background: #223248; }
 /* The models the scan asks: one quiet row of marks under the call, each in its maker's colour. */
-.models-asked { display: grid; justify-items: center; gap: 14px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--dark-line); width: min(100%, 560px); }
-.models-asked p { font-size: 13px; font-weight: 500; color: var(--on-dark-2); }
-.models-asked ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
-.models-asked li { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 12px; border-radius: 10px; background: var(--dark-2); box-shadow: inset 0 0 0 1px var(--dark-line); font-size: 15px; font-weight: 500; color: var(--on-dark); }
-.models-asked small { font-size: 13px; font-weight: 400; color: var(--on-dark-2); }
-/* Inside the dark band the frame lines go dark too. */
-.close, .foot-bar { position: relative; z-index: 0; }
+.models-asked { grid-column: 1 / -1; display: grid; justify-items: start; gap: 14px; margin-top: 48px; }
+.models-asked p { font-size: 13px; font-weight: 500; color: var(--on-night-2); }
+.models-asked ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.models-asked li { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 12px; border-radius: 10px; background: var(--night); box-shadow: inset 0 0 0 1px var(--night-line); font-size: 15px; font-weight: 500; color: var(--on-night); }
+.models-asked small { font-size: 13px; font-weight: 400; color: var(--on-night-2); }
 
-/* Footer */
-.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px 32px; padding-block: 64px 32px; font-size: 15px; }
-main + .foot-bar .foot { border-top: 0; }
-.close + .foot-bar .foot { border-top: 1px solid var(--dark-line); }
-.foot-brand p { margin-top: 12px; color: var(--on-dark-2); }
-.foot .wordmark { color: var(--on-dark); }
+/* Footer: on the same night, under the call or, on a page without one, from the window's top. */
+.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px 32px; padding-block: clamp(64px, 6vw, 88px) 32px; font-size: 15px; }
+.close + .foot { margin-top: clamp(56px, 7vw, 96px); padding-top: 40px; border-top: 1px solid var(--night-line); }
+.foot-brand p { margin-top: 12px; color: var(--on-night-2); }
+.foot .wordmark { color: var(--on-night); }
 .foot nav { display: grid; align-content: start; justify-items: start; gap: 10px; }
-.foot nav .label { margin-bottom: 4px; color: var(--on-dark); }
-.foot nav a { color: var(--on-dark-2); text-decoration: none; transition: color 0.2s var(--ease); }
-.foot nav a:hover { color: var(--on-dark); }
-.foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 24px; border-top: 1px solid var(--dark-line); font-size: 13px; color: var(--on-dark-2); }
-.close :focus-visible, .foot-bar :focus-visible { outline-color: var(--on-dark); }
-.foot-social { display: flex; gap: 18px; margin-top: 20px; padding: 0; list-style: none; color: var(--on-dark-2); }
+.foot nav .label { margin-bottom: 4px; color: var(--on-night); }
+.foot nav a { color: var(--on-night-2); text-decoration: none; transition: color 0.2s var(--ease); }
+.foot nav a:hover { color: var(--on-night); }
+.foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 24px; border-top: 1px solid var(--night-line); font-size: 13px; color: var(--on-night-2); }
+/* Link Green does not hold 3:1 on the night: focus rings here are light. */
+.night :focus-visible { outline-color: var(--on-night); }
+.foot-social { display: flex; gap: 18px; margin-top: 20px; padding: 0; list-style: none; color: var(--on-night-2); }
 .foot-social svg { display: block; }
 
 /* Paid reports page */
@@ -410,7 +507,7 @@ main + .foot-bar .foot { border-top: 0; }
 .report-head h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
 .report-head .amount { font-size: 44px; }
 /* A piece of the report itself, on a sunk panel, before what the report contains. */
-.report-frag { margin: 0; padding: 28px 32px; background: var(--wallpaper); border-bottom: 1px solid var(--line); }
+.report-frag { margin: 0; padding: 28px 32px; border-bottom: 1px solid var(--line); }
 .report-frag .win > :not(.win-bar) { margin: 12px; }
 .frag-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .report-frag .ftable { width: calc(100% - 24px); }
@@ -443,18 +540,32 @@ main + .foot-bar .foot { border-top: 0; }
 .worth li:last-child { border-bottom: 1px solid var(--line-2); }
 .worth li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 
-/* Score page: the visitor's own result in the landing's cards. */
-.result { padding-block: 72px 96px; }
+/* Sky: score page. The domain and the lead in white on the strip sky (.sky.strip); the score card starts on the sky and
+   overlaps onto the ground, whole: it is the visitor's own result. */
+.result { padding-block: 16px 96px; }
+.result > .sky { margin-inline: 16px; padding-block: clamp(32px, 5vw, 72px) 176px; }
+.result-head { display: grid; grid-template-columns: minmax(0, 820px) minmax(0, 340px); justify-content: space-between; gap: 20px 48px; align-items: start; }
+.result-head .display, .result-say .lead { color: #fff; }
+.result-say .lead { padding-top: 6px; }
 /* The visitor's own data sits right under its heading; a shorter card ends in white, not in a gap above the data. */
 .result .frag.flat { margin-top: 0; }
 .result-domain { overflow-wrap: anywhere; }
-.result .bento { margin-top: 48px; }
+.result .bento { margin-top: -120px; }
 .result .bento > .card { gap: 20px; }
+/* The cards keep to the sky's text column, so sky shows on both sides of the score card wherever it overlaps. */
+@media (max-width: 960px) {
+  .result-head { grid-template-columns: minmax(0, 1fr); }
+  .result .bento { width: calc(100% - 80px); }
+}
+@media (max-width: 560px) {
+  .result > .sky { padding-bottom: 136px; }
+  .result .bento { width: calc(100% - 64px); margin-top: -96px; }
+}
 .asked { padding: 0; list-style: none; counter-reset: q; font-size: 14px; }
 .asked li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); counter-increment: q; }
 .asked li:first-child { border-top: 0; padding-top: 0; }
 .asked li::before { content: counter(q); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--sunk); font-size: 12px; font-weight: 600; }
-.again { display: grid; gap: 12px; justify-items: center; margin-top: 28px; }
+.again { display: grid; gap: 12px; justify-items: start; margin-top: 24px; }
 .waiting .big strong { color: var(--line-2); }
 .waiting .scorecard { align-items: center; }
 @media (min-width: 961px) { .waiting .scorecard { grid-template-columns: 1fr auto 1fr; } }
@@ -489,11 +600,17 @@ main + .foot-bar .foot { border-top: 0; }
 .order-email input { max-width: 420px; }
 .order .plan { border-radius: 14px; }
 
-/* Thanks page */
-.received { max-width: 560px; margin: 120px auto; padding: 40px; text-align: center; }
-.received h1 { font-size: 34px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; }
-.received p { margin-top: 14px; font-size: 17px; }
-.received .btn { margin-top: 28px; }
+/* Sky: thanks page. The whole content area is the hero sky, anchored like the hero's so its clear upper part sits
+   behind the white message and the clouds below it. One column shows only the sky's clear left edge: anchored at the
+   bottom there, the low puff sits under the message. */
+.received { --sky: url("/sky.png"); --sky-at: 0 0; min-height: min(720px, 100svh - 96px); margin: 16px; padding-block: clamp(48px, 8vw, 120px); }
+@media (max-width: 960px) { .received { --sky-at: 0 100%; } }
+.received .display, .received .lead { color: #fff; }
+/* 34ch keeps the lead clear of the cloud mass at every width and drift (measured from 360 to 1920); 40ch reaches it. */
+.received .lead { margin-top: 28px; max-width: 34ch; }
+/* On the sky the way back is a white outline: a white button would outweigh the message. */
+.received .btn.ghost { margin-top: 36px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
+.received .btn.ghost:hover { background: rgba(255, 255, 255, 0.14); }
 
 /* Reading pages: the headline and the text on the ground, the contents in a rail on wide screens. */
 .reading { max-width: 760px; padding-block: 72px 120px; }
@@ -583,10 +700,10 @@ main + .foot-bar .foot { border-top: 0; }
 @media (min-width: 1180px) {
   /* With four or more sections, the contents sit in a sticky rail left of the text. */
   .reading:has(.toc) { max-width: 1060px; }
-  .reading article:has(> .toc) { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 64px; align-items: start; }
-  .reading article:has(> .toc) > :not(.toc) { grid-column: 2; }
-  .reading article:has(> .toc) > .post-head { grid-column: 1 / -1; }
-  .reading article > .toc { position: sticky; top: 96px; grid-row: 2 / span 3; margin-top: 40px; padding: 0 0 0 16px; background: none; border: 0; border-left: 1px solid var(--line-2); border-radius: 0; }
+  .reading .reading-body:has(> .toc) { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .reading .reading-body:has(> .toc) > :not(.toc) { grid-column: 2; }
+  .reading .reading-body:has(> .toc) > .prose { padding-top: 0; }
+  .reading .reading-body > .toc { position: sticky; top: 96px; grid-row: 1 / span 4; margin-top: 0; padding: 0 0 0 16px; background: none; border: 0; border-left: 1px solid var(--line-2); border-radius: 0; }
   .reading:has(.toc) .related { margin-left: 284px; }
 }
 
@@ -610,11 +727,31 @@ main + .foot-bar .foot { border-top: 0; }
 .post-list p { font-size: 15px; color: var(--ink-2); max-width: 62ch; }
 .post-list time, .post-list .kind { font-size: 13px; color: var(--ink-2); }
 
+/* Laptops under 1280px: the leaning window holds the questions and the answer; the rank column would crowd the answer. */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .app { grid-template-columns: 250px minmax(0, 1fr); }
+  .app-rank { display: none; }
+}
 @media (max-width: 960px) {
   .wrap { width: calc(100% - 48px); }
   .section { padding-block: 88px; }
-  .hero, .pitch { padding-top: 64px; }
-  .app { grid-template-columns: 220px minmax(0, 1fr); }
+  .pitch { padding-top: 64px; }
+  .sky .wrap { width: calc(100% - 48px); }
+  /* One column: the phone sky (240x360, 4x like every sky) sits on the sky's bottom edge, its cloud bank behind the flat window,
+     clear sky above; a taller hero shows Sky Blue above it. */
+  .hero .sky { --sky: url("/sky-phone.png"); --sky-at: 0 100%; --sky-w: 960px; }
+  .hero .sky::before { background-size: 960px auto; }
+  /* The still skies behind example windows take the phone raster's clear top (1008px of sky before its bank), so no cut cloud runs down a narrow desk. */
+  :is(.desk, .steps .frag-art, .report-frag)::before { background-image: url("/sky-phone.png"); background-size: 960px auto; }
+  .hero .display { font-size: clamp(40px, 9.1vw - 8px, 72px); }
+  .hero-head { grid-template-columns: minmax(0, 1fr); }
+  .hero-head .lead { grid-column: 1; grid-row: auto; margin-top: 20px; max-width: 56ch; }
+  .close-block { grid-template-columns: minmax(0, 1fr); }
+  .close-block .actions { grid-column: 1; grid-row: auto; margin-top: 32px; }
+  /* Narrower screens: the window sits flat, whole but for the strip the sky's edge crops. */
+  .stage { height: auto; perspective: none; }
+  .app { position: relative; left: 0; width: auto; margin-bottom: -24px; transform: none; grid-template-columns: 220px minmax(0, 1fr); }
+  .assistants ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .app-rank { display: none; }
   .bento > .card { grid-column: span 12; }
   .split { grid-template-columns: 1fr; gap: 48px; }
@@ -627,17 +764,11 @@ main + .foot-bar .foot { border-top: 0; }
   :root { --frame-w: calc(100% - 12px); }
   .wrap { width: calc(100% - 32px); }
   .section { padding-block: 72px; }
-  .mast { min-height: 60px; gap: 12px; }
-  .mast nav { gap: 12px; font-size: 14px; }
-  /* Phones: the wordmark, the button and a menu button; the links drop down under the bar. */
-  .burger { display: grid; }
-  .mast-links { display: none; }
-  .mast-links:popover-open { display: grid; position: fixed; inset: 60px 0 auto; width: auto; margin: 0; padding: 4px 16px 12px; border: 0; border-bottom: 1px solid var(--line); background: var(--ground); box-shadow: var(--lift); }
-  .mast nav .mast-links a { padding-block: 14px; font-size: 17px; color: var(--ink); }
-  .mast-links a + a { border-top: 1px solid var(--line); }
   .wordmark { font-size: 17px; gap: 8px; }
-  .mast nav .pill { padding: 0 12px; font-size: 14px; }
-  .hero, .pitch, .result { padding-top: 36px; }
+  .pitch { padding-top: 36px; }
+  .sky .wrap { width: calc(100% - 32px); }
+  /* Here the band runs inline, so the longest word sets the size: "recommendations?" is 8.1em wide. */
+  .hero .display { font-size: min(40px, 11.8vw - 8px); }
   .display { font-size: 38px; letter-spacing: -0.04em; }
   .display + .lead { margin-top: 16px; }
   .checkbar { margin-top: 24px; }
@@ -647,9 +778,11 @@ main + .foot-bar .foot { border-top: 0; }
   .checkbar { grid-template-columns: 1fr; grid-template-areas: "title" "field" "guard" "send"; gap: 8px; }
   .checkbar .btn { width: 100%; }
   .checkbar input { border: 1px solid var(--line); }
-  .stage { margin-top: 20px; }
-  .assistants { padding-block: 40px 64px; }
-  .assistants li { height: 44px; padding: 0 14px 0 12px; font-size: 15px; }
+  .ground { padding-block: 20px 48px; }
+  /* Two to a row, each mark beside its name, so the marks line up down the card. */
+  .assistants ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .assistants li { flex-direction: row; justify-content: flex-start; padding: 16px; font-size: 16px; }
+  .assistants li svg { width: 26px; height: 26px; }
   .app-bar .title { display: none; }
   .app { grid-template-columns: 1fr; }
   .app-bar, .app-main { grid-column: 1; }
@@ -658,7 +791,6 @@ main + .foot-bar .foot { border-top: 0; }
   .desk { padding: 14px 10px 0; border-radius: 18px; }
   .app-side { display: none; }
   .app-main { padding: 16px 16px 32px; }
-  .reply-meta { flex-wrap: wrap; }
   .missing-chip { margin-left: 0; }
   .ranked li { grid-template-columns: 26px minmax(0, 1fr); row-gap: 0; }
   .ranked .src { grid-column: 2; }
@@ -697,9 +829,8 @@ main + .foot-bar .foot { border-top: 0; }
   .versus tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .versus thead td { display: none; }
   .versus tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
-  .close { padding-block: 80px 64px; }
   .actions .btn { flex: 1 1 100%; }
-  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-block: 48px 24px; }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-bottom: 24px; }
   .foot-brand { grid-column: 1 / -1; }
   .reading { padding-block: 36px 80px; }
   .post-head { padding-bottom: 28px; }

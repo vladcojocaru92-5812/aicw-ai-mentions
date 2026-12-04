@@ -102,13 +102,18 @@ const schemas = [
 ---
 
 <Base title="AI Visibility Tools Compared for Small Businesses | MentionTally" description={description} schemas={schemas}>
-  <main class="wrap reading wide">
-    <header class="post-head">
-      <Breadcrumbs items={breadcrumbs} />
-      <h1 class="headline">AI visibility tools <span class="h-2">compared</span></h1>
-      <p class="lead">Several tools can tell you for free whether AI mentions your business. Our $9 repair report takes the buyer questions you missed and shows you which page to edit first.</p>
+  <main>
+    <header class="strip-head">
+      <div class="sky strip">
+        <div class="wrap">
+          <Breadcrumbs items={breadcrumbs} />
+          <h1 class="headline">AI visibility tools <span class="h-2">compared</span></h1>
+          <p class="lead">Several tools can tell you for free whether AI mentions your business. Our $9 repair report takes the buyer questions you missed and shows you which page to edit first.</p>
+        </div>
+      </div>
     </header>
 
+    <div class="wrap reading wide">
     <section class="prose compare-overview" aria-labelledby="at-a-glance">
       <h2 id="at-a-glance">All options at a glance</h2>
       <figure>
@@ -165,5 +170,6 @@ const schemas = [
         ))}
       </div>
     </section>
+    </div>
   </main>
 </Base>

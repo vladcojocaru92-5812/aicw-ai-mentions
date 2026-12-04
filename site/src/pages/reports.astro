@@ -30,12 +30,16 @@ const versus = [
 <Base title={title} description={description} schemas={schemas}>
   <main>
     <section class="pitch" aria-labelledby="headline">
-      <div class="wrap sec-head">
-        <h1 id="headline" class="display">Ask once. <span class="h-2">Pay once.</span></h1>
-        <p class="lead">A tracker asks its prompts again every day and bills you every month. A MentionTally report asks the questions your buyers would ask, once, and tells you what to change on your site. That is why it costs $9.</p>
-        <div class="actions">
-          <a class="btn" href="/?plan=repair#check">Get my repair report for $9</a>
-          <a class="btn ghost" href="/#check">Start with the free check</a>
+      <div class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <h1 id="headline" class="display">Ask once. <span class="h-2">Pay once.</span></h1>
+            <p class="lead">A tracker asks its prompts again every day and bills you every month. A MentionTally report asks the questions your buyers would ask, once, and tells you what to change on your site. That is why it costs $9.</p>
+            <div class="actions">
+              <a class="btn" href="/?plan=repair#check">Get my repair report for $9</a>
+              <a class="btn ghost" href="/#check">Start with the free check</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -172,18 +176,18 @@ const versus = [
         </div>
       </div>
     </section>
-
-    <section class="close" aria-labelledby="start">
-      <div class="wrap close-block">
-        <h2 id="start" class="headline">Know what to fix <span class="h-2">this month</span></h2>
-        <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
-        <div class="actions">
-          <a class="btn" href="/#check">Check my visibility for free</a>
-          <a class="btn ghost" href="/compare/">Compare the trackers</a>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <section class="close" aria-labelledby="start" slot="close">
+    <div class="wrap close-block">
+      <h2 id="start" class="headline">Know what to fix <span class="h-2">this month</span></h2>
+      <p class="lead">If you run a small business and want to know what to fix this month, start with the free check.</p>
+      <div class="actions">
+        <a class="btn" href="/#check">Check my visibility for free</a>
+        <a class="btn ghost" href="/compare/">Compare the trackers</a>
+      </div>
+    </div>
+  </section>
 
   <script is:inline slot="end">
     // The tally: one square per question asked on one day, about 7px each, as many to a row as the card fits. The report's six are there at once; the

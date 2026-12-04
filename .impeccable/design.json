@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T08:33:29.000Z",
+  "generatedAt": "2026-12-04T14:30:00.000Z",
   "title": "Design System: MentionTally",
   "extensions": {
     "colorMeta": {
@@ -310,85 +310,90 @@
           "#efefeb"
         ]
       },
-      "dark": {
+      "night": {
         "role": "neutral",
-        "displayName": "Closing Black",
-        "canonical": "#161616",
-        "oklch": "oklch(20.0% 0.000 89.9)",
+        "displayName": "Night",
+        "canonical": "#1b2838",
+        "oklch": "oklch(27.3% 0.035 254.1)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ]
+          "#010714",
+          "#152232",
+          "#334152",
+          "#536274",
+          "#758498",
+          "#99a9bd",
+          "#bfd0e5",
+          "#eaf3ff"
+        ],
+        "note": "The night window's fill under sky-night.png and that raster's darkest colour; model tiles and the ghost button on the night. Replaced Closing Black #161616 on 2026-12-04."
       },
-      "dark-2": {
+      "night-line": {
         "role": "neutral",
-        "displayName": "Band Raised",
-        "canonical": "#202020",
-        "oklch": "oklch(24.4% 0.000 89.9)",
+        "displayName": "Night Line",
+        "canonical": "rgba(243, 239, 230, 0.16)",
+        "oklch": "oklch(95.3% 0.013 86.8) / 0.16",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ]
+          "#090703",
+          "#24211b",
+          "#434039",
+          "#636058",
+          "#86837a",
+          "#aba79f",
+          "#d1cdc5",
+          "#f6f2e9"
+        ],
+        "note": "Hairlines on the night: model tile rings, the footer's opening rule under a call, the rule over the small print."
       },
-      "dark-line": {
-        "role": "neutral",
-        "displayName": "Band Hairline",
-        "canonical": "#2e2e2d",
-        "oklch": "oklch(30.1% 0.002 106.5)",
-        "tonalRamp": [
-          "#0b0b0a",
-          "#252524",
-          "#424241",
-          "#616160",
-          "#828281",
-          "#a5a5a4",
-          "#c9c9c8",
-          "#eeeeed"
-        ]
-      },
-      "on-dark": {
+      "on-night": {
         "role": "neutral",
         "displayName": "Band Ink",
         "canonical": "#f6f6f5",
         "oklch": "oklch(97.3% 0.001 106.4)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252524",
-          "#424241",
-          "#616160",
-          "#828281",
-          "#a5a5a4",
-          "#c9c9c8",
-          "#eeeeed"
-        ]
+          "#070707",
+          "#212121",
+          "#40403f",
+          "#60605f",
+          "#838382",
+          "#a7a7a6",
+          "#cececd",
+          "#f2f2f1"
+        ],
+        "note": "Labels, the wordmark and hovered links on the night; focus rings there."
       },
-      "on-dark-2": {
+      "on-night-2": {
         "role": "neutral",
         "displayName": "Band Gray",
-        "canonical": "#a8a8a4",
-        "oklch": "oklch(73.0% 0.006 106.5)",
+        "canonical": "#c3ccd6",
+        "oklch": "oklch(84.1% 0.017 250.9)",
         "tonalRamp": [
-          "#0b0b09",
-          "#252522",
-          "#42423f",
-          "#61615e",
-          "#83837f",
-          "#a5a5a1",
-          "#c9c9c5",
-          "#efefea"
-        ]
+          "#03070e",
+          "#1b2229",
+          "#394149",
+          "#59616a",
+          "#7c848d",
+          "#a0a8b2",
+          "#c6cfd9",
+          "#eaf3fd"
+        ],
+        "note": "Leads, footer links and small print on the night. 6.0:1 over the brightest night cloud pixel (#33465c); was #a8a8a4."
+      },
+      "mark-night": {
+        "role": "neutral",
+        "displayName": "Night Mark Green",
+        "canonical": "#6fb07f",
+        "oklch": "oklch(70.0% 0.098 151.0)",
+        "tonalRamp": [
+          "#000b02",
+          "#012a10",
+          "#034e23",
+          "#2f7043",
+          "#539464",
+          "#78b988",
+          "#9ee1ad",
+          "#d5ffdd"
+        ],
+        "note": "The wordmark's three green squares in the footer on the night; the fourth stays Mark Mint."
       },
       "error": {
         "role": "functional",
@@ -422,6 +427,74 @@
           "#d9f8e2"
         ],
         "note": "Only the fourth square of the wordmark and favicon; inline SVG fill, not a custom property."
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky Blue",
+        "canonical": "#49708c",
+        "oklch": "oklch(52.8% 0.062 240.7)",
+        "tonalRamp": [
+          "#000812",
+          "#01243a",
+          "#1d445e",
+          "#3e6581",
+          "#6188a5",
+          "#84adcc",
+          "#aad4f3",
+          "#e7f4fe"
+        ],
+        "note": "Most of the pixel sky (raster colour in site/public/sky.png from site/scripts/sky.py); also the fill under the raster. White reads 5.3:1."
+      },
+      "sky-light": {
+        "role": "neutral",
+        "displayName": "Sky Light",
+        "canonical": "#547a94",
+        "oklch": "oklch(56.1% 0.059 239.1)",
+        "tonalRamp": [
+          "#000811",
+          "#022538",
+          "#1e445b",
+          "#3f657e",
+          "#6289a3",
+          "#85aec9",
+          "#abd4f0",
+          "#e6f4fe"
+        ],
+        "note": "Dither that lightens the sky toward the horizon; raster colour only. White on it alone reads 4.6:1 (was #6087a1, 3.8:1, until 2026-12-04)."
+      },
+      "cloud": {
+        "role": "neutral",
+        "displayName": "Cloud Cream",
+        "canonical": "#ece4d0",
+        "oklch": "oklch(92.0% 0.028 88.8)",
+        "tonalRamp": [
+          "#0c0700",
+          "#272112",
+          "#463f2f",
+          "#67604f",
+          "#8a8370",
+          "#afa794",
+          "#d5cdba",
+          "#f9f1dd"
+        ],
+        "note": "The clouds; raster colour only. No white text ever sits over it (1.2:1)."
+      },
+      "cloud-shade": {
+        "role": "neutral",
+        "displayName": "Cloud Shade",
+        "canonical": "#bec0ba",
+        "oklch": "oklch(80.4% 0.009 121.7)",
+        "tonalRamp": [
+          "#070805",
+          "#21221e",
+          "#3f403c",
+          "#5f615c",
+          "#82847e",
+          "#a7a9a3",
+          "#cdcfc9",
+          "#f1f3ec"
+        ],
+        "note": "Dithered shading inside the clouds; raster colour only."
       }
     },
     "typographyMeta": {
@@ -596,7 +669,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one green fill: every main action, including the masthead \"Free check\" at 38px.",
+      "description": "The one green fill: every main action, including the masthead \"Free check\" at 44px.",
       "html": "<button class=\"ds-btn\">Get my free score</button>",
       "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--green-hover, #096e3a); } .ds-btn:active { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2); } .ds-btn:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-btn:disabled { opacity: 0.6; cursor: progress; }"
     },
@@ -620,9 +693,9 @@
       "name": "Masthead",
       "kind": "nav",
       "refersTo": "button-masthead",
-      "description": "Sticky bar on the ground closed by a hairline: wordmark left, gray links and the green Free check right.",
-      "html": "<header class=\"ds-mast\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#86efac\"/></svg>MentionTally</a><nav class=\"ds-mast-nav\"><a href=\"#\">Blog</a><a href=\"#\" aria-current=\"page\">Reports</a><a href=\"#\">Compare</a><a href=\"#\">Pricing</a><a class=\"ds-pill\" href=\"#\">Free check</a></nav></header>",
-      "css": ".ds-mast { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 0 24px; background: var(--ground, #f6f6f5); border-bottom: 1px solid var(--line, #e6e6e3); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink, #141414); text-decoration: none; } .ds-mast-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; } .ds-mast-nav a { color: var(--ink-2, #646462); text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast-nav a:hover, .ds-mast-nav a[aria-current] { color: var(--ink, #141414); } .ds-mast-nav a:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-mast-nav .ds-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font-weight: 500; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast-nav .ds-pill:hover { background: var(--green-hover, #096e3a); color: #fff; }"
+      "description": "Sticky bar on the ground, 76px, no rule at rest (a Hairline only once stuck): wordmark left, gray links on the page's centre axis, the green Free check right; edges on the sky's text column.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#0b8043\"/><rect x=\"9\" y=\"9\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#86efac\"/></svg>MentionTally</a><nav class=\"ds-mast-nav\"><span class=\"ds-mast-links\"><a href=\"#\">Blog</a><a href=\"#\" aria-current=\"page\">Reports</a><a href=\"#\">Compare</a><a href=\"#\">Pricing</a></span><a class=\"ds-pill\" href=\"#\">Free check</a></nav></header>",
+      "css": ".ds-mast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 76px; padding: 0 48px; background: var(--ground, #f6f6f5); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-wordmark { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink, #141414); text-decoration: none; } .ds-mast-nav { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: center; font-size: 17px; } .ds-mast-links { display: flex; gap: 32px; } .ds-mast-nav a { color: var(--ink-2, #646462); text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast-nav a:hover, .ds-mast-nav a[aria-current] { color: var(--ink, #141414); } .ds-mast-nav a:focus-visible { outline: 2px solid var(--green-text, #0b6b3a); outline-offset: 3px; } .ds-mast-nav .ds-pill { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 16px; border-radius: 10px; background: var(--green, #0b8043); color: #fff; font-weight: 500; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast-nav .ds-pill:hover { background: var(--green-hover, #096e3a); color: #fff; }"
     },
     {
       "name": "Data Tags",
@@ -633,12 +706,12 @@
       "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--sunk, #efefed); color: var(--ink-2, #646462); font-size: 12px; font-weight: 500; white-space: nowrap; } .ds-tag-amber { background: var(--tag-amber, #faf0dd); color: var(--tag-amber-ink, #7d520a); } .ds-tag-violet { background: var(--tag-violet, #efebfb); color: var(--tag-violet-ink, #573c9e); } .ds-tag-line { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2, #d4d4d0); } .ds-tag-missing { background: var(--surface, #ffffff); color: var(--ink, #141414); box-shadow: inset 0 0 0 1px var(--ink-3, #a3a3a0); }"
     },
     {
-      "name": "Assistant Chips",
+      "name": "Assistants Card",
       "kind": "chip",
-      "refersTo": "assistant-chip",
-      "description": "The assistants buyers ask, each mark in its maker’s colour; the only place those colours appear besides the band tiles.",
+      "refersTo": "assistants-card",
+      "description": "The assistants buyers ask, under the hero: one white card of eight equal cells split by hairlines, each mark in its maker's colour over its name; the only place those colours appear besides the night's model tiles and the score page's orbit.",
       "html": "<ul class=\"ds-assistants\"><li><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-gemini-fill\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3f8ae0\"/><stop offset=\"0.45\" stop-color=\"#7b6fd0\"/><stop offset=\"0.75\" stop-color=\"#c26a92\"/><stop offset=\"1\" stop-color=\"#e0674f\"/></linearGradient></defs><path d=\"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81\" fill=\"url(#ds-gemini-fill)\"/></svg>Gemini</li><li><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z\" fill=\"#20808d\"/></svg>Perplexity</li><li><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z\" fill=\"#fa520f\"/></svg>Mistral</li></ul>",
-      "css": ".ds-assistants { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-assistants li { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 14px; border-radius: 12px; background: var(--surface, #ffffff); color: var(--ink, #141414); box-shadow: inset 0 0 0 1px var(--line, #e6e6e3), 0 1px 2px rgba(20, 20, 20, 0.04); font-size: 16px; font-weight: 500; letter-spacing: -0.01em; } .ds-assistants svg { flex: none; }"
+      "css": ".ds-assistants { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden; background: var(--line, #e6e6e3); border: 1px solid var(--line, #e6e6e3); border-radius: 14px; box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -12px rgba(20, 20, 20, 0.12); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-assistants li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 8px 22px; background: var(--surface, #ffffff); color: var(--ink, #141414); font-size: 17px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; } .ds-assistants svg { flex: none; width: 28px; height: 28px; }"
     },
     {
       "name": "Product Card with Fading Fragment",
@@ -665,17 +738,17 @@
       "css": ".ds-answer { display: grid; gap: 14px; max-width: 600px; padding: 20px 24px 24px; background: var(--surface, #ffffff); border: 1px solid var(--line, #e6e6e3); border-radius: 16px; box-shadow: var(--raise, 0 1px 2px rgba(20, 20, 20, 0.05), 0 32px 64px -32px rgba(20, 20, 20, 0.22)); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); color: var(--ink, #141414); } .ds-bubble { justify-self: end; max-width: 85%; margin: 0; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--sunk, #efefed); font-size: 16px; font-weight: 500; line-height: 1.4; } .ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--ink-2, #646462); } .ds-chip { display: inline-flex; align-items: center; height: 22px; margin-left: auto; padding: 0 8px; border-radius: 6px; background: var(--surface, #ffffff); color: var(--ink, #141414); box-shadow: inset 0 0 0 1px var(--ink-3, #a3a3a0); font-size: 12px; font-weight: 500; } .ds-ranked { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line, #e6e6e3); border-radius: 12px; overflow: hidden; } .ds-ranked li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 14px; font-size: 15px; } .ds-ranked li + li { border-top: 1px solid var(--line, #e6e6e3); } .ds-ranked b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--sunk, #efefed); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-src { font-size: 13px; color: var(--ink-2, #646462); } .ds-absent { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 14px; border: 1px dashed var(--ink-3, #a3a3a0); border-radius: 12px; background: #fbfbfa; font-size: 15px; font-weight: 500; } .ds-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--sunk, #efefed); color: var(--ink-2, #646462); font-size: 12px; font-weight: 500; }"
     },
     {
-      "name": "Closing Band",
+      "name": "Night Window",
       "kind": "custom",
-      "refersTo": "closing-band",
-      "description": "The near-black band that ends every page: two-tone headline, gray lead, green action beside a band ghost button.",
+      "refersTo": "night-window",
+      "description": "The night-sky window that ends every page (drawn here without its raster): white headline, Band Gray lead, green action beside the ghost button on the night, then the footer.",
       "html": "<section class=\"ds-close\"><h2>Find out what AI says <span>about your business</span></h2><p>Enter your website and get a score from 0 to 100, assistant by assistant. No account or credit card needed.</p><div class=\"ds-close-actions\"><a class=\"ds-close-btn\" href=\"#\">Check my visibility for free</a><a class=\"ds-close-ghost\" href=\"#\">How the score works</a></div></section>",
-      "css": ".ds-close { padding: 64px 40px; background: var(--dark, #161616); color: var(--on-dark, #f6f6f5); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-close h2 { margin: 0; max-width: 20ch; font-size: 44px; line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; } .ds-close h2 span { display: block; color: var(--on-dark-2, #a8a8a4); } .ds-close p { margin: 20px 0 0; max-width: 56ch; font-size: 18px; line-height: 1.5; color: var(--on-dark-2, #a8a8a4); } .ds-close-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; } .ds-close-actions a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-close-actions a:focus-visible { outline: 2px solid var(--on-dark, #f6f6f5); outline-offset: 3px; } .ds-close-btn { background: var(--green, #0b8043); color: #fff; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); } .ds-close-btn:hover { background: var(--green-hover, #096e3a); } .ds-close-ghost { background: var(--dark-2, #202020); color: var(--on-dark, #f6f6f5); box-shadow: inset 0 0 0 1px var(--dark-line, #2e2e2d); } .ds-close-ghost:hover { background: #2a2a2a; }"
+      "css": ".ds-close { padding: 64px 40px; border-radius: 16px; background: var(--night, #1b2838); color: var(--on-night, #f6f6f5); font-family: var(--sans, \"Funnel Sans\", system-ui, sans-serif); } .ds-close h2 { margin: 0; max-width: 20ch; font-size: 44px; line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; } .ds-close h2 span { display: block; color: var(--on-night-2, #c3ccd6); } .ds-close p { margin: 20px 0 0; max-width: 56ch; font-size: 18px; line-height: 1.5; color: var(--on-night-2, #c3ccd6); } .ds-close-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; } .ds-close-actions a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-close-actions a:focus-visible { outline: 2px solid var(--on-night, #f6f6f5); outline-offset: 3px; } .ds-close-btn { background: var(--green, #0b8043); color: #fff; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(11, 80, 43, 0.25); } .ds-close-btn:hover { background: var(--green-hover, #096e3a); } .ds-close-ghost { background: var(--night, #1b2838); color: var(--on-night, #f6f6f5); box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.4); } .ds-close-ghost:hover { background: #223248; }"
     }
   ],
   "narrative": {
     "northStar": "Show the Answer",
-    "overview": "MentionTally makes its case with its own screens. The page is a warm gray ground held in a 1200px column between two full-height hairlines, with a hairline ruled right across the page above every section. White product cards sit on it, each with one hairline, 14px corners and a soft offset shadow. Inside the cards are real pieces of the product: an AI answer that streams in and leaves the owner's brand out, the score assistant by assistant, the parts that make it up, the actions a report hands over, the file to paste. A fragment that illustrates the product is always shown as part of something larger. It fades out at the foot of its card, or a step card's ground-colored window crops it so only its top edge shows. The visitor's own result on the score page sits in closed panels, because nothing about real data should look cut off.\n\nInk is near-black, the second tone of every headline is gray, and data stays in ink and gray with muted pastel tags for categories. Green belongs to action alone: buttons, links that take you somewhere, the focus ring. The only other colours on the page are the AI assistants' own marks, shown in their makers' colours. Every page ends in one near-black band that holds the last call and the footer. Funnel Sans is the only face: weight 500 and tight (never past -0.04em) for headlines and numbers, 400 for reading. Density is calm: sections breathe at 120px, cards sit 12px apart, and motion happens once (the answer streams in, bars fill, a tally counts up) and then holds still.\n\nThis system fully replaces the retired \"A Score You Can Count\" world (white page, hex pixel score grid, hex tile floor, pixel separators, Funnel Display, green headline tones), which the owner chose to drop. It also rules out a hero split into copy beside a decorative figure. The site is light only (`color-scheme: light`). Every example is invented, uses reserved `.example` domains and is labeled as an example where it appears. No real client or real scan is ever shown.",
+    "overview": "MentionTally makes its case with its own screens. The page is a warm gray ground held in a 1200px column between two full-height hairlines, with a hairline ruled right across the page above every section. White product cards sit on it, each with one hairline, 14px corners and a soft offset shadow. Inside the cards are real pieces of the product: an AI answer that streams in and leaves the owner's brand out, the score assistant by assistant, the parts that make it up, the actions a report hands over, the file to paste. A fragment that illustrates the product is always shown as part of something larger. It fades out at the foot of its card, or a step card's ground-colored window crops it so only its top edge shows. The visitor's own result on the score page sits in closed panels, because nothing about real data should look cut off.\n\nInk is near-black, the second tone of every headline is gray, and data stays in ink and gray with muted pastel tags for categories. Green belongs to action alone: buttons, links that take you somewhere, the focus ring. The only other colours on the page are the AI assistants' own marks, shown in their makers' colours. Every page ends in a window of night sky that holds the last call and the footer. Funnel Sans is the only face: weight 500 and tight (never past -0.04em) for headlines and numbers, 400 for reading. Density is calm: sections breathe at 120px, cards sit 12px apart, and motion happens once (the answer streams in, bars fill, a tally counts up) and then holds still.\n\nThis system fully replaces the retired \"A Score You Can Count\" world (white page, hex pixel score grid, hex tile floor, pixel separators, Funnel Display, green headline tones), which the owner chose to drop. It also rules out a hero split into copy beside a decorative figure. The site is light only (`color-scheme: light`). Every example is invented, uses reserved `.example` domains and is labeled as an example where it appears. No real client or real scan is ever shown.",
     "keyCharacteristics": [
       "Warm gray ground, a 1200px column inside a two-hairline frame, hairlines ruled across the full width between sections.",
       "White cards with one hairline, 14px corners and the soft Lift shadow.",
@@ -683,7 +756,7 @@
       "Green only on actions; data in ink and gray, categories in muted pastel tags.",
       "Two-tone headlines, ink then gray, weight 500, centered over what follows.",
       "AI assistants shown by their makers' marks in their makers' colours.",
-      "One near-black band closes every page: the last call and the footer.",
+      "A night-sky window closes every page: the last call and the footer.",
       "Invented, labeled examples only."
     ],
     "rules": [
@@ -704,7 +777,7 @@
       },
       {
         "name": "The Makers' Colours Rule",
-        "body": "An AI assistant's own colours appear only on its own mark. That means the chips under the hero (ChatGPT #0d0d0d, Claude #d97757, a four-stop Gemini gradient, Perplexity #20808d, Mistral #fa520f, Qwen #6950ef, DeepSeek #5786fe, Meta AI #9844ff) and the model tiles in the closing band. On the band OpenAI takes Band Ink and Perplexity a lighter #2fb3c4. These colours are never borrowed for data, UI or decoration.",
+        "body": "An AI assistant's own colours appear only on its own mark. That means the chips under the hero (ChatGPT #0d0d0d, Claude #d97757, a four-stop Gemini gradient, Perplexity #20808d, Mistral #fa520f, Qwen #6950ef, DeepSeek #5786fe, Meta AI #9844ff) and the model tiles on the night. On the night OpenAI takes Band Ink and Perplexity a lighter #2fb3c4. These colours are never borrowed for data, UI or decoration.",
         "section": "colors"
       },
       {
@@ -729,12 +802,12 @@
       },
       {
         "name": "The Two Heights Rule",
-        "body": "Cards take the Lift and the featured plan takes the Raise. Example windows on the Wallpaper take the window shadow (a 0.5px dark ring, a close 2px shadow and a soft drop). There is no other level.",
+        "body": "Cards take the Lift and the featured plan takes the Raise. Example windows take the window shadow (a 0.5px dark ring, a close 2px shadow and a soft drop, tinted blue-gray). There is no other level.",
         "section": "elevation"
       },
       {
         "name": "The Desktop Rule",
-        "body": "Every illustrative piece of the product is shown as a macOS window on the Wallpaper, a soft peach, periwinkle and lavender gradient (`--wallpaper`) that is decoration only and never carries data. The hero is a full window on a 22px desk whose lower edge crops it. Step cards and free-check cards open on a Wallpaper window (272px, 312px for the free check, 248px on phones) holding a small window cropped at the hairline. The year figure and the tally sit whole on a small desk (32px of Wallpaper on every side, 16px on phones). Report examples sit on a Wallpaper band. A small window has 11px corners, a 36px bar on #fafaf9 with 10px traffic lights (#ff5f57, #febc2e, #28c840), a 12.5px gray title and, where the content is invented, the Example tag at its right. Traffic-light colours belong to the window chrome only. A closed white panel with a border on all four sides means real data, and is used only for the visitor's own result.",
+        "body": "Every illustrative piece of the product is shown as a macOS window on a pixel sky, decoration only, never carrying data (the Wallpaper gradient was retired on 2026-12-04). The hero is a full window on a 22px desk whose lower edge crops it. Step cards and free-check cards open on a sky window (272px, 312px for the free check, 248px on phones) holding a small window cropped at the hairline. The year figure and the tally sit whole on a small desk (32px of sky on every side, 16px on phones). Report examples sit on a sky band. A small window has 11px corners, a 36px bar on #fafaf9 with 10px traffic lights (#ff5f57, #febc2e, #28c840), a 12.5px gray title and, where the content is invented, the Example tag at its right. Traffic-light colours belong to the window chrome only. A closed white panel with a border on all four sides means real data, and is used only for the visitor's own result.",
         "section": "elevation"
       },
       {
@@ -752,7 +825,7 @@
       "**Do** label every invented figure with the Example tag or an \"Example\" line, put it on reserved `.example` domains, and add a Fine note saying the data is made up.",
       "**Do** draw data in ink on Sunk Gray, and give categories the muted pastel tags.",
       "**Do** use tabular numerals for every score, price, count, rank and table figure.",
-      "**Do** end every page in the near-black band: the closing call where the page has one, then the footer.",
+      "**Do** end every page in the night window: the closing call where the page has one, then the footer.",
       "**Do** honor reduced motion: the answer stream, bar fills, the tally and the year figure show their final state."
     ],
     "donts": [

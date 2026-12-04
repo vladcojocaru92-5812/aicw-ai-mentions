@@ -100,9 +100,9 @@ const compared = (await getCollection('compare'))
 <body>
   <div class="window">
     <div class="mast-bar">
-      <header class="wrap mast">
+      <header class="mast">
         <a class="wordmark" href="/">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1" fill="#397e49" /><rect x="9" width="7" height="7" rx="1" fill="#397e49" /><rect y="9" width="7" height="7" rx="1" fill="#397e49" /><rect x="9" y="9" width="7" height="7" rx="1" fill="#a9d3b1" /></svg>
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1" fill="#397e49" /><rect x="9" width="7" height="7" rx="1" fill="#397e49" /><rect y="9" width="7" height="7" rx="1" fill="#397e49" /><rect x="9" y="9" width="7" height="7" rx="1" fill="#a9d3b1" /></svg>
           MentionTally
         </a>
         <nav aria-label="Main navigation">
@@ -123,41 +123,46 @@ const compared = (await getCollection('compare'))
 
     <slot />
 
+    <!-- One night sky closes every page: the page's last call, when it passes one as slot="close", then the footer. -->
     <div class="foot-bar">
-      <footer class="wrap foot">
-        <div class="foot-brand">
-          <a class="wordmark" href="/">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1" fill="#397e49" /><rect x="9" width="7" height="7" rx="1" fill="#397e49" /><rect y="9" width="7" height="7" rx="1" fill="#397e49" /><rect x="9" y="9" width="7" height="7" rx="1" fill="#a9d3b1" /></svg>
-            MentionTally
-          </a>
-          <p>AI visibility reports for small businesses.</p>
-          <ul class="foot-social">
-            {socials.map(([name, d]) => <li><svg role="img" aria-label={name} width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><title>{name}</title><path d={d} /></svg></li>)}
-          </ul>
-        </div>
-        <nav aria-label="Product">
-          <p class="label">Product</p>
-          <a href="/#check">Free check</a>
-          <a href="/reports/">Paid reports</a>
-          <a href="/#pricing">Pricing</a>
-          <a href="/methodology/">Methodology</a>
-          <a href="/blog/">Blog</a>
-        </nav>
-        <nav aria-label="Comparisons">
-          <p class="label">Compare</p>
-          {compared.map(([name, href]) => <a href={href}>{name}</a>)}
-          <a href="/compare/">All comparisons</a>
-        </nav>
-        <nav aria-label="Legal">
-          <p class="label">Legal</p>
-          <a href="/terms/">Terms</a>
-          <a href="/terms/#refunds">Refund policy</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/security/">Security</a>
-          <a href="/imprint/">Imprint</a>
-        </nav>
-        <p class="foot-base"><span>&copy; {new Date().getFullYear()} MentionTally</span><span>One brand per report · No subscription</span></p>
-      </footer>
+      <div class="sky night">
+        <slot name="close" />
+        <footer class="wrap foot">
+          <div class="foot-brand">
+            <!-- On the night the mark's greens are lighter, so it still reads on the dark blue. -->
+            <a class="wordmark" href="/">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1" fill="#6fb07f" /><rect x="9" width="7" height="7" rx="1" fill="#6fb07f" /><rect y="9" width="7" height="7" rx="1" fill="#6fb07f" /><rect x="9" y="9" width="7" height="7" rx="1" fill="#a9d3b1" /></svg>
+              MentionTally
+            </a>
+            <p>AI visibility reports for small businesses.</p>
+            <ul class="foot-social">
+              {socials.map(([name, d]) => <li><svg role="img" aria-label={name} width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><title>{name}</title><path d={d} /></svg></li>)}
+            </ul>
+          </div>
+          <nav aria-label="Product">
+            <p class="label">Product</p>
+            <a href="/#check">Free check</a>
+            <a href="/reports/">Paid reports</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/methodology/">Methodology</a>
+            <a href="/blog/">Blog</a>
+          </nav>
+          <nav aria-label="Comparisons">
+            <p class="label">Compare</p>
+            {compared.map(([name, href]) => <a href={href}>{name}</a>)}
+            <a href="/compare/">All comparisons</a>
+          </nav>
+          <nav aria-label="Legal">
+            <p class="label">Legal</p>
+            <a href="/terms/">Terms</a>
+            <a href="/terms/#refunds">Refund policy</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/security/">Security</a>
+            <a href="/imprint/">Imprint</a>
+          </nav>
+          <p class="foot-base"><span>&copy; {new Date().getFullYear()} MentionTally</span><span>One brand per report · No subscription</span></p>
+        </footer>
+      </div>
     </div>
   </div>
   <slot name="end" />

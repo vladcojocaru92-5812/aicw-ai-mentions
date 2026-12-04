@@ -25,16 +25,22 @@ const schemas = [
 ---
 
 <Base title="AI Visibility Guides for Small Businesses | MentionTally" description={description} schemas={schemas}>
-  <main class="wrap reading wide">
-    <header class="post-head">
-      <Breadcrumbs items={breadcrumbs} />
-      <h1 class="headline">Guides for checking <span class="h-2">what AI says about your business</span></h1>
-      <p class="lead">What to ask ChatGPT and other AI assistants, how to read the answer, and which page to fix. The examples use made-up businesses.</p>
+  <main>
+    <header class="strip-head">
+      <div class="sky strip">
+        <div class="wrap">
+          <Breadcrumbs items={breadcrumbs} />
+          <h1 class="headline">Guides for checking <span class="h-2">what AI says about your business</span></h1>
+          <p class="lead">What to ask ChatGPT and other AI assistants, how to read the answer, and which page to fix. The examples use made-up businesses.</p>
+        </div>
+      </div>
     </header>
 
-    <div class="index-list">
-      <EntryList heading="Articles" base="/blog/" entries={posts} />
-      <p class="comparison-link" id="comparisons"><a href="/compare/">Compare AI visibility tools</a></p>
+    <div class="wrap reading wide">
+      <div class="index-list">
+        <EntryList heading="Articles" base="/blog/" entries={posts} />
+        <p class="comparison-link" id="comparisons"><a href="/compare/">Compare AI visibility tools</a></p>
+      </div>
     </div>
   </main>
 </Base>

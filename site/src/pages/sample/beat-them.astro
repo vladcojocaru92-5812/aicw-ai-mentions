@@ -50,15 +50,21 @@ const schemas = [
 ---
 
 <Base title="Sample: Beat Them Competitor Report ($19) | MentionTally" description={description} schemas={schemas} noindex>
-  <main class="wrap reading">
+  <main>
     <article>
-      <header class="post-head">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">A sample page from <span class="h-2">the Beat Them report</span></h1>
-        <p class="lead">The $19 report has a card like this for each of up to three competitors the models named in your scan. Here it is for a made-up bakery.</p>
-        <p class="fine">Maple &amp; Main, Sugar Street, the sites and the numbers are invented. The wording is what the report prints for these numbers.</p>
+      <header class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 class="headline">A sample page from <span class="h-2">the Beat Them report</span></h1>
+            <p class="lead">The $19 report has a card like this for each of up to three competitors the models named in your scan. Here it is for a made-up bakery.</p>
+            <p class="fine">Maple &amp; Main, Sugar Street, the sites and the numbers are invented. The wording is what the report prints for these numbers.</p>
+          </div>
+        </div>
       </header>
 
+      <div class="wrap reading">
+        <div class="reading-body">
       <div class="prose">
       <h2>Maple &amp; Main Bakery vs {rival}</h2>
       <table>
@@ -86,6 +92,8 @@ const schemas = [
         <a class="btn" href="/?plan=beat#check">Get Beat Them for $19</a>
         <a class="btn ghost" href="/#check">Start with the free check</a>
       </p>
+      </div>
+        </div>
       </div>
     </article>
   </main>

@@ -54,15 +54,21 @@ const schemas = [
   description={description}
   schemas={schemas}
 >
-  <main class="wrap reading">
+  <main>
     <article>
-      <header class="post-head">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">Privacy Policy</h1>
-        <p class="lead">What data MentionTally holds when you check a domain or buy a one-time report, who processes it, and how to ask for access or deletion.</p>
-        <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
+      <header class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 class="headline">Privacy Policy</h1>
+            <p class="lead">What data MentionTally holds when you check a domain or buy a one-time report, who processes it, and how to ask for access or deletion.</p>
+            <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
+          </div>
+        </div>
       </header>
 
+      <div class="wrap reading">
+        <div class="reading-body">
       <nav class="toc" aria-label="On this page">
         <p class="label">On this page</p>
         <ol>
@@ -140,6 +146,8 @@ const schemas = [
         <h2 id="contact">Contact</h2>
         <p>Email <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a>.</p>
         <p>See also our <a href="/terms/">Terms of Use</a>, <a href="/security/">Security</a> and <a href="/imprint/">Imprint</a> pages.</p>
+      </div>
+        </div>
       </div>
     </article>
   </main>

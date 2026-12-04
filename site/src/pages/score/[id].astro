@@ -46,27 +46,31 @@ const offers = [
 <Base title={`${domain}: AI visibility score | MentionTally`} noindex>
   <main>
     <section class="result" aria-labelledby="headline">
-      <div class="wrap sec-head">
-        <h1 id="headline" class="display"><span class="result-domain">{labels.map((label, i) => <>{i > 0 && <>.<wbr /></>}{label}</>)}</span> <span class="h-2">in AI recommendations</span></h1>
+      <div class="sky strip">
+        <div class="wrap result-head">
+          <h1 id="headline" class="display"><span class="result-domain">{labels.map((label, i) => <>{i > 0 && <>.<wbr /></>}{label}</>)}</span> <span class="h-2">in AI recommendations</span></h1>
 
-        {status === 'running' && (
-          <p class="lead" role="status">We’re asking AI assistants the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
-        )}
+          <div class="result-say">
+            {status === 'running' && (
+              <p class="lead" role="status">We’re asking AI assistants the questions a buyer in your category would ask. Your score appears here in about a minute.</p>
+            )}
 
-        {status === 'failed' && (
-          <>
-            <p class="lead" role="alert">We couldn’t finish the check for {domain}. Try again in a minute.</p>
-            <form class="again" method="post" action="/api/check/">
-              <input type="hidden" name="domain" value={domain} />
-              <Turnstile />
-              <button class="btn" type="submit">Check again</button>
-            </form>
-          </>
-        )}
+            {status === 'failed' && (
+              <>
+                <p class="lead" role="alert">We couldn’t finish the check for {domain}. Try again in a minute.</p>
+                <form class="again" method="post" action="/api/check/">
+                  <input type="hidden" name="domain" value={domain} />
+                  <Turnstile />
+                  <button class="btn" type="submit">Check again</button>
+                </form>
+              </>
+            )}
 
-        {result && (
-          <p class="lead">We asked AI assistants the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
-        )}
+            {result && (
+              <p class="lead">We asked AI assistants the questions a buyer in your category would ask. Your score counts how often they named you, how early, and which sources they cited.</p>
+            )}
+          </div>
+        </div>
       </div>
 
       <div class="wrap bento">

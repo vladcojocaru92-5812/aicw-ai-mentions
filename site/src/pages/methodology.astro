@@ -109,15 +109,21 @@ const schemas = [
   modifiedTime={published}
   schemas={schemas}
 >
-  <main class="wrap reading">
+  <main>
     <article>
-      <header class="post-head">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">How MentionTally calculates <span class="h-2">your AI visibility score</span></h1>
-        <p class="lead">Every number traces back to real AI answers collected for your category. No AI model grades the AI: four weighted parts add up deterministically to a score from 0 to 100.</p>
-        <p class="fine">Updated <time datetime={published}>December 2, 2026</time> · 4 min read</p>
+      <header class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 class="headline">How MentionTally calculates <span class="h-2">your AI visibility score</span></h1>
+            <p class="lead">Every number traces back to real AI answers collected for your category. No AI model grades the AI: four weighted parts add up deterministically to a score from 0 to 100.</p>
+            <p class="fine">Updated <time datetime={published}>December 2, 2026</time> · 4 min read</p>
+          </div>
+        </div>
       </header>
 
+      <div class="wrap reading">
+      <div class="reading-body">
       <nav class="toc" aria-label="On this page">
         <p class="label">On this page</p>
         <ol>
@@ -258,9 +264,9 @@ const schemas = [
           ))}
         </div>
       </section>
-    </article>
+      </div>
 
-    <aside class="related" aria-labelledby="related-head">
+      <aside class="related" aria-labelledby="related-head">
       <h2 id="related-head" class="list-head">Keep reading</h2>
       <ul class="post-list">
         <li>
@@ -274,6 +280,8 @@ const schemas = [
           <p>Why being named in an answer and being linked as a source often come apart, and which page to check first.</p>
         </li>
       </ul>
-    </aside>
+      </aside>
+      </div>
+    </article>
   </main>
 </Base>

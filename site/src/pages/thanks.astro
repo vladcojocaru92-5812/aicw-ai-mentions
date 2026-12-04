@@ -8,17 +8,17 @@ const paid = Astro.url.searchParams.get('paid') === '1';
 
 <!-- Paid orders land here after Stripe Checkout (?paid=1) or from the concierge flow when Stripe is not configured yet. -->
 <Base title={paid ? 'Payment received | MentionTally' : 'Order received | MentionTally'} noindex>
-  <main class="wrap">
-    <div class="card received">
+  <main class="sky received">
+    <div class="wrap">
       {paid ? (
         <>
-          <h1>Payment received. <span class="h-2">Your report is running now.</span></h1>
-          <p class="muted">We’ll email your private report link in about 20 minutes. If it does not arrive, write to hello@mentiontally.com.</p>
+          <h1 class="display">Payment received. <span class="h-2">Your report is running now.</span></h1>
+          <p class="lead">We’ll email your private report link in about 20 minutes. If it does not arrive, write to hello@mentiontally.com.</p>
         </>
       ) : (
         <>
-          <h1>Order received. <span class="h-2">We’ll be in touch by email.</span></h1>
-          <p class="muted">We’ll email you within a few hours to finish your order and send your report.</p>
+          <h1 class="display">Order received. <span class="h-2">We’ll be in touch by email.</span></h1>
+          <p class="lead">We’ll email you within a few hours to finish your order and send your report.</p>
         </>
       )}
       <a class="btn ghost" href="/">Back to home</a>

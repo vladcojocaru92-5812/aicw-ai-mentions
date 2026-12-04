@@ -42,15 +42,21 @@ const schemas = [
   description={description}
   schemas={schemas}
 >
-  <main class="wrap reading">
+  <main>
     <article>
-      <header class="post-head">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">Security <span class="h-2">at MentionTally</span></h1>
-        <p class="lead">MentionTally holds as little data as possible. This page describes what is actually in place today.</p>
-        <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
+      <header class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 class="headline">Security <span class="h-2">at MentionTally</span></h1>
+            <p class="lead">MentionTally holds as little data as possible. This page describes what is actually in place today.</p>
+            <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
+          </div>
+        </div>
       </header>
 
+      <div class="wrap reading">
+        <div class="reading-body">
       <nav class="toc" aria-label="On this page">
         <p class="label">On this page</p>
         <ol>
@@ -86,6 +92,8 @@ const schemas = [
         <h2 id="report-an-issue">Report a security issue</h2>
         <p>If you find a security issue on MentionTally, email <a href="mailto:hello@mentiontally.com">hello@mentiontally.com</a> with details and steps to reproduce it.</p>
         <p>For details on personal data and your rights, see our <a href="/privacy/">Privacy Policy</a>, <a href="/terms/">Terms of Use</a> and <a href="/imprint/">Imprint</a> pages.</p>
+      </div>
+        </div>
       </div>
     </article>
   </main>

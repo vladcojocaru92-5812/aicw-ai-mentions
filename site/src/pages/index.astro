@@ -58,84 +58,86 @@ const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 >
   <main>
     <section class="hero" aria-labelledby="headline">
-      <div class="wrap hero-head">
-        <h1 id="headline" class="display">Does your brand show up <span class="h-2">in AI recommendations?</span></h1>
-        <p class="lead">See how often AI assistants like ChatGPT and Perplexity mention your business and which brands they recommend alongside yours.</p>
+      <div class="sky">
+        <div class="wrap hero-head">
+          <h1 id="headline" class="display">Does your brand show up <span class="h-2">in AI recommendations?</span></h1>
+          <p class="lead">See how often AI assistants like ChatGPT and Perplexity mention your business and which brands they recommend alongside yours.</p>
 
-        <form id="check" class="card checkbar" method="post" action="/api/check/">
-          <p class="plan-title" id="plan-title" hidden></p>
-          <label><span class="sr">Your website</span>
-            <input name="domain" required maxlength="253" pattern=".*\..*" placeholder="yourbrand.com" inputmode="url" autocomplete="url" title="A website address, like yourbrand.com" />
-          </label>
-          <input type="hidden" name="plan" value="free" />
-          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <Turnstile />
-          <button class="btn" type="submit">Get my free score</button>
-        </form>
-        <p class="check-note" role="status">See your score here. No email or account needed.</p>
-      </div>
+          <form id="check" class="card checkbar" method="post" action="/api/check/">
+            <p class="plan-title" id="plan-title" hidden></p>
+            <label><span class="sr">Your website</span>
+              <input name="domain" required maxlength="253" pattern=".*\..*" placeholder="yourbrand.com" inputmode="url" autocomplete="url" title="A website address, like yourbrand.com" />
+            </label>
+            <input type="hidden" name="plan" value="free" />
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <Turnstile />
+            <button class="btn" type="submit">Get my free score</button>
+          </form>
+          <p class="check-note" role="status">See your score here. No email or account needed.</p>
+        </div>
 
-      <div class="wrap stage">
-        <div class="desk">
-        <figure class="app" aria-label="Example: an AI assistant answers a buyer’s question and leaves out Maple &amp; Main Bakery, an illustrative bakery">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="app-bar">
-            <p class="title"><b>Maple &amp; Main Bakery</b><span>Scan of mapleandmain.example</span></p>
-            <span class="tag line">Example</span>
-          </div>
-          <div class="app-body">
-            <div class="app-side">
-              <p class="label">Buyer questions</p>
-              <ol class="qlist">
-                {questions.map(([q, yes], i) => (
-                  <li class={i === 0 ? 'on' : undefined}><span>{q}</span><i class:list={['named-dot', { no: !yes }]} title={yes ? 'Named' : 'Not named'}></i></li>
-                ))}
-              </ol>
+        <div class="wrap stage">
+          <figure class="app" aria-label="Example: an AI assistant answers a buyer’s question and leaves out Maple &amp; Main Bakery, an illustrative bakery">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="app-bar">
+              <p class="title"><b>Maple &amp; Main Bakery</b><span>Scan of mapleandmain.example</span></p>
+              <span class="tag line">Example</span>
             </div>
-            <div class="app-main">
-              <p class="bubble" style="--t:100ms">{questions[0][0]}</p>
-              <div class="reply">
-                <p class="reply-meta" style="--t:500ms"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c.4 3.9 2.1 5.6 6 6-3.9.4-5.6 2.1-6 6-.4-3.9-2.1-5.6-6-6 3.9-.4 5.6-2.1 6-6Zm5 10c.2 1.9 1 2.8 3 3-2 .2-2.8 1.1-3 3-.2-1.9-1-2.8-3-3 2-.2 2.8-1.1 3-3Z" /></svg><span>AI assistant 1 · with web search</span><span class="tag missing-chip" style="--t:1900ms">Maple &amp; Main not in this answer</span></p>
-                <p style="--t:700ms">Buyers nearby often recommend these four for custom birthday cakes:</p>
-                <ol class="ranked">
-                  {answer.map(([name, site], i) => (
-                    <li style={`--t:${900 + i * 160}ms`}><b>{i + 1}</b><span>{name}</span><span class="src">{site}</span></li>
+            <div class="app-body">
+              <div class="app-side">
+                <p class="label">Buyer questions</p>
+                <ol class="qlist">
+                  {questions.map(([q, yes], i) => (
+                    <li class={i === 0 ? 'on' : undefined}><span>{q}</span><i class:list={['named-dot', { no: !yes }]} title={yes ? 'Named' : 'Not named'}></i></li>
                   ))}
                 </ol>
               </div>
-              <p class="absent" style="--t:1700ms"><span>Maple &amp; Main Bakery</span><span class="tag">Not mentioned</span></p>
+              <div class="app-main">
+                <p class="bubble" style="--t:100ms">{questions[0][0]}</p>
+                <div class="reply">
+                  <p class="reply-meta" style="--t:500ms"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c.4 3.9 2.1 5.6 6 6-3.9.4-5.6 2.1-6 6-.4-3.9-2.1-5.6-6-6 3.9-.4 5.6-2.1 6-6Zm5 10c.2 1.9 1 2.8 3 3-2 .2-2.8 1.1-3 3-.2-1.9-1-2.8-3-3 2-.2 2.8-1.1 3-3Z" /></svg><span>AI assistant 1 · with web search</span><span class="tag missing-chip" style="--t:1900ms">Maple &amp; Main not in this answer</span></p>
+                  <p style="--t:700ms">Buyers nearby often recommend these four for custom birthday cakes:</p>
+                  <ol class="ranked">
+                    {answer.map(([name, site], i) => (
+                      <li style={`--t:${900 + i * 160}ms`}><b>{i + 1}</b><span>{name}</span><span class="src">{site}</span></li>
+                    ))}
+                  </ol>
+                </div>
+                <p class="absent" style="--t:1700ms"><span>Maple &amp; Main Bakery</span><span class="tag">Not mentioned</span></p>
+              </div>
+              <div class="app-rank">
+                <p class="label">Named across 12 answers</p>
+                <table class="rank-table">
+                  <thead><tr><th scope="col">Brand</th><th scope="col"><span class="sr">Share of the top brand</span></th><th scope="col">Mentions</th></tr></thead>
+                  <tbody>
+                    {named.map(([brand, n]) => (
+                      <tr class={brand === 'Maple & Main' ? 'you' : undefined}><td>{brand}</td><td class="bar-cell"><span class="bar"><i style={`--w:${n * 10}%`}></i></span></td><td>{n}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="rank-note">Six questions, each asked to two AI assistants.</p>
+              </div>
             </div>
-            <div class="app-rank">
-              <p class="label">Named across 12 answers</p>
-              <table class="rank-table">
-                <thead><tr><th scope="col">Brand</th><th scope="col"><span class="sr">Share of the top brand</span></th><th scope="col">Mentions</th></tr></thead>
-                <tbody>
-                  {named.map(([brand, n]) => (
-                    <tr class={brand === 'Maple & Main' ? 'you' : undefined}><td>{brand}</td><td class="bar-cell"><span class="bar"><i style={`--w:${n * 10}%`}></i></span></td><td>{n}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-              <p class="rank-note">Six questions, each asked to two AI assistants.</p>
-            </div>
-          </div>
-        </figure>
+          </figure>
         </div>
-        <p class="fine stage-note">Illustrative example with made-up bakeries.</p>
       </div>
 
-      <div class="wrap assistants">
-        <p class="label">Your buyers ask these assistants for recommendations</p>
-        <ul>
-          {asked.map(({ name, d, fill }) => (
-            <li>
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                {name === 'Gemini' && <defs><linearGradient id="gemini-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f8ae0" /><stop offset="0.45" stop-color="#7b6fd0" /><stop offset="0.75" stop-color="#c26a92" /><stop offset="1" stop-color="#e0674f" /></linearGradient></defs>}
-                <path d={d} fill={fill} />
-              </svg>
-              {name}
-            </li>
-          ))}
-        </ul>
+      <p class="fine stage-note">Illustrative example with made-up bakeries.</p>
+      <div class="wrap ground">
+        <div class="assistants">
+          <p class="label">Your buyers ask these assistants for recommendations</p>
+          <ul>
+            {asked.map(({ name, d, fill }) => (
+              <li>
+                <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                  {name === 'Gemini' && <defs><linearGradient id="gemini-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f8ae0" /><stop offset="0.45" stop-color="#7b6fd0" /><stop offset="0.75" stop-color="#c26a92" /><stop offset="1" stop-color="#e0674f" /></linearGradient></defs>}
+                  <path d={d} fill={fill} />
+                </svg>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -366,29 +368,29 @@ Allow: /</pre>
         </div>
       </div>
     </section>
-
-    <section class="close" aria-labelledby="start">
-      <div class="wrap close-block">
-        <h2 id="start" class="headline">Find out what AI says <span class="h-2">about your business</span></h2>
-        <p class="lead">Enter your website and get a score from 0 to 100, assistant by assistant. No account or credit card needed.</p>
-        <div class="actions">
-          <a class="btn" href="#check" data-plan="free">Check my visibility for free</a>
-          <a class="btn ghost" href="/methodology/">How the score works</a>
-        </div>
-        <div class="models-asked">
-          <p>Asked with web search</p>
-          <ul>
-            {models.map(([name, d]) => (
-              <li>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill={name === 'Perplexity' ? '#2fb3c4' : name === 'Google Gemini' ? 'url(#gemini-fill)' : 'currentColor'}><path d={d} /></svg>
-                {name}{name === 'Google Gemini' && <small>in reports</small>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <section class="close" aria-labelledby="start" slot="close">
+    <div class="wrap close-block">
+      <h2 id="start" class="headline">Find out what AI says <span class="h-2">about your business</span></h2>
+      <p class="lead">Enter your website and get a score from 0 to 100, assistant by assistant. No account or credit card needed.</p>
+      <div class="actions">
+        <a class="btn" href="#check" data-plan="free">Check my visibility for free</a>
+        <a class="btn ghost" href="/methodology/">How the score works</a>
+      </div>
+      <div class="models-asked">
+        <p>Asked with web search</p>
+        <ul>
+          {models.map(([name, d]) => (
+            <li>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill={name === 'Perplexity' ? '#2fb3c4' : name === 'Google Gemini' ? 'url(#gemini-fill)' : 'currentColor'}><path d={d} /></svg>
+              {name}{name === 'Google Gemini' && <small>in reports</small>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <script is:inline slot="end">
     // Price buttons label the request with the offer they came from; without JS the form still sends a free check.

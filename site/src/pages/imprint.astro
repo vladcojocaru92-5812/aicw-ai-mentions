@@ -35,15 +35,21 @@ const schemas = [
   description={description}
   schemas={schemas}
 >
-  <main class="wrap reading">
+  <main>
     <article>
-      <header class="post-head">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 class="headline">Imprint</h1>
-        <p class="lead">Operator details and contact information for MentionTally.</p>
-        <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
+      <header class="strip-head">
+        <div class="sky strip">
+          <div class="wrap">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 class="headline">Imprint</h1>
+            <p class="lead">Operator details and contact information for MentionTally.</p>
+            <p class="fine">Updated <time datetime={updated}>December 3, 2026</time></p>
+          </div>
+        </div>
       </header>
 
+      <div class="wrap reading">
+        <div class="reading-body">
       <div class="prose">
         <p>MentionTally is based in Romania (EU).</p>
 
@@ -58,6 +64,8 @@ const schemas = [
         <h2 id="about">About this website</h2>
         <p>MentionTally checks how AI assistants answer buyer questions for a website domain and offers one-time AI visibility reports.</p>
         <p>See also our <a href="/privacy/">Privacy Policy</a>, <a href="/terms/">Terms of Use</a> and <a href="/security/">Security</a> pages.</p>
+      </div>
+        </div>
       </div>
     </article>
   </main>
