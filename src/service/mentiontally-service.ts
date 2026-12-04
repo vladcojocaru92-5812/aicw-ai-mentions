@@ -283,11 +283,14 @@ function parseReportJob(json: any): ReportJob | null {
   return { workflowId, attempt, reportId, domain, brand, questions, beat };
 }
 
-createServer((req, res) => {
+let stopping = false;
+
+const server = createServer((req, res) => {
   const send = (status: number, text = '') => { res.writeHead(status, { 'Content-Type': 'text/plain' }); res.end(text); };
   // Before anything else: the service has a public address, and the secret is the only thing in front of it.
   if (!authorized(req.headers.authorization)) return send(401);
   if (req.method !== 'POST' || (req.url !== '/check' && req.url !== '/report')) return send(404);
+  if (stopping) return send(503, 'busy');
 
   const maxBody = req.url === '/report' ? MAX_REPORT_BODY : MAX_CHECK_BODY;
   let body = '';
@@ -330,3 +333,19 @@ createServer((req, res) => {
   Number(process.env.PORT) || 8787,
   () => console.error(`mentiontally service on ${Number(process.env.PORT) || 8787}, ${PARALLEL} checks / ${REPORT_PARALLEL} reports at once, ${QUEUE_MAX} / ${REPORT_QUEUE_MAX} waiting`),
 );
+
+// A new Railway deploy sends this one SIGTERM: finish every accepted job, then exit. The engine children run in their
+// own process groups, so the signal does not reach them. ponytail: Railway's RAILWAY_DEPLOYMENT_DRAINING_SECONDS must
+// cover the longest job (a report runs up to 12 minutes); past it SIGKILL still cuts what is left.
+process.on('SIGTERM', () => {
+  if (stopping) return;
+  stopping = true;
+  console.error(`SIGTERM: finishing ${running + waiting.length} checks and ${reportRunning + reportWaiting.length} reports, then exiting`);
+  server.close();
+  const idle = setInterval(() => {
+    if (running || waiting.length || reportRunning || reportWaiting.length) return;
+    clearInterval(idle);
+    console.error('SIGTERM: all jobs finished');
+    process.exit(0);
+  }, 1_000);
+});
