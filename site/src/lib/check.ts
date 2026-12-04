@@ -6,7 +6,9 @@ export type Part = { key: string; label: string; value: number; weight: number }
 export type Technical = { blockedBots: string[] | null; llmsTxt: boolean | null; sitemapUrls: number | null; schemaTypes: string[] | null };
 // report_questions: all 6 the engine wrote, each {question, service, page}; the paid report asks them again.
 export type ReportQuestion = { question: string; service?: string; page?: string };
-export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[]; technical?: Technical; brand?: string; report_questions?: ReportQuestion[] };
+// named: how many other brands the answers named, the mentions of the 5 named most (most first), and the brand's own.
+export type Named = { others: number; top: number[]; you: number };
+export type Score = { overall: number; perEngine: Record<string, number>; breakdown: Part[]; questions?: string[]; technical?: Technical; brand?: string; report_questions?: ReportQuestion[]; named?: Named };
 export type Check = { id: string; domain: string; status: 'running' | 'done' | 'failed'; result: Score | null; created_at: string };
 
 // 128 random bits: the id is the only key to a score page, so it must not be guessable.
@@ -95,7 +97,12 @@ export function parseScore(x: any): Score | null {
   const report_questions: ReportQuestion[] = (Array.isArray(x.report_questions) ? x.report_questions : [])
     .filter((q: any) => q && str(q.question, 300)).slice(0, 6)
     .map((q: any) => ({ question: q.question, ...(str(q.service, 120) ? { service: q.service } : {}), ...(str(q.page, 300) ? { page: q.page } : {}) }));
-  return { overall: x.overall, perEngine, breakdown, questions: list(x.questions, 6, 300) ?? [], technical, ...(str(x.brand, 120) ? { brand: x.brand } : {}), report_questions };
+  const count = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1000;
+  const n = x.named && typeof x.named === 'object' ? x.named : null;
+  const named: Named | undefined = n && count(n.others) && count(n.you)
+    ? { others: n.others, top: (Array.isArray(n.top) ? n.top.filter(count) : []).slice(0, Math.min(5, n.others)).sort((a: number, b: number) => b - a), you: n.you }
+    : undefined;
+  return { overall: x.overall, perEngine, breakdown, questions: list(x.questions, 6, 300) ?? [], technical, ...(str(x.brand, 120) ? { brand: x.brand } : {}), report_questions, ...(named ? { named } : {}) };
 }
 
 // Dev only: the same domain always gets the same made-up score, built like the engine's (weighted parts).
@@ -118,5 +125,7 @@ export function stubScore(domain: string): Score {
   ];
   const technical: Technical = { blockedBots: pick(1) ? [] : ['GPTBot', 'CCBot'], llmsTxt: Boolean(pick(1)), sitemapUrls: pick(60), schemaTypes: pick(1) ? ['WebSite'] : [] };
   const report_questions = [...questions, 'Who do people trust for this service?', 'Which provider is best for a small budget?', 'Who offers this service online?', 'Who has the best reviews for this service?'].map((question) => ({ question }));
-  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions, technical, brand: domain.split('.')[0], report_questions };
+  const top = [pick(4) + 6, pick(3) + 3, pick(2) + 3, 2, 1].sort((a, b) => b - a);
+  const named: Named = { others: pick(20) + 6, top, you: pick(3) };
+  return { overall, perEngine: { 'GPT-5.4 Nano': clamp(overall - spread), 'Perplexity Sonar': clamp(overall + spread) }, breakdown, questions, technical, brand: domain.split('.')[0], report_questions, named };
 }

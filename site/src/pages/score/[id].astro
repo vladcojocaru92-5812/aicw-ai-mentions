@@ -20,6 +20,12 @@ const percent = (weight: number) => `${Math.round(weight * 100)}%`;
 // While the check runs: the two assistants the scan asks sit in the middle, the others buyers use circle round them.
 const core = ['ChatGPT', 'Perplexity'];
 const orbit = asked.filter(({ name }) => !core.includes(name));
+// Who else the answers named: the five named most, by mentions, with their names kept for the report, then you.
+const named = result?.named?.others ? result.named : undefined;
+const answers = (result?.questions?.length ?? 0) * engines.length;
+const times = (n: number) => (n === 1 ? 'once' : `${n} times`);
+const most = Math.max(1, ...(named?.top ?? []), named?.you ?? 0);
+const withheld = [96, 72, 112, 84, 64];
 // The technical check (no model call): what a crawler finds on the site. null = could not check.
 const tech = result?.technical;
 const unknown = 'Could not check';
@@ -98,6 +104,29 @@ const offers = [
             )}
           </figure>
         </article>
+
+        {named && (
+          <article class="card span-12 named">
+            <div class="card-copy">
+              <h2 class="card-title">Who the answers named</h2>
+              <p>{answers ? `The ${answers} answers` : 'The answers'} named {named.others} other {named.others === 1 ? 'brand' : 'brands'}. The one named most came up {times(named.top[0] ?? 0)}; {named.you ? `you came up ${times(named.you)}` : 'you never came up'}. The repair report names every one, with the answers and the pages they were cited from.</p>
+            </div>
+            <div class="frag flat">
+              <table class="rank-table">
+                <thead><tr><th scope="col">Brand</th><th scope="col"><span class="sr">Share of the brand named most</span></th><th scope="col">Mentions</th></tr></thead>
+                <tbody>
+                  {named.top.map((n, i) => (
+                    <tr><td><span class="withheld" style={`--w:${withheld[i]}px`}><span class="sr">Name in the report</span></span></td><td class="bar-cell"><span class="bar"><i style={`--w:${(n / most) * 100}%`}></i></span></td><td>{n}</td></tr>
+                  ))}
+                  {named.others > named.top.length && (
+                    <tr class="more"><td colspan="3">{named.others - named.top.length} more named less often</td></tr>
+                  )}
+                  <tr class="you"><td>{result?.brand ?? domain}</td><td class="bar-cell"><span class="bar"><i style={`--w:${(named.you / most) * 100}%`}></i></span></td><td>{named.you}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        )}
 
         {result && (
           <article class:list={['card', techRows.length ? 'span-6' : 'span-12']}>

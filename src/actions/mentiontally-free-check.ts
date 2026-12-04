@@ -8,11 +8,13 @@
  * mentiontally_free preset and prints one line on stdout. brand is the short business name: the site's JSON-LD name
  * first, then its people, then the brand Nano read, without the page title's tagline (businessNames):
  *
- *   AICW_MENTIONTALLY_RESULT:{"domain","brand","questions","report_questions","overall","perEngine","breakdown","technical"}
+ *   AICW_MENTIONTALLY_RESULT:{"domain","brand","questions","report_questions","overall","perEngine","breakdown","technical","named"}
  *
  * questions are the 2 asked; report_questions are all of them, each {"question", "service", "page"}: the $9
  * report asks them again (mentiontally-repair-report --questions). perEngine is keyed by the names the score page
- * shows. Scan logs go to stderr. When the check cannot run, it exits 1 with the reason on stderr.
+ * shows. named is {"others", "top", "you"}: how many other brands the answers named, the mentions of the 5 named
+ * most, and the brand's own mentions (0 when the answers never name it); the score page shows the counts, the report
+ * the names. Scan logs go to stderr. When the check cannot run, it exits 1 with the reason on stderr.
  */
 import { spawnSync } from 'child_process';
 import { promises as fs } from 'fs';
@@ -133,7 +135,12 @@ async function main(): Promise<void> {
   const perEngine = Object.fromEntries(Object.entries(score.perEngine).map(([id, value]) => [ENGINE_NAMES[id] ?? id, value]));
   // AI bots, llms.txt, sitemap and homepage schema from fetch-geo-signals (no model call): the free page shows them.
   const technical = technicalSummary(data?.geoSignals);
-  console.log(`AICW_MENTIONTALLY_RESULT:${JSON.stringify({ domain, brand, questions, report_questions: written.questions, overall: score.overall, perEngine, breakdown: score.breakdown, technical })}`);
+  // Every other brand the answers named (directories and products included), by mentions: the score's own subject is left out.
+  const brands: any[] = Array.isArray(data?.brands) ? data.brands : [];
+  const own = score.matched ? brands.find(b => b.value === score.subject) : undefined;
+  const others: number[] = brands.filter(b => b !== own && b.mentions > 0).map(b => b.mentions).sort((a, b) => b - a);
+  const named = { others: others.length, top: others.slice(0, 5), you: own?.mentions ?? 0 };
+  console.log(`AICW_MENTIONTALLY_RESULT:${JSON.stringify({ domain, brand, questions, report_questions: written.questions, overall: score.overall, perEngine, breakdown: score.breakdown, technical, named })}`);
 }
 
 main().catch(error => fail(error?.message ?? String(error)));

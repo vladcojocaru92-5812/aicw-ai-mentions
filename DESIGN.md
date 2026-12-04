@@ -447,6 +447,8 @@ The score as the product shows it. A 13px gray row names the brand on the left a
 ### Fragment Tables
 Ruled tables inside fragments: the parts of the score, the technical check, every question by assistant, and a side-by-side comparison with competitors. They are set at 14px with tabular numbers. Rows are divided by Hairline. Column heads are 12px gray. The first column is left-aligned and the values are right-aligned at 500, with softer values in gray at 400. A total row sits under a 1px ink rule at 600. A rank reads as a Sunk Gray position chip ("4th", 6px corners, 12px 600). A question where the brand was not named shows an outlined chip with an en dash and screen-reader text. Technical rows end in a 16px stroke icon, a tick or a circled i.
 
+**Who the answers named** (score page, right under the Score Card, from real scan counts): the rank table with the five other brands named most, then a gray "N more named less often" row, then the owner's row with the "You" marker. The bar column takes half the table, so the gap between the most named brand and the owner reads at a glance. Other brands' names are kept for the paid report: a 10px Sunk Gray bar of varying width stands where each name would be, with "Name in the report" for screen readers. Nothing is blurred or faded. The copy above it gives the same counts in words.
+
 ### Action List
 The actions a report hands over, in order. Each row is white with a Hairline border, 10px corners and 12px by 14px padding: a 14px 500 title, a 13px gray reason and an arrow at the end. The first row is filled ink with white text, a #c9c9c5 reason and the First action shadow. From the third row on, rows dim to 55%.
 
