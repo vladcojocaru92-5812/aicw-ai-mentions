@@ -1,0 +1,350 @@
+---
+// The paid report at its private link, drawn by the site from <id>/report.json in R2 (src/worker.ts sends /r/<id>/
+// here only when that file exists; older reports are still served as the engine's own HTML by lib/report-serve.ts).
+import { env } from 'cloudflare:workers';
+import Base from '../../../layouts/Base.astro';
+import { isCheckId } from '../../../lib/check.ts';
+import { GROUPS, answerHtml, isHttpUrl, loadReport, plural, shortUrl, type Group, type ReportData } from '../../../lib/report-data.ts';
+
+export const prerender = false;
+
+const id = Astro.params.id ?? '';
+const r: ReportData | null = isCheckId(id) ? await loadReport(env.REPORTS, id) : null;
+// A private page: never indexed, cached or sent as a referrer.
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+if (!r) return new Response('Report not found.', { status: 404, headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'private, no-store' } });
+
+const engines = r.engines;
+const qIndex = (qid?: string) => r.questions.findIndex((q) => q.id === qid);
+const eIndex = (eid?: string) => engines.findIndex((e) => e.id === eid);
+const engineName = (eid?: string) => engines.find((e) => e.id === eid)?.name ?? String(eid ?? '');
+const anchor = (qid?: string, eid?: string) => `answer-${qIndex(qid) + 1}-${eIndex(eid) + 1}`;
+const find = (qid: string, eid: string) => r.answers.find((a) => a.questionId === qid && a.engineId === eid);
+// Beat Them's comparison questions name the business, so they count only in the face-off.
+const buyer = r.questions.filter((q) => q.kind !== 'comparison');
+const onBuyer = r.answers.filter((a) => buyer.some((q) => q.id === a.questionId));
+const expected = buyer.length * engines.length;
+const named = onBuyer.filter((a) => a.named).length;
+const isBeat = Boolean(r.beat);
+const fixes = r.actions.length;
+const date = new Date(`${r.scanDate}T00:00:00Z`);
+const scanDate = Number.isNaN(date.getTime()) ? r.scanDate : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const groupOrder = Object.keys(GROUPS) as Group[];
+const actions = [...r.actions].sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group));
+const questionsOf = (evidence: ReportData['actions'][number]['evidence']) =>
+  [...new Set(evidence.map((e) => qIndex(e.questionId) + 1).filter((n) => n > 0))].sort((a, b) => a - b);
+const listNumbers = (ns: number[]) => ns.length === 1 ? `question ${ns[0]}` : `questions ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`;
+
+const rivalNames = new Set(Object.values(r.namedInstead).flat().map((x) => x.name));
+const doesNot = r.sources.filter((s) => s.page === 'does-not').length;
+const claimOrder = { wrong: 0, unconfirmed: 1, confirmed: 2 } as const;
+const claims = [...r.claims].sort((a, b) => claimOrder[a.verdict] - claimOrder[b.verdict]);
+const wrong = claims.filter((c) => c.verdict === 'wrong').length;
+const claimLabel = (c: ReportData['claims'][number]) => c.verdict === 'confirmed'
+  ? (c.topic === 'website' ? 'Yours' : c.topic === 'listing' ? 'Linked from your site' : 'On your site')
+  : c.verdict === 'wrong' ? 'Wrong' : (c.topic === 'website' || c.topic === 'listing' ? 'Not linked from your site' : 'Not on your site');
+const TOPIC = { phone: 'Phone', email: 'Email', website: 'Website', listing: 'Listing' } as const;
+const PAGE_LABEL = { 'names-you': 'Names you', 'does-not': 'Does not name you', unreadable: 'Could not read the page' } as const;
+
+const t = r.technical;
+const hasOrg = r.files.some((f) => f.id === 'organization');
+const beatWins = (name: string) => r.beat?.board.filter((row) => row.winners.length === 1 && row.winners[0] === name).length ?? 0;
+const comparison = r.questions.filter((q) => q.kind === 'comparison');
+---
+
+<Base title={`${r.brand}: ${isBeat ? 'Beat Them report' : 'AI visibility repair report'} | MentionTally`} noindex>
+  <main class="rep">
+    <div class="strip-head"><div class="sky strip"><div class="wrap">
+      <p class="print-only rep-print-brand">MentionTally · mentiontally.com</p>
+      <h1 class="display">Named in {named} of {onBuyer.length} answers. <span class="h-2">{fixes ? `Start with ${fixes === 1 ? '1 fix' : `${fixes} fixes`}.` : 'Keep it that way.'}</span></h1>
+      <p class="lead">
+        {isBeat ? 'Beat Them report' : 'Repair report'} for {r.brand} ({r.domain}). We asked {plural(engines.length, 'AI assistant')} {plural(buyer.length, 'question')} a buyer would ask{comparison.length ? `, plus ${plural(comparison.length, 'comparison question')},` : ''} on {scanDate}.
+        {onBuyer.length < expected && ` ${onBuyer.length} of ${expected} answers came back; the others are marked No answer.`}
+      </p>
+      <div class="actions rep-tools">
+        <button class="btn" type="button" data-print>Download PDF</button>
+        <button class="btn ghost" type="button" data-copy-link>Copy private link</button>
+      </div>
+    </div></div></div>
+
+    <div class="wrap rep-body">
+      <section class="rep-sec" aria-labelledby="todo">
+        <h2 id="todo">What to do</h2>
+        {fixes ? (
+          <>
+            <p class="rep-sub">In order. Each fix comes from what the answers and your site showed, with a link to the answer.</p>
+            <ol class="rep-acts">
+              {actions.map((a) => {
+                const qs = questionsOf(a.evidence);
+                return (
+                  <li>
+                    <div>
+                      <h3>{a.title}</h3>
+                      <p class="rep-where">{GROUPS[a.group]}{qs.length > 0 && ` · ${listNumbers(qs)}`}</p>
+                      <ol class="rep-steps">{a.steps.map((s) => <li>{s}</li>)}</ol>
+                      <p class="rep-why"><b>Why:</b> {a.why}</p>
+                      {a.evidence.length > 0 && (
+                        <ul class="rep-evidence">
+                          {a.evidence.map((e) => (
+                            <li>
+                              {e.competitor && <>Named instead: <b>{e.competitor}</b>. </>}
+                              {e.quote && <><q>{e.quote}</q> </>}
+                              {e.url && isHttpUrl(e.url) && <><a href={e.url} target="_blank" rel="noopener nofollow">{shortUrl(e.url)}</a> </>}
+                              {e.engineId && <a href={`#${anchor(e.questionId, e.engineId)}`}>{engineName(e.engineId)}, question {qIndex(e.questionId) + 1}</a>}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        ) : (
+          <p class="rep-sub">You were named in at least half of the answers to every question, your robots.txt lets the AI crawlers in, your homepage says what your business is, and no answer gave a wrong phone or email for you. Check again in 30 to 60 days.</p>
+        )}
+      </section>
+
+      <section class="rep-sec" aria-labelledby="named">
+        <h2 id="named">Where you were named</h2>
+        <p class="rep-sub">Named: the answer names you, a name your site goes by, or your domain. One answer per assistant and question: what that assistant said that day, not a rate.</p>
+        <div class="table-scroll stack">
+          <table class="rep-table">
+            <thead><tr><th>Question</th>{engines.map((e) => <th class="col">{e.name}</th>)}<th>You</th></tr></thead>
+            <tbody>
+              {buyer.map((q) => {
+                const got = r.answers.filter((a) => a.questionId === q.id);
+                return (
+                  <tr>
+                    <td><span class="n">{qIndex(q.id) + 1}</span>{q.text}</td>
+                    {engines.map((e) => {
+                      const a = find(q.id, e.id);
+                      if (!a) return <td class="col" data-label={e.name}><span class="rep-x">No answer</span></td>;
+                      return (
+                        <td class="col" data-label={e.name}>
+                          <a class={a.named ? 'rep-y' : 'rep-x'} href={`#${anchor(q.id, e.id)}`}>{a.named ? 'Named' : 'Absent'}</a>
+                          {a.siteCited && <small>Cites your site</small>}
+                        </td>
+                      );
+                    })}
+                    <td class="sum" data-label="You">{got.filter((a) => a.named).length} of {got.length}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {r.beat && (
+        <section class="rep-sec" aria-labelledby="beat">
+          <h2 id="beat">Beat them: your {plural(r.beat.rivals.length, 'most named competitor')}</h2>
+          <p class="rep-sub">
+            The businesses the answers to the buyer questions named most often, face to face with you.
+            {comparison.length > 0 && ` We also asked ${plural(comparison.length, 'comparison question')} with the first of them (${listNumbers(comparison.map((q) => qIndex(q.id) + 1))}).`}
+            {' '}Each cell: how many assistants named that business. Bold marks who most assistants named on that question.
+          </p>
+          <div class="table-scroll stack">
+            <table class="rep-table">
+              <thead><tr><th>Question</th><th class="col">You</th>{r.beat.rivals.map((x) => <th class="col">{x.name}</th>)}</tr></thead>
+              <tbody>
+                {r.beat.board.map((row) => {
+                  const q = r.questions.find((x) => x.id === row.questionId);
+                  const cell = (label: string, ids: string[], wins: boolean) => row.answers
+                    ? <td class="col" data-label={label}>{wins ? <b>{ids.length} of {row.answers}</b> : `${ids.length} of ${row.answers}`}</td>
+                    : <td class="col" data-label={label}><span class="rep-x">No answer</span></td>;
+                  return (
+                    <tr>
+                      <td><span class="n">{qIndex(row.questionId) + 1}</span>{q?.text}{q?.kind === 'comparison' && <small>Comparison question</small>}</td>
+                      {cell('You', row.you, row.winners.includes(r.brand))}
+                      {r.beat!.rivals.map((x) => cell(x.name, row.rivals[x.name] ?? [], row.winners.includes(x.name)))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div class="rep-rivals">
+            {r.beat.rivals.map((x) => (
+              <article>
+                <h3>{x.name}</h3>
+                <p>Named in {x.named} of {onBuyer.length} answers to the buyer questions (you: {named}). Named by the most assistants on {beatWins(x.name)} of {plural(r.beat!.board.length, 'question')}, you on {beatWins(r.brand)}.</p>
+                <h4>Their pages the answers cited</h4>
+                {x.ownPages.length ? (
+                  <ul>{x.ownPages.map((p) => <li>{isHttpUrl(p.url) ? <a href={p.url} target="_blank" rel="noopener nofollow">{shortUrl(p.url)}</a> : shortUrl(p.url)} <span>cited in {p.where.map((w, i) => <>{i > 0 && ', '}<a href={`#${anchor(w.questionId, w.engineId)}`}>{engineName(w.engineId)}, question {qIndex(w.questionId) + 1}</a></>)}</span></li>)}</ul>
+                ) : (
+                  <p class="rep-muted">{x.site ? `No page of ${x.site} was cited.` : 'No page of their own site was cited: the answers took them from other sites.'}</p>
+                )}
+                <h4>Sources where they appear and you do not</h4>
+                {x.withoutYou.length ? (
+                  <ul>{x.withoutYou.map((p) => <li>{isHttpUrl(p.url) ? <a href={p.url} target="_blank" rel="noopener nofollow">{shortUrl(p.url)}</a> : shortUrl(p.url)}{p.page === 'unreadable' && ' (could not read)'} <span>cited in {p.where.map((w, i) => <>{i > 0 && ', '}<a href={`#${anchor(w.questionId, w.engineId)}`}>{engineName(w.engineId)}, question {qIndex(w.questionId) + 1}</a></>)}</span></li>)}</ul>
+                ) : (
+                  <p class="rep-muted">Every page the answers named them from names you too.</p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="rep-sec" aria-labelledby="evidence">
+        <h2 id="evidence">The evidence</h2>
+        <p class="rep-sub">Who the assistants named instead, the pages they cited, the contact details they gave for you, and every answer in full. Open any part.</p>
+
+        <details class="rep-fold">
+          <summary>Who the assistants name <span>{rivalNames.size ? `${rivalNames.size} other ${rivalNames.size === 1 ? 'business' : 'businesses'}` : 'No other business'}</span></summary>
+          <p class="rep-muted">The other businesses each question's answers named, with the number of assistants that named each one.</p>
+          <div class="table-scroll">
+            <table class="rep-table">
+              <thead><tr><th>Question</th><th>You</th><th>Named by the assistants</th></tr></thead>
+              <tbody>
+                {buyer.map((q) => {
+                  const got = r.answers.filter((a) => a.questionId === q.id);
+                  const list = r.namedInstead[q.id] ?? [];
+                  return (
+                    <tr>
+                      <td><span class="n">{qIndex(q.id) + 1}</span>{q.text}</td>
+                      <td class="sum">{got.filter((a) => a.named).length} of {got.length}</td>
+                      <td>{list.length ? list.map((x, i) => <>{i > 0 && ', '}{x.name} <span class="rep-muted-inline">({x.engineIds.length} of {got.length})</span></>) : <span class="rep-muted-inline">No other business named</span>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="rep-fold">
+          <summary>The sources they cited <span>{r.sources.length ? `${plural(r.sources.length, 'page')}, ${doesNot} do not name you` : 'None'}</span></summary>
+          {r.sources.length ? (
+            <>
+              <p class="rep-muted">Pages of other sites the answers cited, the most cited first{r.sourcesTotal > r.sources.length && ` (${r.sources.length} of ${r.sourcesTotal})`}. We downloaded each page and searched it for your name and your domain.</p>
+              <div class="table-scroll">
+                <table class="rep-table rep-sources">
+                  <thead><tr><th>Page</th><th>Cited in</th><th>Other businesses named from it</th><th>The page</th></tr></thead>
+                  <tbody>
+                    {r.sources.map((s) => (
+                      <tr>
+                        <td>{isHttpUrl(s.url) ? <a href={s.url} target="_blank" rel="noopener nofollow">{shortUrl(s.url)}</a> : shortUrl(s.url)}</td>
+                        <td>{plural(s.where.length, 'answer')}{s.where.map((w) => <small><a href={`#${anchor(w.questionId, w.engineId)}`}>{engineName(w.engineId)}, question {qIndex(w.questionId) + 1}</a></small>)}</td>
+                        <td>{s.competitors.length ? `${s.competitors.length}: ${s.competitors.slice(0, 4).join(', ')}${s.competitors.length > 4 ? ', ...' : ''}` : '0'}</td>
+                        <td><span class="tag">{PAGE_LABEL[s.page]}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : <p class="rep-muted">The answers cited no page of another site.</p>}
+        </details>
+
+        <details class="rep-fold">
+          <summary>Your contact details in the answers <span>{claims.length ? (wrong ? `${wrong} wrong` : plural(claims.length, 'detail')) : 'None given'}</span></summary>
+          {claims.length ? (
+            <>
+              <p class="rep-muted">Phones, emails, websites and listings the answers gave next to your name, compared with your site. A listing is a directory page that names other businesses too. Wrong ones come first.</p>
+              <div class="table-scroll">
+                <table class="rep-table">
+                  <thead><tr><th>About</th><th>What the answers say</th><th>Where</th><th>Against your site</th></tr></thead>
+                  <tbody>
+                    {claims.map((c) => (
+                      <tr>
+                        <td>{TOPIC[c.topic]}</td>
+                        <td class="break">{c.said}</td>
+                        <td>{c.where.map((w) => <small><a href={`#${anchor(w.questionId, w.engineId)}`}>{engineName(w.engineId)}, question {qIndex(w.questionId) + 1}</a></small>)}</td>
+                        <td><span class="tag">{claimLabel(c)}</span>{c.verdict === 'wrong' && c.site && <small>Your site shows {c.site}</small>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : <p class="rep-muted">No answer gave a phone, email or website next to your name.</p>}
+        </details>
+
+        <details class="rep-fold">
+          <summary>Every answer, in full <span>{plural(r.answers.length, 'answer')}</span></summary>
+          <p class="rep-muted">The raw answers behind every count above, with the date, the assistant and where the answer came from. Answers were collected through the providers' APIs, which can differ from what a signed-in user sees in the app.</p>
+          {r.questions.map((q, qi) => (
+            <div class="rep-q">
+              <h3><span class="n">{qi + 1}</span>{q.text}</h3>
+              {engines.map((e) => {
+                const a = find(q.id, e.id);
+                if (!a) return <p id={anchor(q.id, e.id)} class="rep-muted"><b>{e.name}</b>: No answer (the assistant did not answer).</p>;
+                return (
+                  <article id={anchor(q.id, e.id)} class="rep-answer">
+                    <p class="rep-answer-head"><b>{e.name}</b> · {a.date} · {a.source === 'web' ? 'From web search' : 'No sources cited'} · {a.named ? 'Names you' : 'Does not name you'}{a.siteCited && ' · Cites your site'}</p>
+                    <div class="rep-answer-text" set:html={answerHtml(a.text)} />
+                    {a.citations.length > 0 && <p class="rep-cites">Sources cited: {a.citations.map((u, i) => <>{i > 0 && ' '}{isHttpUrl(u) ? <a href={u} target="_blank" rel="noopener nofollow">{shortUrl(u)}</a> : shortUrl(u)}</>)}</p>}
+                  </article>
+                );
+              })}
+            </div>
+          ))}
+        </details>
+      </section>
+
+      <section class="rep-sec" aria-labelledby="files">
+        <h2 id="files">Technical check and files to paste</h2>
+        <p class="rep-sub">What a crawler found on {r.domain} on the day of the scan. The files are made from what your site already says; anything we could not read is marked TODO: fill it in or delete it, never guess.</p>
+        <ul class="rep-tech">
+          <li><span>AI crawlers in robots.txt</span>{t.blockedBots === null ? 'Could not check' : t.blockedBots.length ? `Blocked: ${t.blockedBots.join(', ')}` : 'All allowed'}</li>
+          <li><span>Sitemap</span>{t.sitemapUrls === null ? 'Could not check' : t.sitemapUrls ? plural(t.sitemapUrls, 'page') : 'None found'}</li>
+          <li><span>Structured data on the homepage</span>{t.schemaTypes === null ? 'Could not check' : t.schemaTypes.length ? t.schemaTypes.join(', ') : 'None'}</li>
+          <li><span>llms.txt</span>{t.llmsTxt === null ? 'Could not check' : t.llmsTxt ? 'Present' : 'None (optional)'}</li>
+        </ul>
+        {!hasOrg && r.siteTypes.length > 0 && <p class="rep-muted">Your homepage already describes you in structured data ({r.siteTypes.join(', ')}), so no business JSON-LD is included.</p>}
+        {r.files.length ? r.files.map((f) => (
+          <div class="rep-file">
+            <p class="rep-file-head"><b>{f.title}</b><span>{f.filename}</span><button class="btn ghost" type="button" data-copy-file>Copy</button></p>
+            <p class="rep-muted">{f.note}</p>
+            <pre>{f.content}</pre>
+          </div>
+        )) : <p class="rep-muted">No file was needed.</p>}
+      </section>
+    </div>
+  </main>
+
+  <section class="close" aria-labelledby="again" slot="close">
+    <div class="wrap close-block">
+      <h2 id="again" class="headline">Check again <span class="h-2">in 30 to 60 days</span></h2>
+      <p class="lead">After your changes, ask the same {plural(r.questions.length, 'question')} on the same {plural(engines.length, 'assistant')} and compare with this report (scan of {scanDate}). Answers from web search can change within days, as the pages they read change.</p>
+      <div class="actions">
+        <a class="btn" href="/#check">Run the free check again</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline slot="end">
+    // Download PDF: the browser's print dialog has "Save as PDF". Every folded part opens for the printout, then closes again.
+    document.querySelector('[data-print]')?.addEventListener('click', () => print());
+    let opened = [];
+    addEventListener('beforeprint', () => {
+      opened = [...document.querySelectorAll('details:not([open])')];
+      opened.forEach((d) => { d.open = true; });
+    });
+    addEventListener('afterprint', () => { opened.forEach((d) => { d.open = false; }); opened = []; });
+
+    const copied = (btn, text) => {
+      const label = btn.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = label; }, 1500);
+      }, () => {});
+    };
+    document.querySelector('[data-copy-link]')?.addEventListener('click', (e) => copied(e.currentTarget, location.href.split('#')[0]));
+    document.querySelectorAll('[data-copy-file]').forEach((btn) => btn.addEventListener('click', () => copied(btn, btn.closest('.rep-file').querySelector('pre').textContent)));
+
+    // A link to an answer opens the folded part it sits in.
+    addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#answer-"]');
+      const target = a && document.getElementById(a.getAttribute('href').slice(1));
+      const fold = target && target.closest('details');
+      if (fold) fold.open = true;
+    });
+  </script>
+</Base>

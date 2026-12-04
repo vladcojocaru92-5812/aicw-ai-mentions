@@ -165,6 +165,10 @@ async function main(): Promise<void> {
   data.repair = repair;
   await saveDataJs(file, dataKey, data);
   run(['rebuild-report-only', project], `The report could not be rendered for ${project}`);
+  // The site draws /r/<id>/ from this file (site/src/pages/r/[id]/index.astro); index.html stays for older links.
+  // What OpenRouter charged per answer is ours, not the buyer's: it stays out.
+  const forSite = { ...repair, answers: repair.answers.map(({ cost: _cost, created: _created, ...a }) => a) };
+  await fs.writeFile(path.join(OUTPUT_DIR(project), 'report.json'), JSON.stringify(forSite));
 
   // Answers cost what their answer.json says; the ones this call fetched were created after it started.
   const answersCost = (list: typeof input.answers) => list.reduce((sum, a) => sum + (a.cost ?? 0), 0);

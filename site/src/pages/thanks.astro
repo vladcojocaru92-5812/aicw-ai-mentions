@@ -1,27 +1,100 @@
 ---
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
+import { readOrder } from '../lib/order.ts';
 
 export const prerender = false;
 
+// Stripe sends the buyer here with the Checkout session id. While the report is made the page shows it being made
+// and asks /api/order/ every few seconds; once it is ready the page becomes the report.
 const paid = Astro.url.searchParams.get('paid') === '1';
+const sessionId = Astro.url.searchParams.get('session_id') ?? '';
+const order = paid ? await readOrder(env.DB, sessionId) : null;
+if (order?.status === 'ready') return Astro.redirect(`/r/${order.reportId}/`, 303);
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+const elapsed = order?.status === 'running' ? order.elapsed : null;
+
+// When each step starts, in seconds after payment. A report takes about 4 minutes; these only pace the page.
+const steps: [number, string][] = [
+  [0, 'Asking 3 AI assistants the questions a buyer would ask'],
+  [100, 'Reading the pages the answers cited'],
+  [160, 'Checking your site'],
+  [200, 'Writing your fixes'],
+];
 ---
 
-<!-- Paid orders land here after Stripe Checkout (?paid=1) or from the concierge flow when Stripe is not configured yet. -->
 <Base title={paid ? 'Payment received | MentionTally' : 'Order received | MentionTally'} noindex>
   <main class="sky received">
     <div class="wrap">
-      {paid ? (
+      {elapsed !== null ? (
+        <>
+          <h1 class="display">Payment received. <span class="h-2">Your report is being made.</span></h1>
+          <p class="lead">It usually takes about 4 minutes and opens on this page. We email you the link too, so you can close it.</p>
+          <div class="making" data-elapsed={elapsed}>
+            <div class="making-grid" aria-hidden="true">{Array.from({ length: 18 }, () => <i></i>)}</div>
+            <ol class="making-steps" aria-label="Progress">
+              {steps.map(([at, text]) => <li data-at={at}>{text}</li>)}
+            </ol>
+            <p class="making-late" hidden>This is taking longer than usual. We will email the link as soon as it is ready.</p>
+          </div>
+        </>
+      ) : order?.status === 'failed' ? (
+        <>
+          <h1 class="display">Payment received. <span class="h-2">Your report hit a problem.</span></h1>
+          <p class="lead">We have been alerted and will email you within a few hours. If you would rather not wait, write to hello@mentiontally.com.</p>
+          <a class="btn ghost" href="/">Back to home</a>
+        </>
+      ) : paid ? (
         <>
           <h1 class="display">Payment received. <span class="h-2">Your report is running now.</span></h1>
-          <p class="lead">We’ll email your private report link in about 20 minutes. If it does not arrive, write to hello@mentiontally.com.</p>
+          <p class="lead">We’ll email your private report link in a few minutes. If it does not arrive, write to hello@mentiontally.com.</p>
+          <a class="btn ghost" href="/">Back to home</a>
         </>
       ) : (
         <>
           <h1 class="display">Order received. <span class="h-2">We’ll be in touch by email.</span></h1>
           <p class="lead">We’ll email you within a few hours to finish your order and send your report.</p>
+          <a class="btn ghost" href="/">Back to home</a>
         </>
       )}
-      <a class="btn ghost" href="/">Back to home</a>
     </div>
   </main>
+
+  {elapsed !== null && (
+    <script is:inline slot="end" define:vars={{ sessionId }}>
+      // The 18 squares are the answers (3 assistants, 6 questions) coming in; the steps follow the time since payment.
+      // Neither is measured: the page only knows when the report is ready, from /api/order/.
+      const card = document.querySelector('.making');
+      const start = Date.now() - Number(card.dataset.elapsed) * 1000;
+      const cells = card.querySelectorAll('.making-grid i');
+      const steps = [...card.querySelectorAll('li')];
+      const tick = () => {
+        const s = (Date.now() - start) / 1000;
+        const filled = Math.min(cells.length - 1, Math.floor((s / 100) * cells.length));
+        cells.forEach((cell, i) => cell.classList.toggle('on', i < filled));
+        const now = steps.findLastIndex((li) => s >= Number(li.dataset.at));
+        steps.forEach((li, i) => {
+          li.className = i < now ? 'done' : i === now ? 'now' : '';
+          if (i === now) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        });
+        card.querySelector('.making-late').hidden = s < 900;
+      };
+      tick();
+      setInterval(tick, 1000);
+
+      const poll = async () => {
+        try {
+          const res = await fetch(`/api/order/?session_id=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+          const order = await res.json();
+          if (order.status === 'ready') return location.replace(order.url);
+          if (order.status === 'failed') return location.reload();
+          if (order.status === 'missing') return;
+        } catch {}
+        // Past the late note the email carries the link; ask less often.
+        setTimeout(poll, Date.now() - start > 900000 ? 30000 : 4000);
+      };
+      setTimeout(poll, 4000);
+    </script>
+  )}
 </Base>
