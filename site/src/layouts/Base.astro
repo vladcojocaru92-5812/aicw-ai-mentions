@@ -67,6 +67,9 @@ const compared = (await getCollection('compare'))
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="h3nBf5rliX30OcMNVSecC0CNJwQPVmKQxopQU-KIVDs" />
+  <!-- Cloudflare Web Analytics, cookieless. Its zone auto-install skips pages the Worker serves, so the beacon is here.
+       No SRI hash: Cloudflare updates beacon.min.js in place, and a pinned hash would silently stop the counts. -->
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9265849bcd804fe19d7cae0067c417e3"}'></script>
   <meta name="theme-color" content="#f6f6f5" />
   <meta name="robots" content={robotsContent} />
   <title>{title}</title>

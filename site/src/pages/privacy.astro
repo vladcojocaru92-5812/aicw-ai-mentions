@@ -8,10 +8,10 @@ import {
 
 const title = 'Privacy Policy | MentionTally';
 const description = 'What data MentionTally holds when you check a website domain or buy a one-time report, which providers process it, and how to use your privacy rights.';
-const updated = '2026-12-03';
+const updated = '2026-12-04';
 
 const processors = [
-  ['Cloudflare', 'Hosting, database, file storage and Turnstile bot protection', 'Checked domains, scan results, order emails, keyed IP hashes and Turnstile checks'],
+  ['Cloudflare', 'Hosting, database, file storage, Turnstile bot protection and Web Analytics visit counts', 'Checked domains, scan results, order emails, keyed IP hashes, Turnstile checks and page visits (no cookies)'],
   ['OpenRouter', 'AI answers from OpenAI, Perplexity and Google models', 'Buyer questions and the checked domain’s public info (never the buyer’s email)'],
   ['Railway', 'Running the AI checks and building paid reports', 'Checked domains, buyer questions and scan results (never the buyer’s email)'],
   ['Stripe (Link)', 'One-time payments as merchant of record: payment, receipt, invoice, sales tax and VAT', 'Name, email, billing address and payment details (we never see card details)'],
@@ -126,6 +126,7 @@ const schemas = [
         <h2 id="cookies-and-bots">Cookies and bot protection</h2>
         <p>We do not use advertising cookies or tracking cookies.</p>
         <p>We use Cloudflare Turnstile to stop bots from abusing the service.</p>
+        <p>We count page visits with Cloudflare Web Analytics. It sets no cookies and does not follow you across other websites.</p>
 
         <h2 id="retention">How long we keep data</h2>
         <p>We keep scan data, keyed IP hashes and order email addresses for 12 months.</p>
